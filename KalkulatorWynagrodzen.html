@@ -60,7 +60,7 @@ footer{margin-top:18px}
 <body>
 <main>
 <a href="./index.html">← Moje programy</a>
-<header><h1>Kalkulator wynagrodzeń</h1><p>Brutto, netto i wypłata na L4 · Polska, 2026–2028</p></header>
+<header><h1>Kalkulator wynagrodzeń</h1><p>Brutto, netto i wypłata na L4 · Polska, 2026–2027</p></header>
 <div class="layout">
 <form class="panel" id="calculator">
 <h2>Dane do obliczeń</h2>
@@ -109,14 +109,13 @@ footer{margin-top:18px}
 <label id="priorPensionRow">Podstawa składek emerytalno-rentowych przed tą wypłatą (zł)<input id="priorPension" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"><small id="pensionHelp"></small></label>
 </div>
 </details>
-<p id="yearNote" class="field-help" hidden>2028 to prognoza według przepisów znanych 4 grudnia 2026 r. Roczny limit składek emerytalno-rentowych i płaca minimalna na 2028 r. nie są jeszcze ustalone. Jeśli znasz podstawę L4, wpisz ją w formularzu.</p>
 <fieldset id="employmentL4">
 <legend>Zwolnienie lekarskie</legend>
 <label class="check"><input type="checkbox" id="sick"> Uwzględnij L4</label>
 <div id="sickFields" hidden>
 <div class="fields">
-<label>L4 od<input id="start" type="date" min="2026-01-01" max="2028-12-31"></label>
-<label>L4 do (włącznie)<input id="end" type="date" min="2026-01-01" max="2028-12-31"></label>
+<label>L4 od<input id="start" type="date" min="2026-01-01" max="2027-12-31"></label>
+<label>L4 do (włącznie)<input id="end" type="date" min="2026-01-01" max="2027-12-31"></label>
 <p class="field-help full">Wpisz cały okres zwolnienia, nawet jeśli zaczyna się przed wybranym miesiącem. Wynik obejmie tylko wybrany miesiąc. Wcześniejsze dni tego L4 posłużą do ustalenia, od kiedy przysługuje zasiłek.</p>
 <div class="full">
 <label for="schedule">Grafik pracy</label>
@@ -147,7 +146,7 @@ footer{margin-top:18px}
 <select id="newYearLimit"><option value="33">33 dni</option><option value="14">14 dni</option></select>
 <p class="field-help">Jeśli 31 grudnia przysługiwało wynagrodzenie chorobowe, od 1 stycznia liczy się nowy limit. Jeśli 31 grudnia przysługiwał już zasiłek, trwa on dalej przez to samo nieprzerwane L4.</p>
 </div>
-<label id="workShareRow">Wymiar etatu (%)<input id="workShare" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="100"><small>100% to pełny etat. Ta wartość służy do obliczenia minimalnej podstawy L4.</small></label>
+<label>Wymiar etatu (%)<input id="workShare" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="100"><small>100% to pełny etat. Ta wartość służy do obliczenia minimalnej podstawy L4.</small></label>
 <label class="full">Podstawa chorobowego po składkach (zł)<input id="base" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="Automatycznie z podanego brutto"><small>Jeśli masz podstawę ustaloną przez kadry, wpisz ją tutaj. Domyślna podstawa to brutto pomniejszone o 13,71%, z uwzględnieniem znanego minimum proporcjonalnego do etatu.</small></label>
 </div>
 </div>
@@ -164,7 +163,7 @@ footer{margin-top:18px}
 <details>
 <summary>Założenia i źródła obliczeń</summary>
 <p>Szacunek dotyczy jednej umowy w Polsce. Na etacie możesz uwzględnić próg zaliczki PIT na podstawie dochodu od początku roku. Dla zlecenia i dzieła kalkulator przyjmuje standardową zaliczkę 12%. Kalkulator zakłada dostępność wybranej ulgi i kosztów oraz nie sprawdza ich rocznych limitów. Pomija PPK, ograniczenie składki zdrowotnej przy niskich wypłatach oraz rozliczenie roczne. Dzieło oznacza umowę poza własnym pracodawcą i niewykonywaną na jego rzecz.</p>
-<p>Symulacja L4 dotyczy etatu ze stałą pensją, wybranym grafikiem i prawem do świadczenia. Podstawa L4 zwykle zależy od wynagrodzeń z poprzednich 12 miesięcy. Domyślne wyliczenie zakłada stałe wynagrodzenie, więc przy premiach, zmianie pensji lub zastosowaniu ustawowego minimum użyj podstawy z kadr. Wpisz pozostałe dni z limitu 33 lub 14 dni. Kalkulator stosuje parametry wybranego miesiąca. Przelew w innym roku może podlegać rozliczeniu według roku wypłaty. Rozliczenie netto zakłada jednego płatnika wynagrodzenia i zasiłku w miesiącu, w tym wspólną zaliczkę PIT. Gdy płaci bezpośrednio ZUS, wypłaty i zaliczki mogą się różnić. Kalkulator uwzględnia święta ustawowe w latach 2026–2028. Dopasuj dni pracy i dni wolne do grafiku. Układy z pracą w weekend są punktem wyjścia do symulacji. Na etacie obowiązuje przeciętnie pięciodniowy tydzień pracy, a rozliczenie dodatków za godziny nadliczbowe, niedziele i święta jest poza zakresem kalkulatora.</p>
+<p>Symulacja L4 dotyczy etatu ze stałą pensją, wybranym grafikiem i prawem do świadczenia. Podstawa L4 zwykle zależy od wynagrodzeń z poprzednich 12 miesięcy. Domyślne wyliczenie zakłada stałe wynagrodzenie, więc przy premiach, zmianie pensji lub zastosowaniu ustawowego minimum użyj podstawy z kadr. Wpisz pozostałe dni z limitu 33 lub 14 dni. Kalkulator stosuje parametry wybranego miesiąca. Przelew w innym roku może podlegać rozliczeniu według roku wypłaty. Rozliczenie netto zakłada jednego płatnika wynagrodzenia i zasiłku w miesiącu, w tym wspólną zaliczkę PIT. Gdy płaci bezpośrednio ZUS, wypłaty i zaliczki mogą się różnić. Kalkulator uwzględnia święta ustawowe w latach 2026–2027. Dopasuj dni pracy i dni wolne do grafiku. Układy z pracą w weekend są punktem wyjścia do symulacji. Na etacie obowiązuje przeciętnie pięciodniowy tydzień pracy, a rozliczenie dodatków za godziny nadliczbowe, niedziele i święta jest poza zakresem kalkulatora.</p>
 <p><a href="https://www.zus.pl/swiadczenia/zasilki/zasilek-chorobowy/podstawa-wymiaru/dla-pracownikow">ZUS · podstawa świadczeń</a> · <a href="https://www.pip.gov.pl/dla-pracodawcow/porady-prawne/wynagrodzenie-za-prace">PIP · wynagrodzenie chorobowe</a> · <a href="https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-pracy">MF · dochody z pracy</a> · <a href="https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-umowy-zlecenia-lub-o-dzielo">MF · zlecenie i dzieło</a></p>
 <p><a href="https://eli.gov.pl/eli/DU/2025/296/ogl">Święta ustawowe</a> · <a href="https://eli.gov.pl/eli/DU/2026/1213/ogl">Płaca minimalna w 2027 r.</a> · <a href="https://www.dziennikustaw.gov.pl/M2026000109801.pdf">Limit składek na 2027 r.</a> · <a href="https://www.zus.pl/documents/10182/24202/Komentarz%2Bdo%2Bustawy%2Bo%2B%C5%9Bwiadczeniach%2Bpieni%C4%99%C5%BCnych%2Bz%2Bubezpieczenia%2Bspo%C5%82ecznego%2Bw%2Brazie%2Bchoroby%2Bi%2Bmacierzy%C5%84stwa%2Bkwiecie%C5%84%2B2022.pdf/7a31a278-8c06-cee4-3542-1d5bb8b36ad6#page=5">ZUS · L4 na przełomie roku</a></p>
 </details>
@@ -186,8 +185,7 @@ const dayMs = 86400000;
 
 const yearRules = {
   2026: {easter: "04-05", minimumWage: 4806, pensionCap: 282600},
-  2027: {easter: "03-28", minimumWage: 4950, pensionCap: 300990},
-  2028: {easter: "04-16", minimumWage: null, pensionCap: null}
+  2027: {easter: "03-28", minimumWage: 4950, pensionCap: 300990}
 };
 const fixedHolidays = ["01-01", "01-06", "05-01", "05-03", "08-15", "11-01", "11-11", "12-24", "12-25", "12-26"];
 const holidays = new Set();
@@ -326,7 +324,7 @@ function signed(amount) {
 }
 
 function sickResults(settings, first, last, start, end) {
-  const minimum = yearRules[settings.year].minimumWage ?? 0;
+  const minimum = yearRules[settings.year].minimumWage;
   const minimumBase = round(minimum * number("workShare") / 100 * .8629);
   const base = Math.max(number("base") || round(settings.gross * .8629), minimumBase);
   const dayRate = round(base * number("rate") / 3000);
@@ -368,21 +366,19 @@ function syncFields() {
   byId("youthRow").hidden = (!employment && !mandate) || student || flat;
   byId("taxReduction").disabled = flat;
   const {year} = selectedMonth();
-  const {pensionCap, minimumWage} = yearRules[year];
+  const {pensionCap} = yearRules[year];
   const coveredByPension = employment || (mandate && value("mandate") === "full");
-  byId("yearNote").hidden = year !== 2028;
-  byId("priorPensionRow").hidden = !coveredByPension || pensionCap === null;
+  byId("priorPensionRow").hidden = !coveredByPension;
   byId("priorPension").disabled = byId("priorPensionRow").hidden;
   byId("priorTaxRow").hidden = !employment;
   byId("priorTax").disabled = !employment;
   byId("annualSettings").hidden = !employment && byId("priorPensionRow").hidden;
-  if (pensionCap !== null) byId("pensionHelp").textContent = "Wpisz sumę podstaw z wcześniejszych wypłat w tym roku. Limit na " + year + " wynosi " + pln.format(pensionCap) + ".";
+  byId("pensionHelp").textContent = "Wpisz sumę podstaw z wcześniejszych wypłat w tym roku. Limit na " + year + " wynosi " + pln.format(pensionCap) + ".";
   byId("employmentL4").hidden = !employment;
   byId("sickFields").hidden = !employment || !checked("sick");
   for (const input of byId("sickFields").querySelectorAll("input,select")) input.disabled = byId("sickFields").hidden;
   for (const id of ["start", "end", "remaining"]) byId(id).required = !byId("sickFields").hidden;
-  byId("workShareRow").hidden = minimumWage === null;
-  byId("workShare").disabled = minimumWage === null || byId("sickFields").hidden;
+  byId("workShare").disabled = byId("sickFields").hidden;
   byId("workShare").required = !byId("workShare").disabled;
   byId("newYearRow").hidden = !value("start") || Number(value("start").slice(0, 4)) >= year;
   byId("newYearLimit").disabled = byId("newYearRow").hidden || byId("sickFields").hidden;
@@ -393,7 +389,7 @@ function showResults() {
   const mandate = value("contract") === "mandate";
   const {first, last, year} = selectedMonth();
   const cap = yearRules[year].pensionCap;
-  const pensionRoom = cap === null ? Infinity : Math.max(0, cap - number("priorPension"));
+  const pensionRoom = Math.max(0, cap - number("priorPension"));
   const settings = {employment, mandate, year, pensionRoom, priorTax: number("priorTax"),
     mode: value("mandate"), gross: number("gross"),
     youth: (employment || mandate) && checked("youth"), reduction: number("taxReduction"),

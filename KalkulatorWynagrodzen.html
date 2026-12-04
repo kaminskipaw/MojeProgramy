@@ -45,7 +45,13 @@ article+article{margin-top:18px;padding-top:18px;border-top:1px solid var(--line
 footer{margin-top:18px}
 [hidden]{display:none!important}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
-@media(max-width:360px){.fields,.metrics{grid-template-columns:1fr}}
+.field-help{margin:7px 0 0;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.field-help p{margin:0 0 5px}
+.field-help p:last-child{margin-bottom:0}
+.field-help ul{margin:0;padding-left:1.15em}
+.field-help li+li{margin-top:4px}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+@media(max-width:360px){.metrics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -58,8 +64,30 @@ footer{margin-top:18px}
 <div class="fields">
 <label>Rodzaj umowy<select id="contract"><option value="employment">Umowa o pracę</option><option value="mandate">Umowa zlecenia</option><option value="work">Umowa o dzieło</option></select></label>
 <label>Kwota brutto (zł)<input id="gross" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" required value="7000"></label>
-<label id="jobCosts">Koszty pracownicze<select id="costs"><option value="250">250 zł</option><option value="300">300 zł (dojazd)</option><option value="0">0 zł</option></select></label>
-<label>Kwota zmniejszająca PIT<select id="taxReduction"><option value="300">300 zł</option><option value="150">150 zł</option><option value="100">100 zł</option><option value="0">0 zł</option></select></label>
+<div id="jobCosts">
+<label for="costs">Odliczenie od dochodu (koszty pracownicze)</label>
+<select id="costs" aria-describedby="costsHelp"><option value="250">250 zł — standardowe</option><option value="300">300 zł — podwyższone</option><option value="0">0 zł — bez odliczenia</option></select>
+<div class="field-help" id="costsHelp">
+<p>Ta kwota zmniejsza dochód, od którego liczy się podatek.</p>
+<ul>
+<li><strong>250 zł</strong> to standardowa kwota na etacie.</li>
+<li><strong>300 zł</strong> wybierz, jeśli mieszkasz w innej miejscowości niż zakład pracy i nie dostajesz dodatku za rozłąkę ani zwrotu kosztów dojazdu zwolnionego z podatku.</li>
+<li><strong>0 zł</strong> wybierz, jeśli pracodawca nie stosuje odliczenia przy wypłacie.</li>
+</ul>
+</div>
+</div>
+<div>
+<label for="taxReduction">Obniżka zaliczki na podatek (PIT-2)</label>
+<select id="taxReduction" aria-describedby="taxReductionHelp"><option value="300">300 zł — pełna kwota</option><option value="150">150 zł — połowa kwoty</option><option value="100">100 zł — jedna trzecia kwoty</option><option value="0">0 zł — bez obniżki</option></select>
+<div class="field-help" id="taxReductionHelp">
+<p>Wybierz kwotę, o którą pracodawca lub zleceniodawca obniża zaliczkę co miesiąc.</p>
+<ul>
+<li><strong>300 zł</strong> wybierz, jeśli przy tej wypłacie stosujesz pełną kwotę z PIT-2.</li>
+<li><strong>150 zł lub 100 zł</strong> wybierz zgodnie z PIT-2, jeśli dzielisz kwotę między płatników.</li>
+<li><strong>0 zł</strong> wybierz, jeśli przy tej wypłacie nie stosuje się obniżki, np. nie złożono tu PIT-2.</li>
+</ul>
+</div>
+</div>
 <label class="check" id="youthRow"><input type="checkbox" id="youth"> Ulga dla młodych</label>
 <label class="check" id="copyrightRow" hidden><input type="checkbox" id="copyright"> 50% kosztów autorskich</label>
 <label class="full" id="mandateRow" hidden>Ubezpieczenie na zleceniu<select id="mandate"><option value="full">Składki społeczne i zdrowotna</option><option value="health">Tylko zdrowotna (zbieg tytułów)</option><option value="student">Uczeń lub student przed 26. rokiem życia</option></select></label>
@@ -74,7 +102,14 @@ footer{margin-top:18px}
 <label>Od<input id="start" type="date" min="2026-01-01" max="2026-12-31" value="2026-12-04"></label>
 <label>Do (włącznie)<input id="end" type="date" min="2026-01-01" max="2026-12-31" value="2026-12-06"></label>
 <label>Stawka świadczenia<select id="rate"><option value="80">80% podstawy</option><option value="100">100% podstawy</option></select></label>
-<label>Pozostałe dni wynagrodzenia chorobowego<input id="remaining" type="number" min="0" max="33" step="1" value="33"><small>Wpisz 0, jeśli od pierwszego dnia przysługuje zasiłek.</small></label>
+<div class="full">
+<label for="remaining">Ile dni L4 zostało do przejścia na zasiłek?</label>
+<input id="remaining" type="number" min="0" max="33" step="1" value="33" aria-describedby="remainingHelp">
+<div class="field-help" id="remainingHelp">
+<p>Przed przejściem na zasiłek pracodawca wypłaca wynagrodzenie chorobowe. Jeśli wcześniej w tym roku go nie pobierano, wpisz <strong>33</strong> lub <strong>14</strong>, jeśli 50 lat ukończono w poprzednim roku kalendarzowym lub wcześniej.</p>
+<p>Odejmij wykorzystane w tym roku dni wynagrodzenia chorobowego, wliczając weekendy. Jeśli limit wynosi 33 dni i wykorzystano 5, wpisz <strong>28</strong>. Wpisz <strong>0</strong>, jeśli od pierwszego dnia tego L4 przysługuje już zasiłek.</p>
+</div>
+</div>
 <label class="full">Podstawa chorobowego po składkach (zł)<input id="base" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="Automatycznie z podanego brutto"><small>Jeśli masz podstawę ustaloną przez kadry, wpisz ją tutaj. Domyślna podstawa to brutto pomniejszone o 13,71%.</small></label>
 </div>
 </div>

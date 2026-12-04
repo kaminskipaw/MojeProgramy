@@ -150,6 +150,7 @@
     </label>
     <div class="tools" role="group" aria-label="Styl czcionki">
       <button class="tog" id="bold" type="button" aria-pressed="false">Pogrubienie</button>
+      <button class="tog" id="italic" type="button" aria-pressed="false" style="font-style:italic">Kursywa</button>
       <button class="tog" id="under" type="button" aria-pressed="false">Podkreślenie</button>
     </div>
     <label class="field">
@@ -202,7 +203,7 @@
   </section>
 </main>
 <script>
-const FONTS = [{"id":"Cormorant Garamond","name":"Cormorant Garamond","group":"szeryf","spec":"Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Playfair Display","name":"Playfair Display","group":"szeryf","spec":"Playfair+Display:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Brygada 1918","name":"Brygada 1918","group":"szeryf","spec":"Brygada+1918:ital,wght@0,400;0,700;1,400;1,700"},{"id":"EB Garamond","name":"EB Garamond","group":"szeryf","spec":"EB+Garamond:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Libre Baskerville","name":"Libre Baskerville","group":"szeryf","spec":"Libre+Baskerville:ital,wght@0,400;0,700;1,400"},{"id":"Lora","name":"Lora","group":"szeryf","spec":"Lora:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Fraunces","name":"Fraunces","group":"szeryf","spec":"Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700"},{"id":"Bodoni Moda","name":"Bodoni Moda","group":"szeryf","spec":"Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700"},{"id":"Instrument Serif","name":"Instrument Serif","group":"szeryf","spec":"Instrument+Serif:ital,wght@0,400;1,400"},{"id":"Spectral","name":"Spectral","group":"szeryf","spec":"Spectral:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Crimson Pro","name":"Crimson Pro","group":"szeryf","spec":"Crimson+Pro:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Newsreader","name":"Newsreader","group":"szeryf","spec":"Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700"},{"id":"Literata","name":"Literata","group":"szeryf","spec":"Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400;1,7..72,700"},{"id":"Source Serif 4","name":"Source Serif 4","group":"szeryf","spec":"Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400;1,8..60,700"},{"id":"Alegreya","name":"Alegreya","group":"szeryf","spec":"Alegreya:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Vollkorn","name":"Vollkorn","group":"szeryf","spec":"Vollkorn:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Cardo","name":"Cardo","group":"szeryf","spec":"Cardo:ital,wght@0,400;0,700;1,400"},{"id":"Old Standard TT","name":"Old Standard TT","group":"szeryf","spec":"Old+Standard+TT:ital,wght@0,400;0,700;1,400"},{"id":"Gentium Book Plus","name":"Gentium Book Plus","group":"szeryf","spec":"Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Libre Caslon Text","name":"Libre Caslon Text","group":"szeryf","spec":"Libre+Caslon+Text:ital,wght@0,400;0,700;1,400"},{"id":"Merriweather","name":"Merriweather","group":"szeryf","spec":"Merriweather:ital,wght@0,400;0,700;1,400;1,700"},{"id":"PT Serif","name":"PT Serif","group":"szeryf","spec":"PT+Serif:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Cinzel","name":"Cinzel","group":"ozdobna","spec":"Cinzel:wght@400;700"},{"id":"Cormorant","name":"Cormorant","group":"ozdobna","spec":"Cormorant:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Yeseva One","name":"Yeseva One","group":"ozdobna","spec":"Yeseva+One"},{"id":"Gloock","name":"Gloock","group":"ozdobna","spec":"Gloock"},{"id":"Oranienbaum","name":"Oranienbaum","group":"ozdobna","spec":"Oranienbaum"},{"id":"Marcellus","name":"Marcellus","group":"ozdobna","spec":"Marcellus"},{"id":"Philosopher","name":"Philosopher","group":"ozdobna","spec":"Philosopher:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Tenor Sans","name":"Tenor Sans","group":"ozdobna","spec":"Tenor+Sans"},{"id":"Poiret One","name":"Poiret One","group":"ozdobna","spec":"Poiret+One"},{"id":"Unbounded","name":"Unbounded","group":"ozdobna","spec":"Unbounded:wght@400;700"},{"id":"Great Vibes","name":"Great Vibes","group":"reczna","spec":"Great+Vibes"},{"id":"Allura","name":"Allura","group":"reczna","spec":"Allura"},{"id":"Parisienne","name":"Parisienne","group":"reczna","spec":"Parisienne"},{"id":"Alex Brush","name":"Alex Brush","group":"reczna","spec":"Alex+Brush"},{"id":"Pinyon Script","name":"Pinyon Script","group":"reczna","spec":"Pinyon+Script"},{"id":"Italianno","name":"Italianno","group":"reczna","spec":"Italianno"},{"id":"Sacramento","name":"Sacramento","group":"reczna","spec":"Sacramento"},{"id":"Imperial Script","name":"Imperial Script","group":"reczna","spec":"Imperial+Script"},{"id":"Monsieur La Doulaise","name":"Monsieur La Doulaise","group":"reczna","spec":"Monsieur+La+Doulaise"},{"id":"Style Script","name":"Style Script","group":"reczna","spec":"Style+Script"},{"id":"Mea Culpa","name":"Mea Culpa","group":"reczna","spec":"Mea+Culpa"},{"id":"Ballet","name":"Ballet","group":"reczna","spec":"Ballet"},{"id":"Birthstone","name":"Birthstone","group":"reczna","spec":"Birthstone"},{"id":"Lavishly Yours","name":"Lavishly Yours","group":"reczna","spec":"Lavishly+Yours"},{"id":"Oooh Baby","name":"Oooh Baby","group":"reczna","spec":"Oooh+Baby"},{"id":"Passions Conflict","name":"Passions Conflict","group":"reczna","spec":"Passions+Conflict"},{"id":"Send Flowers","name":"Send Flowers","group":"reczna","spec":"Send+Flowers"},{"id":"Licorice","name":"Licorice","group":"reczna","spec":"Licorice"},{"id":"Grechen Fuemen","name":"Grechen Fuemen","group":"reczna","spec":"Grechen+Fuemen"},{"id":"Dancing Script","name":"Dancing Script","group":"reczna","spec":"Dancing+Script:wght@400;700"},{"id":"Caveat","name":"Caveat","group":"reczna","spec":"Caveat:wght@400;700"},{"id":"Marck Script","name":"Marck Script","group":"reczna","spec":"Marck+Script"},{"id":"Pacifico","name":"Pacifico","group":"reczna","spec":"Pacifico"},{"id":"Yellowtail","name":"Yellowtail","group":"reczna","spec":"Yellowtail"},{"id":"Kalam","name":"Kalam","group":"reczna","spec":"Kalam:wght@400;700"},{"id":"Patrick Hand","name":"Patrick Hand","group":"reczna","spec":"Patrick+Hand"},{"id":"Amatic SC","name":"Amatic SC","group":"reczna","spec":"Amatic+SC:wght@400;700"},{"id":"Source Sans 3","name":"Source Sans 3","group":"grotesk","spec":"Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Inter","name":"Inter","group":"grotesk","spec":"Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400"},{"id":"Nunito","name":"Nunito","group":"grotesk","spec":"Nunito:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Lato","name":"Lato","group":"grotesk","spec":"Lato:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Montserrat","name":"Montserrat","group":"grotesk","spec":"Montserrat:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Poppins","name":"Poppins","group":"grotesk","spec":"Poppins:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Outfit","name":"Outfit","group":"grotesk","spec":"Outfit:wght@400;700"},{"id":"Manrope","name":"Manrope","group":"grotesk","spec":"Manrope:wght@400;700"},{"id":"Figtree","name":"Figtree","group":"grotesk","spec":"Figtree:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Plus Jakarta Sans","name":"Plus Jakarta Sans","group":"grotesk","spec":"Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Raleway","name":"Raleway","group":"grotesk","spec":"Raleway:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Josefin Sans","name":"Josefin Sans","group":"grotesk","spec":"Josefin+Sans:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Atkinson Hyperlegible","name":"Atkinson Hyperlegible","group":"grotesk","spec":"Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Commissioner","name":"Commissioner","group":"grotesk","spec":"Commissioner:wght@400;700"}];
+const FONTS = [{"id":"Cormorant Garamond","name":"Cormorant Garamond","group":"szeryf","spec":"Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Playfair Display","name":"Playfair Display","group":"szeryf","spec":"Playfair+Display:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Brygada 1918","name":"Brygada 1918","group":"szeryf","spec":"Brygada+1918:ital,wght@0,400;0,700;1,400;1,700"},{"id":"EB Garamond","name":"EB Garamond","group":"szeryf","spec":"EB+Garamond:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Libre Baskerville","name":"Libre Baskerville","group":"szeryf","spec":"Libre+Baskerville:ital,wght@0,400;0,700;1,400"},{"id":"Lora","name":"Lora","group":"szeryf","spec":"Lora:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Fraunces","name":"Fraunces","group":"szeryf","spec":"Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700"},{"id":"Bodoni Moda","name":"Bodoni Moda","group":"szeryf","spec":"Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700"},{"id":"Instrument Serif","name":"Instrument Serif","group":"szeryf","spec":"Instrument+Serif:ital,wght@0,400;1,400"},{"id":"Spectral","name":"Spectral","group":"szeryf","spec":"Spectral:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Crimson Pro","name":"Crimson Pro","group":"szeryf","spec":"Crimson+Pro:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Newsreader","name":"Newsreader","group":"szeryf","spec":"Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700"},{"id":"Literata","name":"Literata","group":"szeryf","spec":"Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400;1,7..72,700"},{"id":"Source Serif 4","name":"Source Serif 4","group":"szeryf","spec":"Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400;1,8..60,700"},{"id":"Alegreya","name":"Alegreya","group":"szeryf","spec":"Alegreya:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Vollkorn","name":"Vollkorn","group":"szeryf","spec":"Vollkorn:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Cardo","name":"Cardo","group":"szeryf","spec":"Cardo:ital,wght@0,400;0,700;1,400"},{"id":"Old Standard TT","name":"Old Standard TT","group":"szeryf","spec":"Old+Standard+TT:ital,wght@0,400;0,700;1,400"},{"id":"Gentium Book Plus","name":"Gentium Book Plus","group":"szeryf","spec":"Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Libre Caslon Text","name":"Libre Caslon Text","group":"szeryf","spec":"Libre+Caslon+Text:ital,wght@0,400;0,700;1,400"},{"id":"Merriweather","name":"Merriweather","group":"szeryf","spec":"Merriweather:ital,wght@0,400;0,700;1,400;1,700"},{"id":"PT Serif","name":"PT Serif","group":"szeryf","spec":"PT+Serif:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Cinzel","name":"Cinzel","group":"ozdobna","spec":"Cinzel:wght@400;700"},{"id":"Cormorant","name":"Cormorant","group":"ozdobna","spec":"Cormorant:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Yeseva One","name":"Yeseva One","group":"ozdobna","spec":"Yeseva+One"},{"id":"Gloock","name":"Gloock","group":"ozdobna","spec":"Gloock"},{"id":"Oranienbaum","name":"Oranienbaum","group":"ozdobna","spec":"Oranienbaum"},{"id":"Marcellus","name":"Marcellus","group":"ozdobna","spec":"Marcellus"},{"id":"Philosopher","name":"Philosopher","group":"ozdobna","spec":"Philosopher:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Tenor Sans","name":"Tenor Sans","group":"ozdobna","spec":"Tenor+Sans"},{"id":"Poiret One","name":"Poiret One","group":"ozdobna","spec":"Poiret+One"},{"id":"Unbounded","name":"Unbounded","group":"ozdobna","spec":"Unbounded:wght@400;700"},{"id":"Great Vibes","name":"Great Vibes","group":"reczna","spec":"Great+Vibes"},{"id":"Allura","name":"Allura","group":"reczna","spec":"Allura"},{"id":"Parisienne","name":"Parisienne","group":"reczna","spec":"Parisienne"},{"id":"Alex Brush","name":"Alex Brush","group":"reczna","spec":"Alex+Brush"},{"id":"Pinyon Script","name":"Pinyon Script","group":"reczna","spec":"Pinyon+Script"},{"id":"Italianno","name":"Italianno","group":"reczna","spec":"Italianno"},{"id":"Sacramento","name":"Sacramento","group":"reczna","spec":"Sacramento"},{"id":"Imperial Script","name":"Imperial Script","group":"reczna","spec":"Imperial+Script"},{"id":"Monsieur La Doulaise","name":"Monsieur La Doulaise","group":"reczna","spec":"Monsieur+La+Doulaise"},{"id":"Style Script","name":"Style Script","group":"reczna","spec":"Style+Script"},{"id":"Mea Culpa","name":"Mea Culpa","group":"reczna","spec":"Mea+Culpa"},{"id":"Ballet","name":"Ballet","group":"reczna","spec":"Ballet"},{"id":"Birthstone","name":"Birthstone","group":"reczna","spec":"Birthstone"},{"id":"Lavishly Yours","name":"Lavishly Yours","group":"reczna","spec":"Lavishly+Yours"},{"id":"Oooh Baby","name":"Oooh Baby","group":"reczna","spec":"Oooh+Baby"},{"id":"Passions Conflict","name":"Passions Conflict","group":"reczna","spec":"Passions+Conflict"},{"id":"Send Flowers","name":"Send Flowers","group":"reczna","spec":"Send+Flowers"},{"id":"Licorice","name":"Licorice","group":"reczna","spec":"Licorice"},{"id":"Grechen Fuemen","name":"Grechen Fuemen","group":"reczna","spec":"Grechen+Fuemen"},{"id":"Dancing Script","name":"Dancing Script","group":"reczna","spec":"Dancing+Script:wght@400;700"},{"id":"Caveat","name":"Caveat","group":"reczna","spec":"Caveat:wght@400;700"},{"id":"Marck Script","name":"Marck Script","group":"reczna","spec":"Marck+Script"},{"id":"Pacifico","name":"Pacifico","group":"reczna","spec":"Pacifico"},{"id":"Yellowtail","name":"Yellowtail","group":"reczna","spec":"Yellowtail"},{"id":"Kalam","name":"Kalam","group":"reczna","spec":"Kalam:wght@400;700"},{"id":"Patrick Hand","name":"Patrick Hand","group":"reczna","spec":"Patrick+Hand"},{"id":"Amatic SC","name":"Amatic SC","group":"reczna","spec":"Amatic+SC:wght@400;700"},{"id":"Source Sans 3","name":"Source Sans 3","group":"grotesk","spec":"Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Inter","name":"Inter","group":"grotesk","spec":"Inter:ital,opsz,wght@0,14..32,400;0,14..32,700;1,14..32,400;1,14..32,700"},{"id":"Nunito","name":"Nunito","group":"grotesk","spec":"Nunito:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Lato","name":"Lato","group":"grotesk","spec":"Lato:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Montserrat","name":"Montserrat","group":"grotesk","spec":"Montserrat:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Poppins","name":"Poppins","group":"grotesk","spec":"Poppins:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Outfit","name":"Outfit","group":"grotesk","spec":"Outfit:wght@400;700"},{"id":"Manrope","name":"Manrope","group":"grotesk","spec":"Manrope:wght@400;700"},{"id":"Figtree","name":"Figtree","group":"grotesk","spec":"Figtree:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Plus Jakarta Sans","name":"Plus Jakarta Sans","group":"grotesk","spec":"Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Raleway","name":"Raleway","group":"grotesk","spec":"Raleway:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Josefin Sans","name":"Josefin Sans","group":"grotesk","spec":"Josefin+Sans:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Atkinson Hyperlegible","name":"Atkinson Hyperlegible","group":"grotesk","spec":"Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700"},{"id":"Commissioner","name":"Commissioner","group":"grotesk","spec":"Commissioner:wght@400;700"}];
 FONTS.unshift(
   { id: "Archivo Black", name: "Archivo Black", group: "coloring", spec: "Archivo+Black" },
   { id: "Baloo 2", name: "Baloo 2", group: "coloring", spec: "Baloo+2:wght@700;800", regular: 700, bold: 800 },
@@ -229,6 +230,7 @@ const stack = document.querySelector("#stack");
 const src = document.querySelector("#src");
 const printBtn = document.querySelector("#print");
 const boldBtn = document.querySelector("#bold");
+const italicBtn = document.querySelector("#italic");
 const underBtn = document.querySelector("#under");
 const orientEl = document.querySelector("#orient");
 const layoutEl = document.querySelector("#layout");
@@ -239,7 +241,7 @@ const colorLabel = document.querySelector("#colorLabel");
 const outlineBtn = document.querySelector("#outline");
 const custom = document.querySelector("#custom");
 const colors = document.querySelector("#colors");
-let draft = { text: "", fontId: "Cormorant Garamond", size: 56, color: "#1c1916", bold: false, underline: false, outline: false, strokeMm: 0.3, layout: "auto", orient: "portrait" };
+let draft = { text: "", fontId: "Cormorant Garamond", size: 56, color: "#1c1916", bold: false, italic: false, underline: false, outline: false, strokeMm: 0.3, layout: "auto", orient: "portrait" };
 
 function fontOf(id) { return FONTS.find((f) => f.id === id) || FONTS[0]; }
 function stackOf(font) {
@@ -278,6 +280,7 @@ function load() {
     if (typeof p.size === "number") draft.size = clamp(p.size);
     if (typeof p.color === "string" && /^#[0-9a-fA-F]{6}$/.test(p.color)) draft.color = p.color;
     draft.bold = Boolean(p.bold);
+    draft.italic = Boolean(p.italic);
     draft.underline = Boolean(p.underline);
     draft.outline = Boolean(p.outline);
     if (Number.isFinite(p.strokeMm)) draft.strokeMm = clampStroke(p.strokeMm);
@@ -289,14 +292,14 @@ const measurementContext = document.createElement("canvas").getContext("2d");
 function measureInk(ch, font, size, underline) {
   const c = measurementContext;
   const px = size * (96 / 72);
-  c.font = weightOf(font) + " " + px + "px " + stackOf(font);
+  c.font = (draft.italic ? "italic " : "normal ") + weightOf(font) + " " + px + "px " + stackOf(font);
   const m = c.measureText(ch);
-  let down = m.actualBoundingBoxDescent || px * 0.2;
+  let down = m.actualBoundingBoxDescent ?? px * 0.2;
   if (underline) down += px * 0.34;
   return {
     left: m.actualBoundingBoxLeft || 0,
     right: m.actualBoundingBoxRight || m.width || px,
-    up: m.actualBoundingBoxAscent || px * 0.8,
+    up: m.actualBoundingBoxAscent ?? px * 0.8,
     down
   };
 }
@@ -345,6 +348,12 @@ function paint() {
   const ink = draft.outline ? "transparent" : draft.color;
   const edge = draft.outline ? draft.strokeMm + "mm " + draft.color : "0 transparent";
   const style = "font-family:" + stackOf(font) + ";font-size:" + draft.size + "pt;font-weight:" + weightOf(font) + ";color:" + ink + ";-webkit-text-fill-color:" + ink + ";-webkit-text-stroke:" + edge + ";line-height:" + lhOf(font) + ";text-decoration:" + (draft.underline ? "underline" : "none") + ";text-decoration-color:" + draft.color + ";text-underline-offset:0.14em" + (draft.outline ? ";text-decoration-thickness:" + draft.strokeMm + "mm" : "");
+  // One common scale and baseline for every glyph, including punctuation.
+  const reference = poster ? [...chars, ...Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzĄĆĘŁŃÓŚŹŻąćęłńóśźż0123456789.,!?()")].map(ch => measureInk(ch, font, draft.size, draft.underline)) : [];
+  const maxWidth = Math.max(1, ...reference.map(m => m.left + m.right));
+  const maxUp = Math.max(0, ...reference.map(m => m.up));
+  const maxDown = Math.max(0, ...reference.map(m => m.down));
+  const sharedScale = Math.min(fitPage ? Infinity : 1, (box.contentW * 0.98 - (draft.outline ? stroke : 0)) / maxWidth, (box.contentH * 0.98 - (draft.outline ? stroke : 0)) / Math.max(1, maxUp + maxDown));
   for (let i = 0; i < pages; i++) {
     const sheet = document.createElement("article");
     sheet.className = "sheet";
@@ -359,14 +368,11 @@ function paint() {
     }
     if (poster && chars[i]) {
       const ink = measureInk(chars[i], font, draft.size, draft.underline);
-      const outlineSpace = draft.outline ? stroke : 0;
-      const maxW = box.contentW * 0.98 - outlineSpace;
-      const maxH = box.contentH * 0.98 - outlineSpace;
-      const scaleFit = Math.min(fitPage ? Infinity : 1, maxW / (ink.left + ink.right), maxH / (ink.up + ink.down));
+      const scaleFit = sharedScale;
       const px = draft.size * (96 / 72) * scaleFit;
       const left = ink.left * scaleFit, right = ink.right * scaleFit, up = ink.up * scaleFit, down = ink.down * scaleFit;
       const x = box.width / 2 - (right - left) / 2;
-      const y = box.height / 2 - (down - up) / 2;
+      const y = box.height / 2 + (maxUp - maxDown) * scaleFit / 2;
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
       svg.setAttribute("width", "100%");
@@ -382,6 +388,8 @@ function paint() {
       t.setAttribute("font-family", stackOf(font));
       t.setAttribute("font-size", String(px));
       t.setAttribute("font-weight", String(weightOf(font)));
+      t.setAttribute("font-style", draft.italic ? "italic" : "normal");
+
       t.textContent = chars[i];
       svg.appendChild(t);
       if (draft.underline) {
@@ -423,6 +431,7 @@ function syncControls() {
   sizeEl.value = String(draft.size);
   sizeNum.value = String(draft.size);
   boldBtn.setAttribute("aria-pressed", String(draft.bold));
+  italicBtn.setAttribute("aria-pressed", String(draft.italic));
   underBtn.setAttribute("aria-pressed", String(draft.underline));
   orientEl.value = draft.orient;
   layoutEl.value = draft.layout;
@@ -469,6 +478,7 @@ sizeNum.addEventListener("change", () => commit({ size: sizeNum.value === "" ? d
 strokeEl.addEventListener("change", () => commit({ strokeMm: strokeEl.value === "" ? draft.strokeMm : clampStroke(strokeEl.value) }));
 layoutEl.addEventListener("change", () => commit({ layout: layoutEl.value }));
 boldBtn.addEventListener("click", () => commit({ bold: !draft.bold }));
+italicBtn.addEventListener("click", () => commit({ italic: !draft.italic }));
 underBtn.addEventListener("click", () => commit({ underline: !draft.underline }));
 orientEl.addEventListener("change", () => commit({ orient: orientEl.value }));
 outlineBtn.addEventListener("click", () => commit({ outline: !draft.outline }));

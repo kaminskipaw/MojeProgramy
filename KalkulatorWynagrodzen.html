@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator wynagrodzeń i L4</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#4b5c72;--paper:#fff;--line:#d8e2ee;--brand:#1454bf;--wash:#edf4ff}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fb;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:28px clamp(14px,4vw,36px) 48px}
+a{color:var(--brand);text-underline-offset:3px}
+header{margin:20px 0 25px;padding:clamp(20px,5vw,40px);color:white;background:linear-gradient(115deg,#112c56,#1454bf);border-radius:24px}
+h1{font-size:clamp(1.9rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px}
+h2,h3,p{margin:0 0 12px}
+header p{color:#e2edff;margin:0}
+.layout{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);gap:20px;align-items:start}
+.panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 8px 26px #12274d09}
+.fields,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:650;font-size:.92rem;min-width:0}
+input:not([type=checkbox]),select{display:block;width:100%;min-width:0;margin-top:5px;border:1px solid #aebdd0;border-radius:9px;background:white;color:var(--ink);font:inherit;font-weight:500;min-height:44px;padding:8px}
+.check{display:flex;align-items:center;gap:8px;min-height:44px}
+.check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--brand)}
+fieldset{padding:14px 0 0;margin:16px 0 0;border:0;border-top:1px solid var(--line);min-inline-size:0}
+legend{font-weight:750;padding:0 8px 0 0}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700}
+details .fields{margin-top:10px}
+button{border:0;border-radius:10px;background:var(--brand);color:white;font:inherit;font-weight:750;padding:12px 20px;width:100%;margin-top:16px;cursor:pointer}
+button:hover{background:#103f92}
+:focus-visible{outline:3px solid #0074cf;outline-offset:3px}
+.muted,small{color:var(--muted)}
+small{display:block;font-weight:450}
+.metric{padding:12px;background:var(--wash);border-radius:12px}
+.metric strong{display:block;font-size:clamp(1rem,3vw,1.55rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.amount{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.045em;font-weight:800;line-height:1.1;color:#154699;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0 14px}
+caption{text-align:left;font-weight:750;font-size:1rem;margin-bottom:4px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+th:not(:first-child),td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+td{overflow-wrap:anywhere}
+article+article{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.error{color:#a11622;margin:8px 0 0}
+footer{margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+@media(max-width:360px){.fields,.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<a href="./index.html">← Moje programy</a>
+<header><h1>Kalkulator wynagrodzeń</h1><p>Brutto, netto i wypłata na L4 · Polska, 2026</p></header>
+<div class="layout">
+<form class="panel" id="calculator">
+<h2>Dane do obliczeń</h2>
+<div class="fields">
+<label>Rodzaj umowy<select id="contract"><option value="employment">Umowa o pracę</option><option value="mandate">Umowa zlecenia</option><option value="work">Umowa o dzieło</option></select></label>
+<label>Kwota brutto (zł)<input id="gross" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" required value="7000"></label>
+<label id="jobCosts">Koszty pracownicze<select id="costs"><option value="250">250 zł</option><option value="300">300 zł (dojazd)</option><option value="0">0 zł</option></select></label>
+<label>Kwota zmniejszająca PIT<select id="taxReduction"><option value="300">300 zł</option><option value="150">150 zł</option><option value="100">100 zł</option><option value="0">0 zł</option></select></label>
+<label class="check" id="youthRow"><input type="checkbox" id="youth"> Ulga dla młodych</label>
+<label class="check" id="copyrightRow" hidden><input type="checkbox" id="copyright"> 50% kosztów autorskich</label>
+<label class="full" id="mandateRow" hidden>Ubezpieczenie na zleceniu<select id="mandate"><option value="full">Składki społeczne i zdrowotna</option><option value="health">Tylko zdrowotna (zbieg tytułów)</option><option value="student">Uczeń lub student przed 26. rokiem życia</option></select></label>
+<label class="check full" id="optionalRow" hidden><input type="checkbox" id="optionalSick"> Dobrowolna składka chorobowa</label>
+<label class="check full" id="flatRow" hidden><input type="checkbox" id="flat"> Ryczałt 12% dla kwalifikującej się umowy do 200 zł</label>
+</div>
+<fieldset id="employmentL4">
+<legend>Zwolnienie lekarskie</legend>
+<label class="check"><input type="checkbox" id="sick"> Uwzględnij L4</label>
+<div id="sickFields" hidden>
+<div class="fields">
+<label>Od<input id="start" type="date" min="2026-01-01" max="2026-12-31" value="2026-12-04"></label>
+<label>Do (włącznie)<input id="end" type="date" min="2026-01-01" max="2026-12-31" value="2026-12-06"></label>
+<label>Stawka świadczenia<select id="rate"><option value="80">80% podstawy</option><option value="100">100% podstawy</option></select></label>
+<label>Pozostałe dni wynagrodzenia chorobowego<input id="remaining" type="number" min="0" max="33" step="1" value="33"><small>Wpisz 0, jeśli od pierwszego dnia przysługuje zasiłek.</small></label>
+<label class="full">Podstawa chorobowego po składkach (zł)<input id="base" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="Automatycznie z podanego brutto"><small>Jeśli masz podstawę ustaloną przez kadry, wpisz ją tutaj. Domyślna podstawa to brutto pomniejszone o 13,71%.</small></label>
+</div>
+</div>
+</fieldset>
+<p class="error" id="error" role="alert" hidden></p>
+<button type="submit">Oblicz wypłatę</button>
+</form>
+<section class="panel" id="result" aria-labelledby="resultsTitle" aria-live="polite">
+<h2 id="resultsTitle">Wynik obliczeń</h2>
+<div id="breakdown"></div>
+</section>
+</div>
+<footer class="panel">
+<details>
+<summary>Założenia i źródła obliczeń</summary>
+<p>Szacunek dotyczy jednej umowy w Polsce w 2026 r. i zaliczki PIT 12% w pierwszym progu. Kalkulator zakłada dostępność wybranej ulgi i kosztów oraz nie sprawdza ich rocznych limitów. Pomija PPK, roczny limit podstawy składek emerytalno-rentowych, ograniczenie składki zdrowotnej przy niskich wypłatach oraz rozliczenie roczne. Dzieło oznacza umowę poza własnym pracodawcą i niewykonywaną na jego rzecz.</p>
+<p>Symulacja L4 dotyczy etatu ze stałą pensją, grafikiem od poniedziałku do piątku i prawem do świadczenia. Podstawa L4 zwykle zależy od wynagrodzeń z poprzednich 12 miesięcy. Domyślne wyliczenie zakłada stałe wynagrodzenie, więc przy premiach, zmianie pensji lub zastosowaniu ustawowego minimum użyj podstawy z kadr. Wpisz pozostałe dni z limitu 33 lub 14 dni. Rozliczenie netto zakłada jednego płatnika wynagrodzenia i zasiłku w miesiącu, w tym wspólną zaliczkę PIT. Gdy płaci bezpośrednio ZUS, wypłaty i zaliczki mogą się różnić. Kalkulator uwzględnia święta ustawowe w 2026 r. Dodatkowe dni wolne wyznaczone przez pracodawcę zależą od grafiku.</p>
+<p><a href="https://www.zus.pl/swiadczenia/zasilki/zasilek-chorobowy/podstawa-wymiaru/dla-pracownikow">ZUS · podstawa świadczeń</a> · <a href="https://www.pip.gov.pl/dla-pracodawcow/porady-prawne/wynagrodzenie-za-prace">PIP · wynagrodzenie chorobowe</a> · <a href="https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-pracy">MF · dochody z pracy</a> · <a href="https://podatki.gov.pl/podatki-osobiste/pit/informacje-podstawowe/co-jest-opodatkowane/dochody-z-umowy-zlecenia-lub-o-dzielo">MF · zlecenie i dzieło</a></p>
+</details>
+</footer>
+</main>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const value = id => byId(id).value;
+const number = id => Number(value(id));
+const checked = id => byId(id).checked;
+const round = amount => Math.round((amount + 1e-8) * 100) / 100;
+const pln = new Intl.NumberFormat("pl-PL", {style: "currency", currency: "PLN"});
+const monthName = new Intl.DateTimeFormat("pl-PL", {month: "long", year: "numeric", timeZone: "UTC"});
+const dayMs = 86400000;
+const holidays = new Set([
+  "01-01", "01-06", "04-05", "04-06", "05-01", "05-03", "05-24",
+  "06-04", "08-15", "11-01", "11-11", "12-24", "12-25", "12-26"
+]);
+
+function dayKind(date) {
+  const weekday = date.getUTCDay();
+  if (weekday === 6) return 1;
+  if (weekday === 0) return 2;
+  return holidays.has(date.toISOString().slice(5, 10)) ? 3 : 0;
+}
+
+function payroll(settings, salary, sickPay = 0, benefit = 0) {
+  const {employment, mandate, mode, youth, reduction, jobCosts, optionalSick, copyright, flat} = settings;
+  const social = employment || (mandate && mode === "full");
+  const pension = social ? round(salary * .0976) : 0;
+  const disability = social ? round(salary * .015) : 0;
+  const sickness = employment || (social && optionalSick) ? round(salary * .0245) : 0;
+  const contributions = round(pension + disability + sickness);
+  const contractIncome = round(salary + sickPay - contributions);
+  const health = employment || (mandate && mode !== "student") ? round(contractIncome * .09) : 0;
+  const exempt = !flat && (youth || (mandate && mode === "student"));
+  const costs = exempt ? 0 : employment ? Math.min(contractIncome, jobCosts)
+    : round(contractIncome * (copyright ? .5 : .2));
+  const taxBase = Math.round(round((exempt ? 0 : contractIncome - costs) + benefit));
+  const pit = flat ? Math.round(salary * .12) : Math.max(0, Math.round(taxBase * .12 - reduction));
+  return {salary, sickPay, benefit, pension, disability, sickness, health, costs, pit,
+    total: round(salary + sickPay + benefit), net: round(salary + sickPay + benefit - contributions - health - pit)};
+}
+
+function countMonth(first, last, start, end, remaining, skipWeekend) {
+  const counts = [0, 0, 0, 0];
+  const paid = [0, 0, 0, 0];
+  let workdays = 0;
+  for (let time = first; time <= last; time += dayMs) {
+    const kind = dayKind(new Date(time));
+    if (kind === 0) workdays++;
+    if (time < start || time > end || (skipWeekend && (kind === 1 || kind === 2))) continue;
+    counts[kind]++;
+    if (remaining > 0) {
+      paid[kind]++;
+      remaining--;
+    }
+  }
+  return {counts, paid, workdays, remaining};
+}
+
+function sickMonth(settings, month, dayRate) {
+  const {counts, paid, workdays} = month;
+  const total = counts.reduce((sum, days) => sum + days, 0);
+  const paidDays = paid.reduce((sum, days) => sum + days, 0);
+  let salary = settings.gross;
+  if (counts[0] === workdays) salary = 0;
+  else if (counts[0] > 0) salary = Math.max(0, round(salary - round(salary / 30) * total));
+  return payroll(settings, salary, round(paidDays * dayRate), round((total - paidDays) * dayRate));
+}
+
+function payrollRows(pay) {
+  const rows = [
+    ["Wynagrodzenie zasadnicze brutto", pay.salary], ["Wynagrodzenie chorobowe brutto", pay.sickPay],
+    ["Zasiłek chorobowy brutto", pay.benefit], ["Łącznie brutto", pay.total],
+    ["Składka emerytalna", pay.pension], ["Składka rentowa", pay.disability],
+    ["Składka chorobowa", pay.sickness], ["Składka zdrowotna", pay.health],
+    ["Koszty uzyskania przychodu", pay.costs], ["Zaliczka PIT", pay.pit]
+  ];
+  return '<table><caption>Rozliczenie wypłaty</caption><tbody>' + rows.map(([label, amount]) =>
+    '<tr><th scope="row">' + label + '</th><td>' + pln.format(amount) + '</td></tr>').join("") + '</tbody></table>';
+}
+
+function signed(amount) {
+  return (amount > 0 ? "+" : "") + pln.format(amount);
+}
+
+function sickResults(settings, start, end) {
+  const base = number("base") || round(settings.gross * .8629);
+  const dayRate = round(base * number("rate") / 3000);
+  const normal = payroll(settings, settings.gross).net;
+  let remaining = number("remaining");
+  let remainingWithoutWeekends = remaining;
+  let html = "";
+  const firstDate = new Date(start);
+  for (let month = firstDate.getUTCMonth(); month <= new Date(end).getUTCMonth(); month++) {
+    const first = Date.UTC(2026, month, 1);
+    const last = Date.UTC(2026, month + 1, 0);
+    const actual = countMonth(first, last, start, end, remaining, false);
+    const comparison = countMonth(first, last, start, end, remainingWithoutWeekends, true);
+    remaining = actual.remaining;
+    remainingWithoutWeekends = comparison.remaining;
+    const pay = sickMonth(settings, actual, dayRate);
+    const withoutWeekends = sickMonth(settings, comparison, dayRate);
+    const names = ["Dni pracy (pn.–pt.)", "Soboty", "Niedziele", "Święta (pn.–pt.)"];
+    const rows = actual.counts.map((days, index) =>
+      '<tr><th scope="row">' + names[index] + '</th><td>' + days + '</td><td>' +
+      pln.format(round(days * dayRate)) + '</td></tr>').join("");
+    html += '<article><h3>' + monthName.format(first) + '</h3><div class="amount">' +
+      pln.format(pay.net) + '</div><p class="muted">Netto z L4</p><div class="metrics">' +
+      '<div class="metric">Netto bez L4<strong>' + pln.format(normal) + '</strong>Różnica ' + signed(round(pay.net - normal)) + '</div>' +
+      '<div class="metric">Netto przy pominięciu sobót i niedziel L4<strong>' + pln.format(withoutWeekends.net) +
+      '</strong>Wpływ weekendów ' + signed(round(pay.net - withoutWeekends.net)) + '</div></div>' +
+      '<table><caption>Świadczenie za dni L4 · ' + pln.format(dayRate) +
+      ' brutto za dzień</caption><thead><tr><th scope="col">Rodzaj dnia</th><th scope="col">Dni</th><th scope="col">Brutto</th></tr></thead><tbody>' +
+      rows + '</tbody></table>' + payrollRows(pay) + '</article>';
+  }
+  return html + '<p class="muted">Porównanie weekendowe pomija soboty i niedziele wyłącznie w symulacji. Gdy L4 przypada tylko w dni wolne i przepracowano całą normę, pensja zasadnicza pozostaje pełna. Jeśli L4 obejmuje też dni pracy, weekend może zmniejszyć pensję zasadniczą i równocześnie zwiększyć świadczenie.</p>';
+}
+
+function syncFields() {
+  const employment = value("contract") === "employment";
+  const mandate = value("contract") === "mandate";
+  const student = mandate && value("mandate") === "student";
+  const flatAvailable = !employment && number("gross") <= 200;
+  byId("flatRow").hidden = !flatAvailable;
+  const flat = flatAvailable && checked("flat");
+  byId("jobCosts").hidden = !employment;
+  byId("mandateRow").hidden = !mandate;
+  byId("optionalRow").hidden = !mandate || value("mandate") !== "full";
+  byId("copyrightRow").hidden = employment || mandate || flat;
+  byId("youthRow").hidden = (!employment && !mandate) || student || flat;
+  byId("taxReduction").disabled = flat;
+  byId("employmentL4").hidden = !employment;
+  byId("sickFields").hidden = !employment || !checked("sick");
+  for (const input of byId("sickFields").querySelectorAll("input,select")) input.disabled = byId("sickFields").hidden;
+  for (const id of ["start", "end", "remaining"]) byId(id).required = !byId("sickFields").hidden;
+}
+
+function showResults() {
+  const employment = value("contract") === "employment";
+  const mandate = value("contract") === "mandate";
+  const settings = {employment, mandate, mode: value("mandate"), gross: number("gross"),
+    youth: (employment || mandate) && checked("youth"), reduction: number("taxReduction"),
+    jobCosts: number("costs"), optionalSick: checked("optionalSick"),
+    copyright: !employment && !mandate && checked("copyright"),
+    flat: !employment && number("gross") <= 200 && checked("flat")};
+  const breakdown = byId("breakdown");
+  const error = byId("error");
+  error.hidden = true;
+  if (employment && checked("sick")) {
+    const start = Date.parse(value("start"));
+    const end = Date.parse(value("end"));
+    if (end < start) {
+      error.textContent = "Data końcowa nie może być wcześniejsza niż data początkowa.";
+      error.hidden = false;
+      breakdown.replaceChildren();
+      return;
+    }
+    breakdown.innerHTML = sickResults(settings, start, end);
+    return;
+  }
+  const pay = payroll(settings, settings.gross);
+  breakdown.innerHTML = '<div class="amount">' + pln.format(pay.net) +
+    '</div><p class="muted">Wynagrodzenie netto</p>' + payrollRows(pay);
+  if (!employment) {
+    breakdown.insertAdjacentHTML("beforeend", '<small>Symulacja wypłaty z L4 jest dostępna dla umowy o pracę. W przypadku zlecenia prawo do zasiłku zależy m.in. od ubezpieczenia chorobowego, a kwota wynagrodzenia za wykonane zlecenie zależy od umowy.</small>');
+  }
+}
+
+byId("calculator").addEventListener("input", syncFields);
+byId("calculator").addEventListener("change", syncFields);
+byId("calculator").addEventListener("submit", event => {
+  event.preventDefault();
+  showResults();
+});
+syncFields();
+showResults();
+</script>
+</body>
+</html>

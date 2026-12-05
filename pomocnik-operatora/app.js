@@ -246,12 +246,12 @@ function updateWedgeDiagram({ depth, length, width, soil, water, result, valid }
   set('diagram-depth', meters(depth));
   set('diagram-reach', meters(valid ? result.reach : null));
   set('diagram-distance', meters(valid ? result.distance : null));
-  set('diagram-length', meters(length));
-  set('diagram-width', meters(width));
+  set('diagram-length', meters(showSlopes ? length + 2 * run : null));
+  set('diagram-width', meters(showSlopes ? width + 2 * run : null));
   set('diagram-slope-run', meters(showSlopes ? run : null));
   updatePlanVolume({ length, width, depth, run, soil, showSlopes });
   set('training-plan-note', showSlopes
-    ? 'Jasny prostokąt to dno. Ciemny pas pokazuje cztery skarpy modelowe. Każda ma taki sam poziomy wysięg. Rzut szkoleniowy.'
+    ? 'Jasny prostokąt to dno. Ciemny pas pokazuje cztery skarpy modelowe. Wymiary u góry uwzględniają wysięg skarpy po obu stronach. Rzut szkoleniowy.'
     : !completePlan ? 'Wpisz długość i szerokość dna. Do rysowania skarp podaj też głębokość.'
       : wet ? 'Rzut dna. Przy nawodnieniu lub sączeniu model nie rysuje skarp.'
         : 'Rzut dna. Uzupełnij poprawną głębokość, aby zobaczyć skarpy modelowe.');

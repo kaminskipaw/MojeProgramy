@@ -68,3 +68,22 @@ test('linia bez danych, za mały odstęp, praca pod linią i brak sygnalizatora'
   assert.match(math.lineCheck(110, 'no', 15, 'no').issues[0], /sygnalizator/);
   assert.deepEqual(math.lineCheck(110, 'no', 15, 'yes').issues, []);
 });
+
+test('kubatura prostokątnego wykopu z czterema skarpami i spulchnienie', () => {
+  const values = { length: 6, width: 2, depth: 2 };
+  const vertical = math.slopedVolume({ ...values, run: 0 });
+  assert.equal(vertical.bank, 24);
+  assert.equal(vertical.slopeAngle, 90);
+  assert.equal(vertical.loose, null);
+
+  const sand = math.slopedVolume({ ...values, run: 3, swell: [5, 15] });
+  assert.equal(sand.bank, 96);
+  assert.ok(Math.abs(sand.loose[0] - 100.8) < 1e-10);
+  assert.ok(Math.abs(sand.loose[1] - 110.4) < 1e-10);
+  assert.ok(Math.abs(sand.slopeAngle - 33.69006752598) < 1e-10);
+
+  const rock = math.slopedVolume({ ...values, run: 2 });
+  assert.ok(Math.abs(rock.bank - 200 / 3) < 1e-10);
+  assert.equal(rock.slopeAngle, 45);
+  assert.equal(rock.loose, null);
+});

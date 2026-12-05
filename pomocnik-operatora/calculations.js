@@ -51,6 +51,18 @@ const OperatorMath = (() => {
     return { ratio, applicable, reach, distance: reach + 0.6 };
   }
 
+  function slopedVolume({ length, width, depth, run, swell }) {
+    // At height z each side of the floor grows by 2 × run × z / depth.
+    const bank = depth * (length * width + run * (length + width) + 4 * run ** 2 / 3);
+    const slopeAngle = Math.atan2(depth, run) * 180 / Math.PI;
+    const loose = swell ? swell.map(percent => excavation(null, bank, percent).loose) : null;
+    return {
+      bank: Number.isFinite(bank) && bank > 0 ? bank : null,
+      slopeAngle,
+      loose: loose?.every(Number.isFinite) && bank > 0 ? loose : null
+    };
+  }
+
   function lineCheck(voltage, position, distance, detector) {
     const minimum = lineMinimum(voltage);
     const issues = [];
@@ -65,7 +77,7 @@ const OperatorMath = (() => {
     return { minimum, issues };
   }
 
-  return { decimal, excavation, trips, pile, lineMinimum, trainingWedge, lineCheck };
+  return { decimal, excavation, trips, pile, lineMinimum, trainingWedge, slopedVolume, lineCheck };
 })();
 
 if (typeof module !== 'undefined') module.exports = OperatorMath;

@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1a211e">
   <title>Pomocnik operatora</title>
   <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="calculations.js?v=6"></script>
-  <script defer src="app.js?v=8"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script defer src="calculations.js?v=9"></script>
+  <script defer src="app.js?v=9"></script>
 </head>
 <body>
   <header class="masthead">
@@ -171,22 +171,36 @@
                 </dl>
               </div>
               <div id="training-plan" hidden>
-                <svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="Rzut szkoleniowy wykopu. Dno i modelowe skarpy opisano poniżej.">
-                  <g id="training-plan-slopes" hidden>
-                    <rect id="training-plan-opening" class="wedge-area"/>
-                    <path id="training-plan-corners" class="line"/>
-                  </g>
-                  <rect id="training-plan-floor" class="soil plan-floor"/>
-                  <path id="training-plan-dim" class="line"/>
-                  <text x="180" y="27" text-anchor="middle">Długość</text>
-                  <text x="180" y="208" text-anchor="middle">Szerokość dna</text>
-                </svg>
+                <div class="plan-with-volume">
+                  <svg class="diagram" viewBox="0 0 240 186" role="img" aria-label="Rzut szkoleniowy wykopu. Jasne pole to dno, a ciemniejsze pola to skarpy.">
+                    <g id="training-plan-slopes" hidden>
+                      <rect id="training-plan-opening" class="wedge-area"/>
+                      <path id="training-plan-corners" class="line"/>
+                    </g>
+                    <rect id="training-plan-floor" class="soil plan-floor"/>
+                  </svg>
+                  <div class="plan-volume">
+                    <h4>Kubatura ze skarpami</h4>
+                    <dl class="volume-data" aria-live="polite">
+                      <div><dt>W gruncie</dt><dd id="diagram-bank-volume">–</dd></div>
+                      <div><dt>Urobek luzem</dt><dd id="diagram-loose-volume">–</dd></div>
+                    </dl>
+                    <p class="hint" id="diagram-swell"></p>
+                    <label class="volume-material" id="training-rock-field" hidden>Skała do szacowania spulchnienia
+                      <select id="training-rock-swell">
+                        <option value="">Wybierz przykład</option>
+                        <option value="marl">Margiel słabo spękany</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
                 <dl class="diagram-data" aria-live="polite">
                   <div><dt>Długość</dt><dd id="diagram-length">–</dd></div>
                   <div><dt>Szerokość dna</dt><dd id="diagram-width">–</dd></div>
                   <div id="training-plan-run" hidden><dt>Skarpa na stronę</dt><dd id="diagram-slope-run">–</dd></div>
                 </dl>
                 <p class="hint" id="training-plan-note"></p>
+                <p class="hint">Orientacyjne zakresy po odspojeniu zależą od materiału. <a href="https://npn.gov.pl/uploads/files/6790a22dd3aa2877485084.pdf#page=30">Źródło spulchnienia: SST-01-H, tabela 1</a></p>
               </div>
               <p class="hint" id="training-visual-note"></p>
             </div>

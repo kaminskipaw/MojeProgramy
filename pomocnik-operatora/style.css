@@ -124,3 +124,15 @@ footer { margin-top: 33px !important; padding-block: 14px 23px; border-top: 1px 
 .training-water path { fill: none; stroke: currentColor; stroke-width: 2; }
 
 .plan-floor { fill: #f4e3c9; }
+
+.plan-with-volume { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; align-items: start; }
+.plan-volume { border: 1px solid #b8c5b9; border-radius: 9px; background: #eef0e9; padding: 9px; }
+.plan-volume h4 { margin: 0 0 7px; color: var(--ink); font-size: .92rem; }
+.volume-data { margin: 0 0 5px; }
+.volume-data dt { color: var(--muted); font-size: .79rem; }
+.volume-data dd { margin: 0 0 5px; font-size: 1.05rem; font-weight: 750; overflow-wrap: anywhere; }
+.volume-material { display: block; margin-top: 6px; font-size: .78rem; }
+.volume-material select { width: 100%; }
+@media (max-width: 350px) {
+  .plan-with-volume { grid-template-columns: 1fr; }
+}

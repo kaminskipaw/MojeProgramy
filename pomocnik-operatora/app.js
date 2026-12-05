@@ -172,13 +172,13 @@ function updateWedge() {
 
   set('training-type', result.ratio === null ? 'Brak pozycji porównawczej w tabeli WIT.' :
     `${{ sand: 'Piasek suchy bez spoiwa', low: 'Grunt mało spoisty w przykładzie WIT', rock: 'Skały spękane w przykładzie WIT', clay: 'Glina małowilgotna, zwarta' }[soil]}. Proporcja w ćwiczeniu WIT h:a = 1:${display(result.ratio)}.`);
-  updateWedgeDiagram({ depth, length, width, water, result, valid });
+  updateWedgeDiagram({ depth, length, width, soil, water, result, valid });
   status('training-result', valid
     ? `Wynik ćwiczenia od krawędzi: ${display(result.distance)} m. Zasięg modelowy: ${display(result.reach)} m (głębokość × ${display(result.ratio)}). Dodano 0,6 m poza zasięgiem. Do wykorzystania wyłącznie w ćwiczeniu.`
     : `Brak wyniku ćwiczenia. ${errors.join(' ')}`, true);
 }
 
-function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
+function updateWedgeDiagram({ depth, length, width, soil, water, result, valid }) {
   const plan = choice('training-view') === 'plan';
   show('training-cross', !plan);
   show('training-plan', plan);
@@ -212,12 +212,12 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
   const floorWidth = completePlan ? length / size : 176;
   const floorHeight = completePlan ? width / size : 75;
   const inset = run / size;
-  const scale = completePlan ? Math.min(256 / (floorWidth + 2 * inset), 128 / (floorHeight + 2 * inset)) : 1;
+  const scale = completePlan ? Math.min(202 / (floorWidth + 2 * inset), 146 / (floorHeight + 2 * inset)) : 1;
   const frameWidth = Math.max(5, floorWidth * scale);
   const frameHeight = Math.max(5, floorHeight * scale);
   const slopeWidth = inset * scale;
-  const left = 180 - frameWidth / 2;
-  const top = 112 - frameHeight / 2;
+  const left = 120 - frameWidth / 2;
+  const top = 93 - frameHeight / 2;
   const right = left + frameWidth;
   const planBottom = top + frameHeight;
   const floor = byId('training-plan-floor');
@@ -225,9 +225,6 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
   floor.setAttribute('y', top);
   floor.setAttribute('width', frameWidth);
   floor.setAttribute('height', frameHeight);
-  const guideX = right + slopeWidth + 12;
-  byId('training-plan-dim').setAttribute('d', `M${left} 42H${right}M${left} 36v12M${right} 36v12M${guideX} ${top}V${planBottom}m-5 0h10M${guideX - 5} ${top}h10`);
-
   show('training-plan-slopes', showSlopes);
   show('training-plan-run', showSlopes);
   if (showSlopes) {
@@ -252,6 +249,7 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
   set('diagram-length', meters(length));
   set('diagram-width', meters(width));
   set('diagram-slope-run', meters(showSlopes ? run : null));
+  updatePlanVolume({ length, width, depth, run, soil, showSlopes });
   set('training-plan-note', showSlopes
     ? 'Jasny prostokąt to dno. Ciemny pas pokazuje cztery skarpy modelowe. Każda ma taki sam poziomy wysięg. Rzut szkoleniowy.'
     : !completePlan ? 'Wpisz długość i szerokość dna. Do rysowania skarp podaj też głębokość.'
@@ -259,6 +257,26 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
         : 'Rzut dna. Uzupełnij poprawną głębokość, aby zobaczyć skarpy modelowe.');
   const material = byId('training-soil').selectedOptions[0].text;
   set('training-visual-note', `${material} · ${wet ? 'nawodnienie lub sączenie — bez linii klina' : 'sucho'}${!plan && valid ? ' · kropka oznacza punkt modelowy w ćwiczeniu' : ''}.`);
+}
+
+const planSwellReferences = {
+  sand: { range: [5, 15], example: 'Piasek suchy bez spoiwa' },
+  low: { range: [15, 25], example: 'Przykład: żwir małospoisty' },
+  clay: { range: [25, 35], example: 'Glina małowilgotna, zwarta' },
+  marl: { range: [30, 45], example: 'Margiel miękki lub średnio twardy, słabo spękany' }
+};
+
+function updatePlanVolume({ length, width, depth, run, soil, showSlopes }) {
+  const rock = soil === 'rock';
+  show('training-rock-field', rock);
+  const reference = planSwellReferences[rock ? field('training-rock-swell') : soil];
+  const volume = showSlopes ? OperatorMath.slopedVolume({ length, width, depth, run, swell: reference?.range }) : null;
+  set('diagram-bank-volume', volume?.bank ? `${display(volume.bank)} m³` : '–');
+  set('diagram-loose-volume', volume?.loose ? `${volume.loose.map(display).join('–')} m³` : '–');
+  const angle = volume?.bank ? ` Kąt skarpy od poziomu: ${display(volume.slopeAngle)}°.` : '';
+  set('diagram-swell', (reference
+    ? `${reference.example} · spulchnienie ${reference.range.join('–')}%.`
+    : 'Spulchnienie skały zależy od jej rodzaju. Kategoria III według WIT opisuje tu model skarpy.') + angle);
 }
 
 function updateLine() {

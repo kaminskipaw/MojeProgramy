@@ -31,7 +31,7 @@ function number(id, min = 0, max = Infinity, inclusive = false) {
 }
 
 function route(focus = false) {
-  const id = ['wykop', 'halda', 'bhp'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'wykop';
+  const id = ['wykop', 'halda', 'bhp', 'linia'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'wykop';
   document.querySelectorAll('.page').forEach(section => {
     section.hidden = section.id !== id;
   });
@@ -367,13 +367,8 @@ document.addEventListener('input', ({ target }) => {
     }
     updatePile();
   }
-  if (page === 'bhp') {
-    if (target.id.startsWith('training-')) {
-      updateWedge();
-    } else {
-      updateLine();
-    }
-  }
+  if (page === 'bhp' && target.id.startsWith('training-')) updateWedge();
+  if (page === 'linia') updateLine();
 });
 
 route();

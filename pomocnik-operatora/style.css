@@ -30,7 +30,7 @@ h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: .96; letter-spacing: -.07
 h1 span { color: var(--orange); }
 .hero p { margin-top: 20px; color: #d0dad1; max-width: 43ch; font-size: 1.02rem; }
 .hero-art { width: 100%; }
-.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border: 1px solid var(--edge); border-radius: 12px; margin-block: 25px 28px; background: var(--white); }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px; border: 1px solid var(--edge); border-radius: 12px; margin-block: 25px 28px; background: var(--white); }
 .tabs a { color: var(--ink); text-decoration: none; display: flex; align-items: center; justify-content: center; min-height: 48px; gap: 10px; padding: 7px; border-radius: 8px; text-align: center; font-weight: 700; line-height: 1.2; }
 .tabs a:hover { background: #e8ebe4; }
 .tabs a[aria-current] { background: var(--dark-card); color: #fffefa; }
@@ -101,7 +101,7 @@ footer { margin-top: 33px !important; padding-block: 14px 23px; border-top: 1px 
   .top { min-height: 62px; }
   .brand { gap: 7px; }
   .brand img { width: 34px; height: 34px; }
-  .tabs { gap: 3px; margin-block: 15px 19px; }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; margin-block: 15px 19px; }
   .tabs a { flex-direction: column; font-size: .78rem; gap: 3px; min-height: 57px; }
   .three { grid-template-columns: 1fr; }
   .card, .results { padding: 15px; }

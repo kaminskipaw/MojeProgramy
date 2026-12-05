@@ -83,18 +83,48 @@ function updateDig() {
   set('trip-note', note);
 }
 
-const rangeReferences = {
-  sand: { min: 32, max: 35, description: 'Piasek, próbki o frakcjach 0,15–0,42 mm, 1,2–2,4 mm i 2,4–4,7 mm, usypywane na sucho w powietrzu.' },
-  gravel: { min: 24, max: 32, description: 'Żwir obtoczony, próbki o frakcjach 4,7–38 mm, usypywane na sucho w powietrzu.' }
+const usbrAngleSource = 'https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HYD/HYD-299.pdf#page=19';
+const angleReferences = {
+  sand: {
+    angle: 34, range: [32, 35],
+    description: 'Suchy piasek, próbki 0,15–4,7 mm usypywane w powietrzu.',
+    source: usbrAngleSource, sourceName: 'USBR, HYD-299'
+  },
+  gravel: {
+    angle: 28, range: [24, 32],
+    description: 'Suchy żwir obtoczony, próbki 4,7–38 mm. Podpowiedź 28° to środek zakresu pomiarów.',
+    source: usbrAngleSource, sourceName: 'USBR, HYD-299'
+  },
+  aggregate: {
+    angle: 30.4, range: [26.4, 33.1],
+    description: 'Przykładowe kruszywa o nieciągłym uziarnieniu z badania FHWA. Podpowiedź to wynik próbki nr 6. Zakres obejmuje średnie dla badanych próbek.',
+    source: 'https://www.fhwa.dot.gov/publications/research/infrastructure/structures/bridge/15034/003.cfm',
+    sourceName: 'FHWA-HRT-15-034, tabela 8'
+  },
+  clay: {
+    angle: 35.54,
+    description: 'Czerwona gleba gliniasta w doświadczeniu, wilgotność 12,5 ± 1%. Podpowiedź dotyczy tej próbki.',
+    source: 'https://www.sciencedirect.com/science/article/pii/S0022489823000873',
+    sourceName: 'Journal of Terramechanics, badanie czerwonej gleby gliniastej'
+  }
 };
 const ranges = new Map();
 
 function updateRange() {
-  const reference = rangeReferences[field('pile-material')];
-  show('range', Boolean(reference));
+  const reference = angleReferences[field('pile-material')];
+  const range = reference?.range;
+  show('range', Boolean(range));
+  show('angle-source-wrap', Boolean(reference));
+  set('angle-reference', reference
+    ? `Podpowiedź: ${display(reference.angle)}° dla warunków z badania. Możesz wpisać własny kąt.`
+    : 'Wpisz własny kąt usypu dla tego materiału.');
   set('reference', reference
-    ? `${reference.description} Zakres wyników badań: ${reference.min}–${reference.max}°.`
-    : 'Wpisz własny kąt dla tego materiału.');
+    ? reference.description + (range ? ` Zakres wyników: ${range.map(display).join('–')}°.` : '')
+    : 'Brak wartości domyślnej dla ogólnej kategorii gruntu.');
+  if (reference) {
+    byId('angle-source').href = reference.source;
+    set('angle-source', reference.sourceName);
+  }
 }
 
 function updatePile() {
@@ -129,7 +159,7 @@ function updatePile() {
     `Przekrój hałdy. Wysokość ${display(result.height)} m, średnica ${display(result.diameter)} m, kąt ${precise.format(angle)}° od poziomu.` :
     'Schemat przekroju hałdy bez danych obliczeniowych.');
 
-  if (!rangeReferences[field('pile-material')]) {
+  if (!angleReferences[field('pile-material')]?.range) {
     set('range-note', '');
     return;
   }
@@ -142,11 +172,12 @@ function updatePile() {
       : 'Wpisany kąt jest poza Twoim zakresem porównawczym.');
 }
 
-function loadRange() {
+function loadRange(applyAngle = false) {
   const material = field('pile-material');
-  const reference = rangeReferences[material];
-  if (reference) {
-    const range = ranges.get(material) ?? [reference.min, reference.max];
+  const reference = angleReferences[material];
+  if (applyAngle) byId('angle').value = reference ? display(reference.angle) : '';
+  if (reference?.range) {
+    const range = ranges.get(material) ?? reference.range;
     byId('range-min').value = range[0];
     byId('range-max').value = range[1];
   }
@@ -292,11 +323,12 @@ window.addEventListener('hashchange', () => route(true));
 byId('transfer').addEventListener('click', () => {
   if (looseVolume === null) return;
   byId('pile-volume').value = looseVolume.toLocaleString('en-US', { useGrouping: false, maximumSignificantDigits: 17 });
+  const materialChanged = field('pile-material') !== field('dig-material');
   byId('pile-material').value = field('dig-material');
   document.querySelector('input[name="pile-mode"][value="volume"]').checked = true;
   set('pile-transfer', `Przeniesiono ${display(looseVolume)} m³ luźnego urobku z wykopu.`);
   show('pile-transfer', true);
-  loadRange();
+  loadRange(materialChanged);
   updatePile();
   location.hash = 'halda';
 });
@@ -305,7 +337,7 @@ document.addEventListener('input', ({ target }) => {
   const page = target.closest('.page')?.id;
   if (page === 'wykop') updateDig();
   if (page === 'halda') {
-    if (target.id === 'pile-material') loadRange();
+    if (target.id === 'pile-material') loadRange(true);
     if (['pile-mode', 'pile-volume'].includes(target.name || target.id)) show('pile-transfer', false);
     if (['range-min', 'range-max'].includes(target.id)) {
       ranges.set(field('pile-material'), [field('range-min'), field('range-max')]);

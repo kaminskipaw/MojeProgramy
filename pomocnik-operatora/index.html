@@ -8,7 +8,7 @@
   <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=9">
   <script defer src="calculations.js?v=9"></script>
-  <script defer src="app.js?v=10"></script>
+  <script defer src="app.js?v=11"></script>
 </head>
 <body>
   <header class="masthead">
@@ -85,15 +85,17 @@
           <div class="fields two">
             <label id="pile-volume-field">Objętość luźna <span class="unit">m³</span><input id="pile-volume" inputmode="decimal" value="15"></label>
             <label id="pile-diameter-field" hidden>Dostępna szerokość <span class="unit">m</span><input id="pile-diameter" inputmode="decimal" placeholder="np. 5,47"></label>
-            <label>Kąt usypu od poziomu <span class="unit">°</span><input id="angle" inputmode="decimal" value="35"></label>
+            <label>Kąt usypu od poziomu <span class="unit">°</span><input id="angle" inputmode="decimal" aria-describedby="angle-reference" placeholder="Wpisz kąt"></label>
           </div>
+          <p class="hint" id="angle-reference" role="status"></p>
           <p class="hint" id="pile-transfer" role="status" hidden></p>
           <details>
             <summary>Orientacyjne kąty z badań</summary>
             <p id="reference"></p>
+            <p id="angle-source-wrap" hidden><a id="angle-source">Źródło danych</a></p>
             <fieldset id="range" class="fields two" hidden><legend>Edytowalny zakres porównawczy</legend><label>Od <span class="unit">°</span><input id="range-min" inputmode="decimal"></label><label>Do <span class="unit">°</span><input id="range-max" inputmode="decimal"></label></fieldset>
             <p class="hint" id="range-note"></p>
-            <p>Wilgotność może zmieniać kąt w obie strony. Znaczenie mają też wielkość, proporcje i kształt ziaren. Kąt dobierz dla własnego urobku i jego warunków składowania. <a href="https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HYD/HYD-299.pdf#page=19">Badania USBR, HYD-299</a></p>
+            <p>Wilgotność może zmieniać kąt w obie strony. Znaczenie mają też wielkość, proporcje i kształt ziaren. Kąt dobierz dla własnego urobku i jego warunków składowania.</p>
           </details>
         </section>
         <aside class="results">

@@ -70,16 +70,7 @@ const OperatorMath = (() => {
     return { minimum, issues };
   }
 
-  function cableCheck({ route, limit, distance, method, confirmed }) {
-    const issues = [];
-    if (!route) issues.push('Potwierdź przebieg kabla.');
-    if (limit === null || !method || !confirmed) issues.push('Potwierdź ustaloną odległość i sposób pracy z kierownikiem budowy.');
-    if (distance === null) issues.push('Potwierdź zmierzoną odległość.');
-    if (limit !== null && distance !== null && distance < limit) issues.push('Odstęp poniżej ustalonej odległości. Zgłoś pomiar kierownikowi.');
-    return issues;
-  }
-
-  return { decimal, excavation, trips, pile, lineMinimum, wedgeCheck, lineCheck, cableCheck };
+  return { decimal, excavation, trips, pile, lineMinimum, wedgeCheck, lineCheck };
 })();
 
 if (typeof module !== 'undefined') module.exports = OperatorMath;

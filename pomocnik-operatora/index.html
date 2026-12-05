@@ -30,7 +30,7 @@
   <nav class="tabs wrap" aria-label="Narzędzia">
     <a href="#wykop" aria-current="page"><span aria-hidden="true">▱</span> Wykop i wywrotki</a>
     <a href="#halda"><span aria-hidden="true">△</span> Kalkulator hałdy</a>
-    <a href="#bhp"><span aria-hidden="true">◇</span> Odprawa BHP</a>
+    <a href="#bhp"><span aria-hidden="true">◇</span> Klin odłamu</a>
   </nav>
   <main class="wrap">
     <section id="wykop" class="page" aria-labelledby="dig-title">
@@ -113,7 +113,7 @@
       </div>
     </section>
     <section id="bhp" class="page" aria-labelledby="bhp-title" hidden>
-      <div class="section-title"><h2 id="bhp-title" tabindex="-1">Odprawa BHP</h2><p>Sprawdź dane i pomiary do omówienia z kierownikiem budowy. <a href="https://eli.gov.pl/eli/DU/2003/401/ogl">Rozporządzenie BHP w robotach budowlanych</a></p></div>
+      <div class="section-title"><h2 id="bhp-title" tabindex="-1">Klin odłamu</h2><p>Sprawdź dane i pomiary do omówienia z kierownikiem budowy. <a href="https://eli.gov.pl/eli/DU/2003/401/ogl">Rozporządzenie BHP w robotach budowlanych</a></p></div>
       <div class="stack">
         <section class="card">
           <h3>Klin naturalnego odłamu <span class="law">§ 158</span></h3>
@@ -176,20 +176,6 @@
             </svg>
           </div>
           <p>§ 55 ust. 1 zabrania sytuowania stanowisk, składowisk i maszyn bezpośrednio pod linią. Praca maszyn bezpośrednio pod linią wysokiego napięcia wymaga uzgodnienia warunków z użytkownikiem linii (ust. 3). Koparki i inny ruchomy sprzęt, który może niebezpiecznie zbliżyć się do linii napowietrznej lub kablowej, wymagają sygnalizatorów napięcia (ust. 4).</p>
-        </section>
-        <section class="card">
-          <h3>Kabel podziemny <span class="law">§ 143–144</span></h3>
-          <p>Prowadź roboty według projektu określającego położenie instalacji w zasięgu robót. Kierownik budowy ustala odległość i sposób pracy w porozumieniu z zarządcą sieci. Miejsce robót oznakuj i ogrodź. W pobliżu instalacji oraz przy wykopach poszukiwawczych roboty ziemne wykonuj ręcznie.</p>
-          <div class="fields two">
-            <label>Potwierdzony przebieg<input id="cable-route" placeholder="Np. odniesienie do projektu i oznaczeń"></label>
-            <label>Ustalona odległość <span class="unit">m</span><input id="cable-limit" inputmode="decimal" placeholder="Według ustaleń kierownika"></label>
-            <label>Zmierzona odległość <span class="unit">m</span><input id="cable-distance" inputmode="decimal" placeholder="Pomiar na miejscu"></label>
-            <label>Ustalony sposób pracy<input id="cable-method" placeholder="Wpisz ustalenia kierownika"></label>
-          </div>
-          <label class="check"><input type="checkbox" id="cable-confirmed"> Potwierdzono przebieg i ustalenia kierownika z zarządcą sieci.</label>
-          <p class="status" id="cable-status" role="status"></p>
-          <button type="button" class="secondary" id="clear-cable" hidden>Wyczyść zapis kabla</button>
-          <p class="hint" id="cable-storage" role="status">Notatka zapisuje się w tej przeglądarce.</p>
         </section>
       </div>
     </section>

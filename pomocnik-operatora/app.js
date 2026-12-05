@@ -205,56 +205,7 @@ function updateLine() {
     'Wprowadzony pomiar osiąga minimum liczbowe. Omów warunki pracy z kierownikiem.'), result.issues.length > 0);
 }
 
-const cableFields = ['cable-route', 'cable-limit', 'cable-distance', 'cable-method', 'cable-confirmed'];
-const cableKey = 'pomocnik-operatora.kabel.v1';
-
-function updateCable() {
-  const issues = OperatorMath.cableCheck({
-    route: field('cable-route').trim(),
-    limit: number('cable-limit', 0, Infinity, true),
-    distance: number('cable-distance', 0, Infinity, true),
-    method: field('cable-method').trim(),
-    confirmed: byId('cable-confirmed').checked
-  });
-  status('cable-status', issues.join(' ') ||
-    'Zapisano dane do odprawy. Porównaj pomiar i zapisany sposób pracy z ustaleniami kierownika.', issues.length > 0);
-  show('clear-cable', cableFields.some(id => id === 'cable-confirmed' ? byId(id).checked : field(id).trim()));
-}
-
-function storeCable() {
-  const saved = Object.fromEntries(cableFields.map(id => [id, id === 'cable-confirmed' ? byId(id).checked : field(id)]));
-  try {
-    if (Object.values(saved).some(Boolean)) localStorage.setItem(cableKey, JSON.stringify(saved));
-    else localStorage.removeItem(cableKey);
-    set('cable-storage', 'Notatka zapisuje się w tej przeglądarce.');
-  } catch {
-    set('cable-storage', 'Brak dostępu do zapisu. Dane są widoczne do zamknięcia strony.');
-  }
-}
-
-function restoreCable() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(cableKey));
-    if (!saved) return;
-    cableFields.forEach(id => {
-      if (id === 'cable-confirmed') byId(id).checked = saved[id] === true;
-      else if (typeof saved[id] === 'string') byId(id).value = saved[id];
-    });
-  } catch {
-    set('cable-storage', 'Lokalny zapis jest niedostępny.');
-  }
-}
-
 window.addEventListener('hashchange', () => route(true));
-byId('clear-cable').addEventListener('click', () => {
-  cableFields.forEach(id => {
-    if (id === 'cable-confirmed') byId(id).checked = false;
-    else byId(id).value = '';
-  });
-  storeCable();
-  updateCable();
-  byId('cable-route').focus();
-});
 byId('transfer').addEventListener('click', () => {
   if (looseVolume === null) return;
   byId('pile-volume').value = looseVolume.toLocaleString('en-US', { useGrouping: false, maximumSignificantDigits: 17 });
@@ -279,11 +230,7 @@ document.addEventListener('input', ({ target }) => {
     updatePile();
   }
   if (page === 'bhp') {
-    if (cableFields.includes(target.id)) {
-      if (['cable-route', 'cable-limit', 'cable-method'].includes(target.id)) byId('cable-confirmed').checked = false;
-      storeCable();
-      updateCable();
-    } else if (target.id.startsWith('wedge-') || target.id.startsWith('training-') || target.name === 'wedge-mode') {
+    if (target.id.startsWith('wedge-') || target.id.startsWith('training-') || target.name === 'wedge-mode') {
       updateWedge();
     } else {
       updateLine();
@@ -291,14 +238,12 @@ document.addEventListener('input', ({ target }) => {
   }
 });
 
-restoreCable();
 route();
 loadRange();
 updateDig();
 updatePile();
 updateWedge();
 updateLine();
-updateCable();
 
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js')

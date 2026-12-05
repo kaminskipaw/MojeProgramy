@@ -59,10 +59,3 @@ test('linia bez danych, za mały odstęp, praca pod linią i brak sygnalizatora'
   assert.match(math.lineCheck(110, 'no', 15, 'no').issues[0], /sygnalizator/);
   assert.deepEqual(math.lineCheck(110, 'no', 15, 'yes').issues, []);
 });
-
-test('kabel wymaga danych z ustaleń lokalnych i porównania z pomiarem', () => {
-  assert.equal(math.cableCheck({ route: '', limit: null, distance: null, method: '', confirmed: false }).length, 3);
-  const local = { route: 'projekt', limit: 1.2, distance: 1.2, method: 'ręcznie', confirmed: true };
-  assert.deepEqual(math.cableCheck(local), []);
-  assert.match(math.cableCheck({ ...local, distance: 1.1 })[0], /poniżej/);
-});

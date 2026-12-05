@@ -1,14 +1,14 @@
 'use strict';
 
 const PREFIX = 'pomocnik-operatora-v';
-const CACHE = PREFIX + '1';
+const CACHE = PREFIX + '2';
 const ASSETS = ['index.html', 'style.css', 'calculations.js', 'app.js', 'logo.svg'];
 const scope = new URL(self.registration.scope);
 const index = new URL('index.html', scope).href;
 const urls = new Set(ASSETS.map(asset => new URL(asset, scope).href));
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([...urls])));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([...urls])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

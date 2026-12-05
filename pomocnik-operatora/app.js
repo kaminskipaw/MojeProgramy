@@ -171,7 +171,7 @@ function updateWedge() {
   const valid = errors.length === 0;
 
   set('training-type', result.ratio === null ? 'Brak pozycji porównawczej w tabeli WIT.' :
-    `${{ sand: 'Piasek suchy bez spoiwa', low: 'Grunt mało spoisty w przykładzie WIT', rock: 'Margiel miękki lub średnio twardy, słabo spękany', clay: 'Glina małowilgotna, zwarta' }[soil]}. Proporcja w ćwiczeniu WIT h:a = 1:${display(result.ratio)}.`);
+    `${{ sand: 'Piasek suchy bez spoiwa', low: 'Grunt mało spoisty w przykładzie WIT', rock: 'Skały spękane w przykładzie WIT', clay: 'Glina małowilgotna, zwarta' }[soil]}. Proporcja w ćwiczeniu WIT h:a = 1:${display(result.ratio)}.`);
   updateWedgeDiagram({ depth, length, width, water, result, valid });
   status('training-result', valid
     ? `Wynik ćwiczenia od krawędzi: ${display(result.distance)} m. Zasięg modelowy: ${display(result.reach)} m (głębokość × ${display(result.ratio)}). Dodano 0,6 m poza zasięgiem. Do wykorzystania wyłącznie w ćwiczeniu.`
@@ -206,11 +206,16 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
   }
 
   const completePlan = length !== null && width !== null;
-  const size = completePlan ? Math.max(length, width) : 1;
-  // Use one physical scale for both axes before enforcing a visible minimum line width.
-  const scale = completePlan ? Math.min(230 / (length / size), 111 / (width / size)) : 1;
-  const frameWidth = completePlan ? Math.max(7, (length / size) * scale) : 176;
-  const frameHeight = completePlan ? Math.max(7, (width / size) * scale) : 75;
+  const showSlopes = completePlan && valid;
+  const run = showSlopes ? result.reach : 0;
+  const size = completePlan ? Math.max(length, width, run) : 1;
+  const floorWidth = completePlan ? length / size : 176;
+  const floorHeight = completePlan ? width / size : 75;
+  const inset = run / size;
+  const scale = completePlan ? Math.min(256 / (floorWidth + 2 * inset), 128 / (floorHeight + 2 * inset)) : 1;
+  const frameWidth = Math.max(5, floorWidth * scale);
+  const frameHeight = Math.max(5, floorHeight * scale);
+  const slopeWidth = inset * scale;
   const left = 180 - frameWidth / 2;
   const top = 112 - frameHeight / 2;
   const right = left + frameWidth;
@@ -220,7 +225,25 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
   floor.setAttribute('y', top);
   floor.setAttribute('width', frameWidth);
   floor.setAttribute('height', frameHeight);
-  byId('training-plan-dim').setAttribute('d', `M${left} 42H${right}M${left} 36v12M${right} 36v12M${right + 12} ${top}V${planBottom}m-5 0h10M${right + 7} ${top}h10`);
+  const guideX = right + slopeWidth + 12;
+  byId('training-plan-dim').setAttribute('d', `M${left} 42H${right}M${left} 36v12M${right} 36v12M${guideX} ${top}V${planBottom}m-5 0h10M${guideX - 5} ${top}h10`);
+
+  show('training-plan-slopes', showSlopes);
+  show('training-plan-run', showSlopes);
+  if (showSlopes) {
+    const outerLeft = left - slopeWidth;
+    const outerTop = top - slopeWidth;
+    const outerRight = right + slopeWidth;
+    const outerBottom = planBottom + slopeWidth;
+    const opening = byId('training-plan-opening');
+    opening.setAttribute('x', outerLeft);
+    opening.setAttribute('y', outerTop);
+    opening.setAttribute('width', outerRight - outerLeft);
+    opening.setAttribute('height', outerBottom - outerTop);
+    byId('training-plan-corners').setAttribute('d',
+      `M${outerLeft} ${outerTop}L${left} ${top}M${outerRight} ${outerTop}L${right} ${top}` +
+      `M${outerRight} ${outerBottom}L${right} ${planBottom}M${outerLeft} ${outerBottom}L${left} ${planBottom}`);
+  }
 
   const meters = value => value === null ? '–' : `${display(value)} m`;
   set('diagram-depth', meters(depth));
@@ -228,8 +251,12 @@ function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
   set('diagram-distance', meters(valid ? result.distance : null));
   set('diagram-length', meters(length));
   set('diagram-width', meters(width));
-  set('training-plan-note', completePlan ? 'Schemat bez skali. Bardzo wąskie boki są pogrubione dla czytelności.' :
-    'Wpisz długość i szerokość dna, aby zmienić proporcje rzutu.');
+  set('diagram-slope-run', meters(showSlopes ? run : null));
+  set('training-plan-note', showSlopes
+    ? 'Jasny prostokąt to dno. Ciemny pas pokazuje cztery skarpy modelowe. Każda ma taki sam poziomy wysięg. Rzut szkoleniowy.'
+    : !completePlan ? 'Wpisz długość i szerokość dna. Do rysowania skarp podaj też głębokość.'
+      : wet ? 'Rzut dna. Przy nawodnieniu lub sączeniu model nie rysuje skarp.'
+        : 'Rzut dna. Uzupełnij poprawną głębokość, aby zobaczyć skarpy modelowe.');
   const material = byId('training-soil').selectedOptions[0].text;
   set('training-visual-note', `${material} · ${wet ? 'nawodnienie lub sączenie — bez linii klina' : 'sucho'}${!plan && valid ? ' · kropka oznacza punkt modelowy w ćwiczeniu' : ''}.`);
 }

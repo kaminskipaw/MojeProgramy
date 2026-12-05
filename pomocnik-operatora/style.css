@@ -122,3 +122,5 @@ footer { margin-top: 33px !important; padding-block: 14px 23px; border-top: 1px 
 .wedge-point { fill: #8d461d; stroke: #fffefa; stroke-width: 1.5; }
 .training-water { color: #205a79; }
 .training-water path { fill: none; stroke: currentColor; stroke-width: 2; }
+
+.plan-floor { fill: #f4e3c9; }

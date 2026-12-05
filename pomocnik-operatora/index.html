@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1a211e">
   <title>Pomocnik operatora</title>
   <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script defer src="calculations.js?v=6"></script>
-  <script defer src="app.js?v=7"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
   <header class="masthead">
@@ -127,11 +127,11 @@
               </div>
               <p class="hint">Model zakłada pionową ścianę, jednorodny grunt i brak dodatkowego obciążenia przy krawędzi. Długość i szerokość opisują wykop. Wynik przekroju zależy od głębokości i przyjętej proporcji gruntu.</p>
               <div class="fields two">
-                <label>Przykładowy grunt<select id="training-soil"><option value="sand">Piasek suchy (kat. I)</option><option value="low">Grunt mało spoisty (kat. II)</option><option value="rock">Margiel słabo spękany (kat. V)</option><option value="clay">Glina zwarta (kat. IV)</option></select></label>
+                <label>Przykładowy grunt<select id="training-soil"><option value="sand">Piasek suchy (kat. I)</option><option value="low">Grunt mało spoisty (kat. II)</option><option value="rock">Skały spękane (kat. III)</option><option value="clay">Glina zwarta (kat. IV)</option></select></label>
                 <label>Woda<select id="training-water"><option value="dry">Sucho</option><option value="wet">Nawodnienie lub sączenie</option></select></label>
               </div>
               <p class="hint" id="training-type"></p>
-              <p class="hint"><a href="https://wit.lukasiewicz.gov.pl/wp-content/uploads/sites/17/2025/01/Koparki-jednonaczyniowe-Klasa-III_PYTANIA-I-ZADANIA.pdf#page=1">Łukasiewicz–WIT (dawniej IMBiGS), zadania dla koparek jednonaczyniowych kl. III, str. 1–2</a>. <a href="https://npn.gov.pl/uploads/files/6790a22dd3aa2877485084.pdf#page=30">Kategorie odspajalności, SST-01-H, tabela 1</a></p>
+              <p class="hint"><a href="https://wit.lukasiewicz.gov.pl/wp-content/uploads/sites/17/2025/01/Koparki-jednonaczyniowe-Klasa-III_PYTANIA-I-ZADANIA.pdf#page=1">Łukasiewicz–WIT (dawniej IMBiGS), zadania dla koparek jednonaczyniowych kl. III, str. 1–2</a>. <a href="https://wit.lukasiewicz.gov.pl/wp-content/uploads/sites/17/2025/01/Koparki-jednonaczyniowe-Klasa-III_PYTANIA-I-ZADANIA.pdf#page=28">Kategorie gruntów w zadaniach WIT, str. 28–30</a></p>
               <p class="status warning" id="training-result" role="status"></p>
               <ul>
                 <li>Woda może osłabić grunt lub wypłukiwać ziarna.</li>
@@ -171,8 +171,12 @@
                 </dl>
               </div>
               <div id="training-plan" hidden>
-                <svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="Rzut prostokątnego dna wykopu. Wymiary podano poniżej.">
-                  <rect id="training-plan-floor" class="soil" rx="3"/>
+                <svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="Rzut szkoleniowy wykopu. Dno i modelowe skarpy opisano poniżej.">
+                  <g id="training-plan-slopes" hidden>
+                    <rect id="training-plan-opening" class="wedge-area"/>
+                    <path id="training-plan-corners" class="line"/>
+                  </g>
+                  <rect id="training-plan-floor" class="soil plan-floor"/>
                   <path id="training-plan-dim" class="line"/>
                   <text x="180" y="27" text-anchor="middle">Długość</text>
                   <text x="180" y="208" text-anchor="middle">Szerokość dna</text>
@@ -180,6 +184,7 @@
                 <dl class="diagram-data" aria-live="polite">
                   <div><dt>Długość</dt><dd id="diagram-length">–</dd></div>
                   <div><dt>Szerokość dna</dt><dd id="diagram-width">–</dd></div>
+                  <div id="training-plan-run" hidden><dt>Skarpa na stronę</dt><dd id="diagram-slope-run">–</dd></div>
                 </dl>
                 <p class="hint" id="training-plan-note"></p>
               </div>

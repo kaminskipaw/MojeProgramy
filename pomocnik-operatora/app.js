@@ -44,6 +44,32 @@ function route(focus = false) {
 
 let looseVolume = null;
 
+const swellReferences = {
+  sand: { range: [5, 15], example: 'Piasek suchy bez spoiwa' },
+  gravel: { range: [15, 25], example: 'Żwir bez spoiwa lub małospoisty' },
+  aggregate: { range: [20, 30], example: 'Rumosz skalny zwietrzelinowy z otoczakami do 40 mm' },
+  clay: { range: [25, 35], example: 'Glina małowilgotna, zwarta' },
+  marl: { range: [30, 45], example: 'Margiel miękki lub średnio twardy, słabo spękany' }
+};
+
+function updateDigSwell(applySuggestion = false) {
+  const material = field('dig-material');
+  const reference = swellReferences[material];
+  if (reference) {
+    const [min, max] = reference.range;
+    const midpoint = (min + max) / 2;
+    if (applySuggestion) byId('swell').value = String(midpoint);
+    const aggregateNote = material === 'aggregate' ? ' Zakres dotyczy tego materiału przy przejściu ze stanu naturalnego do luźnego.' : '';
+    set('swell-help', `Przykład: ${reference.example}. Zakres ${min}–${max}%, podpowiedź ${midpoint}%. Możesz zmienić wartość.${aggregateNote}`);
+  } else {
+    if (applySuggestion) byId('swell').value = '';
+    set('swell-help', applySuggestion
+      ? 'Wpisz spulchnienie dla swojego gruntu.'
+      : 'Początkowe 25% to przykład. Wpisz wartość dla swojego gruntu.');
+  }
+  show('swell-source', Boolean(reference));
+}
+
 function updateDig() {
   const manual = choice('dig-mode') === 'volume';
   show('dimensions', !manual);
@@ -290,17 +316,11 @@ function updateWedgeDiagram({ depth, length, width, soil, water, result, valid }
   set('training-visual-note', `${material} · ${wet ? 'nawodnienie lub sączenie — bez linii klina' : 'sucho'}${!plan && valid ? ' · kropka oznacza punkt modelowy w ćwiczeniu' : ''}.`);
 }
 
-const planSwellReferences = {
-  sand: { range: [5, 15], example: 'Piasek suchy bez spoiwa' },
-  low: { range: [15, 25], example: 'Przykład: żwir małospoisty' },
-  clay: { range: [25, 35], example: 'Glina małowilgotna, zwarta' },
-  marl: { range: [30, 45], example: 'Margiel miękki lub średnio twardy, słabo spękany' }
-};
-
 function updatePlanVolume({ length, width, depth, run, soil, showSlopes }) {
   const rock = soil === 'rock';
   show('training-rock-field', rock);
-  const reference = planSwellReferences[rock ? field('training-rock-swell') : soil];
+  const material = rock ? field('training-rock-swell') : soil === 'low' ? 'gravel' : soil;
+  const reference = swellReferences[material];
   const volume = showSlopes ? OperatorMath.slopedVolume({ length, width, depth, run, swell: reference?.range }) : null;
   set('diagram-bank-volume', volume?.bank ? `${display(volume.bank)} m³` : '–');
   set('diagram-loose-volume', volume?.loose ? `${volume.loose.map(display).join('–')} m³` : '–');
@@ -335,7 +355,10 @@ byId('transfer').addEventListener('click', () => {
 
 document.addEventListener('input', ({ target }) => {
   const page = target.closest('.page')?.id;
-  if (page === 'wykop') updateDig();
+  if (page === 'wykop') {
+    if (target.id === 'dig-material') updateDigSwell(true);
+    updateDig();
+  }
   if (page === 'halda') {
     if (target.id === 'pile-material') loadRange(true);
     if (['pile-mode', 'pile-volume'].includes(target.name || target.id)) show('pile-transfer', false);
@@ -355,6 +378,7 @@ document.addEventListener('input', ({ target }) => {
 
 route();
 loadRange();
+updateDigSwell();
 updateDig();
 updatePile();
 updateWedge();

@@ -1,8 +1,8 @@
 'use strict';
 
 const PREFIX = 'pomocnik-operatora-v';
-const CACHE = PREFIX + '11';
-const ASSETS = ['index.html', 'style.css?v=9', 'calculations.js?v=9', 'app.js?v=11', 'logo.svg?v=3'];
+const CACHE = PREFIX + '12';
+const ASSETS = ['index.html', 'style.css?v=9', 'calculations.js?v=9', 'app.js?v=12', 'logo.svg?v=3'];
 const scope = new URL(self.registration.scope);
 const index = new URL('index.html', scope).href;
 const urls = new Set(ASSETS.map(asset => new URL(asset, scope).href));

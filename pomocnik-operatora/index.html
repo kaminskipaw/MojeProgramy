@@ -8,7 +8,7 @@
   <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=9">
   <script defer src="calculations.js?v=9"></script>
-  <script defer src="app.js?v=11"></script>
+  <script defer src="app.js?v=12"></script>
 </head>
 <body>
   <header class="masthead">
@@ -50,7 +50,7 @@
               <label>Materiał<select id="dig-material"><option value="other">Grunt / inny materiał</option><option value="sand">Piasek</option><option value="gravel">Żwir</option><option value="aggregate">Kruszywo</option><option value="clay">Glina</option></select></label>
               <label>Spulchnienie <span class="unit">%</span><input id="swell" inputmode="decimal" value="25" aria-describedby="swell-help"></label>
             </div>
-            <p class="hint" id="swell-help">Wpisz założenie dla tego urobku. Początkowe 25% to przykład, a dobór materiału nie zmienia tej wartości.</p>
+            <p class="hint"><span id="swell-help" role="status">Początkowe 25% to przykład. Wpisz wartość dla swojego gruntu.</span> <a id="swell-source" href="https://npn.gov.pl/uploads/files/6790a22dd3aa2877485084.pdf#page=30" hidden>Źródło: SST-01-H, tabela 1</a></p>
           </section>
           <section class="card">
             <h3>Wywrotka</h3>

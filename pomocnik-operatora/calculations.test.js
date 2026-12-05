@@ -42,14 +42,24 @@ test('domknięte górne granice przedziałów § 55', () => {
   for (const value of [null, 0, -1, Infinity]) assert.equal(math.lineMinimum(value), null);
 });
 
-test('brak danych i odstęp klina; próg liczony od granicy klina', () => {
-  assert.equal(math.wedgeCheck(null, null).state, 'missing');
-  assert.deepEqual(math.wedgeCheck(2, null), { state: 'missing', minimum: 2.6 });
-  assert.equal(math.wedgeCheck(2, 0.6).state, 'short');
-  assert.equal(math.wedgeCheck(2, 2.599).state, 'short');
-  assert.equal(math.wedgeCheck(2, 2.6).state, 'recorded');
-  assert.equal(math.wedgeCheck(0.54, 1.14).state, 'recorded');
-  assert.equal(math.wedgeCheck(0.06, 0.6599999999999999).state, 'short');
+test('model klina według proporcji WIT i 0,6 m poza zasięgiem', () => {
+  const scenario = { depth: 2, water: 'dry', layers: 'one', load: 'none' };
+  for (const [soil, reach, distance] of [
+    ['sand', 3, 3.6], ['low', 2.5, 3.1], ['rock', 2, 2.6], ['clay', 1, 1.6]
+  ]) {
+    const result = math.trainingWedge({ ...scenario, soil });
+    assert.equal(result.reach, reach);
+    assert.equal(result.distance, distance);
+  }
+  assert.equal(math.trainingWedge({ ...scenario, soil: 'rock', depth: 3 }).distance, 3.6);
+});
+
+test('model klina wstrzymuje wynik przy brakach i niepasujących warunkach', () => {
+  const scenario = { depth: 2, soil: 'sand', water: 'dry', layers: 'one', load: 'none' };
+  for (const change of [{ depth: null }, { depth: 0 }, { soil: 'unknown' },
+    { water: 'wet' }, { water: 'unknown' }, { layers: 'many' },
+    { layers: 'unknown' }, { load: 'loaded' }, { load: 'unknown' }
+  ]) assert.equal(math.trainingWedge({ ...scenario, ...change }).distance, null);
 });
 
 test('linia bez danych, za mały odstęp, praca pod linią i brak sygnalizatora', () => {

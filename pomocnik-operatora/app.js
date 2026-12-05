@@ -154,46 +154,38 @@ function loadRange() {
 }
 
 function updateWedge() {
-  const training = choice('wedge-mode') === 'training';
-  show('wedge-work', !training);
-  show('wedge-training', training);
-  if (training) {
-    const wet = field('training-water') === 'wet';
-    const layers = field('training-layers') === 'many';
-    const load = field('training-load') === 'loaded';
-    show('training-water-mark', wet);
-    show('training-layer-mark', layers);
-    show('training-load-mark', load);
-    const notes = [
-      field('training-soil') === 'sand'
-        ? 'Piasek: zachowanie zależy m.in. od tarcia ziaren i zagęszczenia.'
-        : 'Glina: spójność może chwilowo utrzymać ścianę. Spękania i rozmiękanie mogą osłabić grunt.',
-      wet ? 'Sączenie i nawodnienie mogą osłabić grunt lub wypłukiwać ziarna.' :
-        'Brak widocznej wody to założenie ćwiczenia. Po opadach warunki mogą się zmienić.',
-      layers ? 'Słabsza warstwa lub styk warstw może zmienić przebieg powierzchni odłamu.' :
-        'Jednorodny profil upraszcza schemat. Porównaj go z profilem warstwowym.',
-      load ? 'Sprzęt i urobek zwiększają obciążenie przy krawędzi i mogą pogorszyć stateczność.' :
-        'W tym scenariuszu przy krawędzi nie doliczono obciążenia sprzętem ani urobkiem.'
-    ];
-    byId('training-notes').replaceChildren(...notes.map(text => {
-      const item = document.createElement('li');
-      item.textContent = text;
-      return item;
-    }));
-    return;
+  const depth = number('training-depth');
+  const length = number('training-length');
+  const width = number('training-width');
+  const soil = field('training-soil');
+  const water = field('training-water');
+  const layers = field('training-layers');
+  const load = field('training-load');
+  const result = OperatorMath.trainingWedge({ depth, soil, water, layers, load });
+  const errors = [];
+  if (depth === null) errors.push('Podaj dodatnią głębokość wykopu.');
+  if ((field('training-length').trim() && length === null) || (field('training-width').trim() && width === null)) {
+    errors.push('Długość i szerokość, jeśli wpisane, muszą być dodatnie.');
   }
-  const limit = number('wedge-limit', 0, Infinity, true);
-  const position = number('wedge-position', 0, Infinity, true);
-  const { minimum, state } = OperatorMath.wedgeCheck(limit, position);
-  const required = minimum === null ? 'Minimum to 0,6 m poza granicą klina.' :
-    `Minimum od krawędzi: ${precise.format(minimum)} m (granica klina + 0,6 m).`;
-  const message = state === 'missing' ? [
-    limit === null ? 'Potwierdź i wpisz odległość do granicy klina.' : '',
-    position === null ? 'Zmierz i wpisz odległość do stanowiska.' : ''
-  ].filter(Boolean).join(' ') : state === 'short' ?
-    'Za mały odstęp. Zgłoś pomiar i potwierdź ustawienie stanowiska.' :
-    'Wprowadzony pomiar osiąga minimum liczbowe § 158. Omów stanowisko i strefę niebezpieczną na odprawie.';
-  status('wedge-status', `${message} ${required}`, state !== 'recorded');
+  if (result.ratio === null) errors.push('Wybierz rodzaj gruntu opisany w tabeli ćwiczenia.');
+  if (water !== 'dry') errors.push('Nawodnienie, sączenie lub brak danych o wodzie wykraczają poza model.');
+  if (layers !== 'one') errors.push('Model wymaga założenia jednorodnego profilu.');
+  if (load !== 'none') errors.push('Model nie wyznacza wpływu obciążeń przy krawędzi.');
+  if (errors.length === 0 && result.distance === null) errors.push('Głębokość wykracza poza zakres obliczeń.');
+  const valid = errors.length === 0;
+
+  set('training-type', result.ratio === null ? 'Brak pozycji porównawczej w tabeli WIT.' :
+    `Rodzaj i pochylenie w tabeli WIT, h:a = 1:${display(result.ratio)}.`);
+  show('training-layer-mark', layers === 'many');
+  show('training-water-mark', water === 'wet');
+  show('training-load-mark', load === 'loaded');
+  show('training-wedge-mark', valid);
+  if (valid) {
+    byId('training-wedge-mark').setAttribute('d', `M93 185L${93 + 115 * result.ratio} 70`);
+  }
+  status('training-result', valid
+    ? `Wynik ćwiczenia od krawędzi: ${display(result.distance)} m. Zasięg modelowy: ${display(result.reach)} m (głębokość × ${display(result.ratio)}). Dodano 0,6 m poza zasięgiem. Do wykorzystania wyłącznie w ćwiczeniu.`
+    : `Brak wyniku ćwiczenia. ${errors.join(' ')}`, true);
 }
 
 function updateLine() {
@@ -230,7 +222,7 @@ document.addEventListener('input', ({ target }) => {
     updatePile();
   }
   if (page === 'bhp') {
-    if (target.id.startsWith('wedge-') || target.id.startsWith('training-') || target.name === 'wedge-mode') {
+    if (target.id.startsWith('training-')) {
       updateWedge();
     } else {
       updateLine();

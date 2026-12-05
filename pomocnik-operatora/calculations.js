@@ -41,19 +41,14 @@ const OperatorMath = (() => {
     return 30;
   }
 
-  function wedgeCheck(limit, position) {
-    if (limit === null) return { state: 'missing', minimum: null };
-    // Compare decimal measurements at their original precision at the legal threshold.
-    const parts = [limit, 0.6, position ?? 0].map(value =>
-      value.toLocaleString('en-US', { useGrouping: false, maximumSignificantDigits: 17 }).split('.'));
-    const places = Math.max(...parts.map(([, fraction]) => fraction?.length ?? 0));
-    const [edge, margin, machine] = parts.map(([whole, fraction = '']) =>
-      BigInt(whole + fraction.padEnd(places, '0')));
-    const required = edge + margin;
-    const digits = required.toString().padStart(places + 1, '0');
-    const minimum = Number(digits.slice(0, -places) + '.' + digits.slice(-places));
-    if (position === null) return { state: 'missing', minimum };
-    return { state: machine < required ? 'short' : 'recorded', minimum };
+  const trainingRatios = { sand: 1.5, low: 1.25, rock: 1, clay: 0.5 };
+
+  function trainingWedge({ depth, soil, water, layers, load }) {
+    const ratio = Object.hasOwn(trainingRatios, soil) ? trainingRatios[soil] : null;
+    const applicable = ratio !== null && water === 'dry' && layers === 'one' && load === 'none';
+    const reach = applicable && depth > 0 ? depth * ratio : null;
+    if (!Number.isFinite(reach) || reach <= 0) return { ratio, applicable, reach: null, distance: null };
+    return { ratio, applicable, reach, distance: reach + 0.6 };
   }
 
   function lineCheck(voltage, position, distance, detector) {
@@ -70,7 +65,7 @@ const OperatorMath = (() => {
     return { minimum, issues };
   }
 
-  return { decimal, excavation, trips, pile, lineMinimum, wedgeCheck, lineCheck };
+  return { decimal, excavation, trips, pile, lineMinimum, trainingWedge, lineCheck };
 })();
 
 if (typeof module !== 'undefined') module.exports = OperatorMath;

@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#1a211e">
   <title>Pomocnik operatora</title>
   <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=7">
   <script defer src="calculations.js?v=6"></script>
-  <script defer src="app.js?v=6"></script>
+  <script defer src="app.js?v=7"></script>
 </head>
 <body>
   <header class="masthead">
@@ -138,11 +138,53 @@
                 <li>Na budowie § 158 wymaga co najmniej 0,6 m poza rzeczywistą granicą klina. Granicę i warunki pracy ustal na podstawie warunków gruntowych i dokumentacji budowy.</li>
               </ul>
             </div>
-            <svg class="diagram" viewBox="0 0 400 220" role="img" aria-label="Schemat szkoleniowy przekroju gruntu przy wykopie">
-              <path class="soil" d="M93 70H382V185H93Z"/><path class="line" d="M16 185H93V70H382"/>
-              <path id="training-wedge-mark" class="dash" hidden/><text x="13" y="169">Wykop</text><text x="142" y="210">Schemat bez skali</text>
-              <path id="training-water-mark" d="M95 137h280" stroke="#246995" stroke-width="3" stroke-dasharray="4 5" hidden/>
-            </svg>
+            <div class="training-visual">
+              <fieldset class="switch">
+                <legend>Widok wykopu</legend>
+                <label><input id="training-cross-view" type="radio" name="training-view" value="cross" checked> Przekrój</label>
+                <label><input id="training-plan-view" type="radio" name="training-view" value="plan"> Widok z góry</label>
+              </fieldset>
+              <div id="training-cross">
+                <svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="Przekrój szkoleniowy wykopu. Oznaczenia opisano poniżej.">
+                  <path id="training-ground" class="soil"/>
+                  <path id="training-wall" class="line"/>
+                  <path id="training-depth-dim" class="line"/>
+                  <text id="training-depth-label" x="48" text-anchor="middle">h</text>
+                  <text x="20" y="52">Wykop</text>
+                  <g id="training-wedge-mark" hidden>
+                    <path id="training-wedge-area" class="wedge-area"/>
+                    <path id="training-wedge-dim" class="line"/>
+                    <text id="training-reach-label" y="22" text-anchor="middle">a</text>
+                    <text id="training-margin-label" y="22" text-anchor="middle">0,6 m</text>
+                    <circle id="training-position-mark" cy="68" r="5" class="wedge-point"/>
+                  </g>
+                  <g id="training-water-mark" class="training-water" hidden>
+                    <path id="training-water-wave"/>
+                    <text x="230" y="60">Woda</text>
+                  </g>
+                  <text x="180" y="210" text-anchor="middle">Schemat szkoleniowy · bez skali</text>
+                </svg>
+                <dl class="diagram-data" aria-live="polite">
+                  <div><dt>Głębokość h</dt><dd id="diagram-depth">–</dd></div>
+                  <div><dt>Zasięg klina a</dt><dd id="diagram-reach">–</dd></div>
+                  <div><dt>Punkt modelowy od krawędzi</dt><dd id="diagram-distance">–</dd></div>
+                </dl>
+              </div>
+              <div id="training-plan" hidden>
+                <svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="Rzut prostokątnego dna wykopu. Wymiary podano poniżej.">
+                  <rect id="training-plan-floor" class="soil" rx="3"/>
+                  <path id="training-plan-dim" class="line"/>
+                  <text x="180" y="27" text-anchor="middle">Długość</text>
+                  <text x="180" y="208" text-anchor="middle">Szerokość dna</text>
+                </svg>
+                <dl class="diagram-data" aria-live="polite">
+                  <div><dt>Długość</dt><dd id="diagram-length">–</dd></div>
+                  <div><dt>Szerokość dna</dt><dd id="diagram-width">–</dd></div>
+                </dl>
+                <p class="hint" id="training-plan-note"></p>
+              </div>
+              <p class="hint" id="training-visual-note"></p>
+            </div>
           </div>
         </section>
         <section class="card">

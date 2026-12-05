@@ -106,3 +106,19 @@ footer { margin-top: 33px !important; padding-block: 14px 23px; border-top: 1px 
   .three { grid-template-columns: 1fr; }
   .card, .results { padding: 15px; }
 }
+
+.training-visual .switch label { flex-basis: 110px; }
+.diagram-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 6px;
+  margin: 8px 0 0;
+}
+.diagram-data > div { background: #eef0e9; border-radius: 7px; padding: 6px 9px; }
+.diagram-data dt { color: var(--muted); font-size: .79rem; }
+.diagram-data dd { margin: 0; font-weight: 720; overflow-wrap: anywhere; }
+#training-plan-note { margin-top: 6px; }
+.wedge-area { fill: #b3652460; stroke: #8d461d; stroke-width: 1.8; }
+.wedge-point { fill: #8d461d; stroke: #fffefa; stroke-width: 1.5; }
+.training-water { color: #205a79; }
+.training-water path { fill: none; stroke: currentColor; stroke-width: 2; }

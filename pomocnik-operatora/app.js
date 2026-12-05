@@ -172,14 +172,66 @@ function updateWedge() {
 
   set('training-type', result.ratio === null ? 'Brak pozycji porównawczej w tabeli WIT.' :
     `${{ sand: 'Piasek suchy bez spoiwa', low: 'Grunt mało spoisty w przykładzie WIT', rock: 'Margiel miękki lub średnio twardy, słabo spękany', clay: 'Glina małowilgotna, zwarta' }[soil]}. Proporcja w ćwiczeniu WIT h:a = 1:${display(result.ratio)}.`);
-  show('training-water-mark', water === 'wet');
-  show('training-wedge-mark', valid);
-  if (valid) {
-    byId('training-wedge-mark').setAttribute('d', `M93 185L${93 + 115 * result.ratio} 70`);
-  }
+  updateWedgeDiagram({ depth, length, width, water, result, valid });
   status('training-result', valid
     ? `Wynik ćwiczenia od krawędzi: ${display(result.distance)} m. Zasięg modelowy: ${display(result.reach)} m (głębokość × ${display(result.ratio)}). Dodano 0,6 m poza zasięgiem. Do wykorzystania wyłącznie w ćwiczeniu.`
     : `Brak wyniku ćwiczenia. ${errors.join(' ')}`, true);
+}
+
+function updateWedgeDiagram({ depth, length, width, water, result, valid }) {
+  const plan = choice('training-view') === 'plan';
+  show('training-cross', !plan);
+  show('training-plan', plan);
+
+  const edge = 94;
+  const ground = 68;
+  const height = depth === null ? 88 : Math.min(110, Math.max(34, 49 * depth));
+  const bottom = ground + height;
+  const wet = water === 'wet';
+  byId('training-ground').setAttribute('d', `M${edge} ${ground}H342V${bottom}H${edge}Z`);
+  byId('training-wall').setAttribute('d', `M18 ${bottom}H${edge}V${ground}H342`);
+  byId('training-depth-dim').setAttribute('d', `M63 ${ground}V${bottom}m-5 0h10M58 ${ground}h10`);
+  byId('training-depth-label').setAttribute('y', ground + height / 2 + 5);
+  show('training-water-mark', wet);
+  byId('training-water-wave').setAttribute('d', `M110 ${ground + height * 0.62}q14 -9 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0`);
+  show('training-wedge-mark', valid);
+  if (valid) {
+    const boundary = edge + height * result.ratio;
+    const point = boundary + Math.max(14, Math.min(56, height / depth * 0.6));
+    byId('training-wedge-area').setAttribute('d', `M${edge} ${bottom}V${ground}H${boundary}Z`);
+    byId('training-wedge-dim').setAttribute('d', `M${edge} 37H${point}M${edge} 31v12M${boundary} 31V${ground}M${point} 31V${ground}`);
+    byId('training-reach-label').setAttribute('x', (edge + boundary) / 2);
+    byId('training-margin-label').setAttribute('x', Math.max(boundary + 20, (boundary + point) / 2));
+    byId('training-position-mark').setAttribute('cx', point);
+  }
+
+  const completePlan = length !== null && width !== null;
+  const size = completePlan ? Math.max(length, width) : 1;
+  // Use one physical scale for both axes before enforcing a visible minimum line width.
+  const scale = completePlan ? Math.min(230 / (length / size), 111 / (width / size)) : 1;
+  const frameWidth = completePlan ? Math.max(7, (length / size) * scale) : 176;
+  const frameHeight = completePlan ? Math.max(7, (width / size) * scale) : 75;
+  const left = 180 - frameWidth / 2;
+  const top = 112 - frameHeight / 2;
+  const right = left + frameWidth;
+  const planBottom = top + frameHeight;
+  const floor = byId('training-plan-floor');
+  floor.setAttribute('x', left);
+  floor.setAttribute('y', top);
+  floor.setAttribute('width', frameWidth);
+  floor.setAttribute('height', frameHeight);
+  byId('training-plan-dim').setAttribute('d', `M${left} 42H${right}M${left} 36v12M${right} 36v12M${right + 12} ${top}V${planBottom}m-5 0h10M${right + 7} ${top}h10`);
+
+  const meters = value => value === null ? '–' : `${display(value)} m`;
+  set('diagram-depth', meters(depth));
+  set('diagram-reach', meters(valid ? result.reach : null));
+  set('diagram-distance', meters(valid ? result.distance : null));
+  set('diagram-length', meters(length));
+  set('diagram-width', meters(width));
+  set('training-plan-note', completePlan ? 'Schemat bez skali. Bardzo wąskie boki są pogrubione dla czytelności.' :
+    'Wpisz długość i szerokość dna, aby zmienić proporcje rzutu.');
+  const material = byId('training-soil').selectedOptions[0].text;
+  set('training-visual-note', `${material} · ${wet ? 'nawodnienie lub sączenie — bez linii klina' : 'sucho'}${!plan && valid ? ' · kropka oznacza punkt modelowy w ćwiczeniu' : ''}.`);
 }
 
 function updateLine() {

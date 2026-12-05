@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a211e">
+  <title>Pomocnik operatora</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="calculations.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top"><a class="brand" href="#wykop"><img src="logo.svg" alt="" width="42" height="42"> Pomocnik operatora</a><span id="offline" role="status">Narzędzie terenowe</span></div>
+    <div class="wrap hero">
+      <div><h1>Zaplanuj<br>roboty ziemne<span>.</span></h1><p>Oblicz kubaturę wykopu, zaplanuj wywóz i składowanie urobku oraz sprawdź dane do odprawy BHP.</p></div>
+      <svg class="hero-art" viewBox="0 0 450 196" aria-hidden="true">
+        <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#718378" opacity=".23"/></pattern></defs>
+        <rect width="450" height="196" fill="url(#grid)"/>
+        <path d="M0 164H163L201 191H351L403 164H450M9 175H155M408 175H441" fill="none" stroke="#84968a"/>
+        <g fill="#28352f" stroke="#f4a44b" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="59" y="139" width="151" height="24" rx="12"/><path d="M74 139v-38l19-9h35V63h47l23 31v45Z"/><path d="M138 72h32l15 23v12h-47Z"/>
+          <path d="M187 116l57-83 24-5 80 46-9 13-79-39-56 79Z"/><path d="M337 79l47 57-9 13-48-61Z"/><path d="M384 134l26 7-11 20h-21l-8-12Z"/>
+          <path d="M78 151H190M93 107h23m-23 8h23m-23 8h23" fill="none"/>
+        </g><g stroke="#c8d2c8" opacity=".65" fill="none"><path d="M260 15v55m-26-35h52m91 60v24m-12-12h24M41 164V64m-6 7 6-7 6 7m-12 85 6 8 6-8"/></g>
+      </svg>
+    </div>
+  </header>
+  <nav class="tabs wrap" aria-label="Narzędzia">
+    <a href="#wykop" aria-current="page"><span aria-hidden="true">▱</span> Wykop i wywrotki</a>
+    <a href="#halda"><span aria-hidden="true">△</span> Kalkulator hałdy</a>
+    <a href="#bhp"><span aria-hidden="true">◇</span> Odprawa BHP</a>
+  </nav>
+  <main class="wrap">
+    <section id="wykop" class="page" aria-labelledby="dig-title">
+      <div class="section-title"><h2 id="dig-title" tabindex="-1">Wykop i wywrotki</h2><p>Kubatura prostego wykopu i liczba kursów potrzebnych do wywozu.</p></div>
+      <div class="layout">
+        <div class="stack">
+          <section class="card">
+            <h3>Geometria wykopu</h3>
+            <fieldset class="switch"><legend>Źródło kubatury</legend><label><input type="radio" name="dig-mode" value="dimensions" checked> Wymiary wykopu</label><label><input type="radio" name="dig-mode" value="volume"> Znana kubatura</label></fieldset>
+            <div class="fields three" id="dimensions">
+              <label>Długość <span class="unit">m</span><input id="length" inputmode="decimal" value="20"></label>
+              <label>Szerokość <span class="unit">m</span><input id="width" inputmode="decimal" value="0,6"></label>
+              <label>Głębokość <span class="unit">m</span><input id="depth" inputmode="decimal" value="1"></label>
+            </div>
+            <label id="manual-volume" hidden>Kubatura w gruncie <span class="unit">m³</span><input id="known" inputmode="decimal" placeholder="np. 12"></label>
+            <div class="fields two divide">
+              <label>Materiał<select id="dig-material"><option value="other">Grunt / inny materiał</option><option value="sand">Piasek</option><option value="gravel">Żwir</option><option value="aggregate">Kruszywo</option><option value="clay">Glina</option></select></label>
+              <label>Spulchnienie <span class="unit">%</span><input id="swell" inputmode="decimal" value="25" aria-describedby="swell-help"></label>
+            </div>
+            <p class="hint" id="swell-help">Wpisz założenie dla tego urobku. Początkowe 25% to przykład, a dobór materiału nie zmienia tej wartości.</p>
+          </section>
+          <section class="card">
+            <h3>Wywrotka</h3>
+            <div class="fields three">
+              <label>Pojemność paki <span class="unit">m³</span><input id="bed" inputmode="decimal" value="5"></label>
+              <label>Ładowność <span class="unit">t</span><input id="payload" inputmode="decimal" placeholder="Opcjonalnie"></label>
+              <label>Gęstość nasypowa <span class="unit">t/m³</span><input id="density" inputmode="decimal" placeholder="Opcjonalnie"></label>
+            </div>
+            <p class="hint">Do sprawdzenia limitu masy podaj ładowność i gęstość luźnego materiału.</p>
+          </section>
+        </div>
+        <aside class="results" aria-labelledby="dig-result-title">
+          <h3 id="dig-result-title">Wyniki wykopu</h3>
+          <div class="result-grid" aria-live="polite">
+            <div><small>W gruncie</small><strong id="bank-result">–</strong><span>m³</span></div>
+            <div><small>Po spulchnieniu</small><strong id="loose-result">–</strong><span>m³</span></div>
+          </div>
+          <p class="hint" id="dig-assumption"></p>
+          <p class="status warning" id="dig-error" role="status" hidden></p>
+          <div class="trip"><small>Szacowana liczba kursów</small><strong id="trip-count" aria-live="polite">–</strong><p id="trip-note" class="hint" role="status"></p></div>
+          <button type="button" class="primary" id="transfer">Policz hałdę z tego urobku <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </section>
+    <section id="halda" class="page" aria-labelledby="pile-title" hidden>
+      <div class="section-title"><h2 id="pile-title" tabindex="-1">Kalkulator hałdy</h2><p>Przekrój stożkowej hałdy na płaskim terenie.</p></div>
+      <div class="layout">
+        <section class="card">
+          <h3>Dane hałdy</h3>
+          <fieldset class="switch"><legend>Co chcesz wyliczyć?</legend><label><input type="radio" name="pile-mode" value="volume" checked> Wymiary z objętości</label><label><input type="radio" name="pile-mode" value="diameter"> Pojemność z szerokości</label></fieldset>
+          <label>Materiał<select id="pile-material"><option value="other">Grunt / inny materiał</option><option value="sand">Piasek</option><option value="gravel">Żwir</option><option value="aggregate">Kruszywo</option><option value="clay">Glina</option></select></label>
+          <div class="fields two">
+            <label id="pile-volume-field">Objętość luźna <span class="unit">m³</span><input id="pile-volume" inputmode="decimal" value="15"></label>
+            <label id="pile-diameter-field" hidden>Dostępna szerokość <span class="unit">m</span><input id="pile-diameter" inputmode="decimal" placeholder="np. 5,47"></label>
+            <label>Kąt usypu od poziomu <span class="unit">°</span><input id="angle" inputmode="decimal" value="35"></label>
+          </div>
+          <p class="hint" id="pile-transfer" role="status" hidden></p>
+          <details>
+            <summary>Orientacyjne kąty z badań</summary>
+            <p id="reference"></p>
+            <fieldset id="range" class="fields two" hidden><legend>Edytowalny zakres porównawczy</legend><label>Od <span class="unit">°</span><input id="range-min" inputmode="decimal"></label><label>Do <span class="unit">°</span><input id="range-max" inputmode="decimal"></label></fieldset>
+            <p class="hint" id="range-note"></p>
+            <p>Wilgotność może zmieniać kąt w obie strony. Znaczenie mają też wielkość, proporcje i kształt ziaren. Kąt dobierz dla własnego urobku i jego warunków składowania. <a href="https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HYD/HYD-299.pdf#page=19">Badania USBR, HYD-299</a></p>
+          </details>
+        </section>
+        <aside class="results">
+          <h3>Wymiary i pojemność</h3>
+          <svg id="pile-diagram" class="diagram" viewBox="0 0 400 230" role="img" aria-label="Przekrój hałdy: wysokość od gruntu i średnica podstawy">
+            <path d="M22 174H378" class="line"/><path id="cone" class="soil"/><path id="cone-height" class="dash"/><text id="cone-height-label">h</text><text id="cone-angle-label">α</text>
+            <path id="cone-width" class="line"/><text x="200" y="214" text-anchor="middle" id="cone-width-label">Średnica</text>
+          </svg>
+          <div class="result-grid" aria-live="polite">
+            <div><small>Wysokość</small><strong id="pile-height">–</strong><span>m</span></div>
+            <div><small>Średnica podstawy</small><strong id="pile-width">–</strong><span>m</span></div>
+            <div><small>Powierzchnia podstawy</small><strong id="pile-area">–</strong><span>m²</span></div>
+            <div><small>Objętość luźna</small><strong id="pile-result">–</strong><span>m³</span></div>
+          </div>
+          <p id="pile-error" class="status warning" role="status" hidden></p>
+        </aside>
+      </div>
+    </section>
+    <section id="bhp" class="page" aria-labelledby="bhp-title" hidden>
+      <div class="section-title"><h2 id="bhp-title" tabindex="-1">Odprawa BHP</h2><p>Sprawdź dane i pomiary do omówienia z kierownikiem budowy. <a href="https://eli.gov.pl/eli/DU/2003/401/ogl">Rozporządzenie BHP w robotach budowlanych</a></p></div>
+      <div class="stack">
+        <section class="card">
+          <h3>Klin naturalnego odłamu <span class="law">§ 158</span></h3>
+          <fieldset class="switch"><legend>Tryb</legend><label><input type="radio" name="wedge-mode" value="work" checked> Roboczy</label><label><input type="radio" name="wedge-mode" value="training"> Szkoleniowy</label></fieldset>
+          <div class="bhp-grid" id="wedge-work">
+            <div>
+              <p>Wpisz potwierdzoną granicę klina oraz pomiar do najbliższego punktu podparcia koparki. Obie odległości licz poziomo od tej samej krawędzi wykopu.</p>
+              <div class="fields two">
+                <label>Krawędź → granica klina <span class="unit">m</span><input id="wedge-limit" inputmode="decimal" placeholder="Potwierdzona odległość"></label>
+                <label>Krawędź → stanowisko <span class="unit">m</span><input id="wedge-position" inputmode="decimal" placeholder="Pomiar na miejscu"></label>
+              </div>
+              <p class="hint">Wyznacz i oznakuj strefę niebezpieczną pracy sprzętu. Przed rozpoczęciem sprawdź stan skarp lub obudowy (§ 152).</p>
+              <p class="status warning" id="wedge-status" role="status"></p>
+            </div>
+            <svg class="diagram" viewBox="0 0 400 220" role="img" aria-label="Przekrój poglądowy. Stanowisko minimum 0,6 m poza potwierdzoną granicą klina.">
+              <path class="soil" d="M92 101H230L92 180Z"/><path class="line" d="M14 180H92V101H387"/>
+              <path class="dash" d="M92 97V53M230 102V37M328 102V37"/><path class="line" d="M230 72H328m-98-5v10m98-10v10"/>
+              <text x="279" y="58" text-anchor="middle">min. 0,6 m</text><text x="9" y="49">Krawędź</text><text x="9" y="68">wykopu</text><text x="160" y="25">Granica klina</text>
+              <text x="287" y="125">Stanowisko</text><text x="12" y="206">Schemat poglądowy, bez skali</text>
+            </svg>
+          </div>
+          <div class="bhp-grid" id="wedge-training" hidden>
+            <div>
+              <p class="status warning">Tryb szkoleniowy — nie do wyznaczania strefy na budowie.</p>
+              <div class="fields two">
+                <label>Przykładowy grunt<select id="training-soil"><option value="sand">Piasek</option><option value="clay">Glina</option></select></label>
+                <label>Woda<select id="training-water"><option value="dry">Brak widocznej wody</option><option value="wet">Nawodnienie lub sączenie</option></select></label>
+                <label>Warstwy<select id="training-layers"><option value="one">Jednorodny profil</option><option value="many">Różne warstwy</option></select></label>
+                <label>Obciążenie przy krawędzi<select id="training-load"><option value="none">Bez dodatkowego obciążenia</option><option value="loaded">Sprzęt lub urobek</option></select></label>
+              </div>
+              <ul id="training-notes"></ul>
+            </div>
+            <svg class="diagram" viewBox="0 0 400 220" role="img" aria-label="Schemat szkoleniowy przekroju gruntu przy wykopie">
+              <path class="soil" d="M93 70H382V185H93Z"/><path class="line" d="M16 185H93V70H382"/>
+              <path class="dash" d="M93 185L264 70"/><text x="13" y="169">Wykop</text><text x="142" y="210">Schemat bez skali</text>
+              <path id="training-layer-mark" class="line" d="M94 118H382M94 157H382" hidden/>
+              <path id="training-water-mark" d="M95 137h280" stroke="#246995" stroke-width="3" stroke-dasharray="4 5" hidden/>
+              <g id="training-load-mark" hidden><rect class="soil" x="122" y="45" width="92" height="25"/><text x="129" y="61">Obciążenie</text></g>
+            </svg>
+          </div>
+        </section>
+        <section class="card">
+          <h3>Linia napowietrzna <span class="law">§ 55</span></h3>
+          <div class="bhp-grid">
+            <div>
+              <div class="fields two">
+                <label>Potwierdzone napięcie <span class="unit">kV</span><select id="voltage"><option value="">Wybierz po potwierdzeniu</option><option value="1">Do 1 kV</option><option value="15">Powyżej 1 do 15 kV</option><option value="30">Powyżej 15 do 30 kV</option><option value="110">Powyżej 30 do 110 kV</option><option value="111">Powyżej 110 kV</option></select></label>
+                <label>Położenie względem linii<select id="under-line"><option value="">Wybierz po sprawdzeniu</option><option value="no">Z boku linii</option><option value="yes">Bezpośrednio pod linią</option></select></label>
+                <label>Najmniejszy odstęp poziomy <span class="unit">m</span><input id="line-distance" inputmode="decimal" placeholder="Pomiar w terenie"></label>
+                <label>Sygnalizator napięcia<select id="detector"><option value="">Do potwierdzenia</option><option value="yes">Wyposażenie potwierdzone</option><option value="na">Potwierdzono brak ryzyka zbliżenia</option><option value="no">Brak mimo ryzyka zbliżenia</option></select></label>
+              </div>
+              <p class="hint">Uwzględnij pełny zasięg obrotu i ruchu ramienia, osprzętu i ładunku. Mierz poziomo od skrajnego przewodu. Do pomiaru nie używaj GPS telefonu.</p>
+              <p class="status" id="line-status" role="status"></p>
+            </div>
+            <svg class="diagram" viewBox="0 0 400 220" role="img" aria-label="Pozioma odległość od skrajnego przewodu do najbliższego punktu pełnego zasięgu maszyny">
+              <path class="line" d="M72 172V44M25 51H121M12 172H385"/><circle cx="27" cy="58" r="4"/><circle cx="72" cy="58" r="4"/><circle cx="121" cy="58" r="4"/>
+              <path class="dash" d="M121 61V172M255 94V172"/><path class="line" d="M121 125H255m-134-5v10m134-10v10"/>
+              <path class="soil" d="M259 169Q268 105 316 97Q364 100 380 169Z"/><text x="125" y="41">Skrajny przewód</text>
+              <text x="188" y="114" text-anchor="middle" id="line-svg-distance">Odstęp</text><text x="318" y="144" text-anchor="middle">Pełny</text><text x="318" y="161" text-anchor="middle">zasięg</text><text x="12" y="205">Schemat poglądowy, bez skali</text>
+            </svg>
+          </div>
+          <p>§ 55 ust. 1 zabrania sytuowania stanowisk, składowisk i maszyn bezpośrednio pod linią. Praca maszyn bezpośrednio pod linią wysokiego napięcia wymaga uzgodnienia warunków z użytkownikiem linii (ust. 3). Koparki i inny ruchomy sprzęt, który może niebezpiecznie zbliżyć się do linii napowietrznej lub kablowej, wymagają sygnalizatorów napięcia (ust. 4).</p>
+        </section>
+        <section class="card">
+          <h3>Kabel podziemny <span class="law">§ 143–144</span></h3>
+          <p>Prowadź roboty według projektu określającego położenie instalacji w zasięgu robót. Kierownik budowy ustala odległość i sposób pracy w porozumieniu z zarządcą sieci. Miejsce robót oznakuj i ogrodź. W pobliżu instalacji oraz przy wykopach poszukiwawczych roboty ziemne wykonuj ręcznie.</p>
+          <div class="fields two">
+            <label>Potwierdzony przebieg<input id="cable-route" placeholder="Np. odniesienie do projektu i oznaczeń"></label>
+            <label>Ustalona odległość <span class="unit">m</span><input id="cable-limit" inputmode="decimal" placeholder="Według ustaleń kierownika"></label>
+            <label>Zmierzona odległość <span class="unit">m</span><input id="cable-distance" inputmode="decimal" placeholder="Pomiar na miejscu"></label>
+            <label>Ustalony sposób pracy<input id="cable-method" placeholder="Wpisz ustalenia kierownika"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="cable-confirmed"> Potwierdzono przebieg i ustalenia kierownika z zarządcą sieci.</label>
+          <p class="status" id="cable-status" role="status"></p>
+          <button type="button" class="secondary" id="clear-cable" hidden>Wyczyść zapis kabla</button>
+          <p class="hint" id="cable-storage" role="status">Notatka zapisuje się w tej przeglądarce.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Pomocnik operatora</span><span>Wersja 1.0</span></footer>
+</body>
+</html>

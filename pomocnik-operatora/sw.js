@@ -1,7 +1,7 @@
 'use strict';
 
 const PREFIX = 'pomocnik-operatora-v';
-const CACHE = PREFIX + '3';
+const CACHE = PREFIX + '4';
 const ASSETS = ['index.html', 'style.css?v=3', 'calculations.js?v=3', 'app.js?v=3', 'logo.svg?v=3'];
 const scope = new URL(self.registration.scope);
 const index = new URL('index.html', scope).href;

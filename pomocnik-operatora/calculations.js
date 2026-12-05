@@ -43,9 +43,9 @@ const OperatorMath = (() => {
 
   const trainingRatios = { sand: 1.5, low: 1.25, rock: 1, clay: 0.5 };
 
-  function trainingWedge({ depth, soil, water, layers, load }) {
+  function trainingWedge({ depth, soil, water }) {
     const ratio = Object.hasOwn(trainingRatios, soil) ? trainingRatios[soil] : null;
-    const applicable = ratio !== null && water === 'dry' && layers === 'one' && load === 'none';
+    const applicable = ratio !== null && water === 'dry';
     const reach = applicable && depth > 0 ? depth * ratio : null;
     if (!Number.isFinite(reach) || reach <= 0) return { ratio, applicable, reach: null, distance: null };
     return { ratio, applicable, reach, distance: reach + 0.6 };

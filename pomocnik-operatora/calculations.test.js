@@ -43,7 +43,7 @@ test('domknięte górne granice przedziałów § 55', () => {
 });
 
 test('model klina według proporcji WIT i 0,6 m poza zasięgiem', () => {
-  const scenario = { depth: 2, water: 'dry', layers: 'one', load: 'none' };
+  const scenario = { depth: 2, water: 'dry' };
   for (const [soil, reach, distance] of [
     ['sand', 3, 3.6], ['low', 2.5, 3.1], ['rock', 2, 2.6], ['clay', 1, 1.6]
   ]) {
@@ -55,10 +55,9 @@ test('model klina według proporcji WIT i 0,6 m poza zasięgiem', () => {
 });
 
 test('model klina wstrzymuje wynik przy brakach i niepasujących warunkach', () => {
-  const scenario = { depth: 2, soil: 'sand', water: 'dry', layers: 'one', load: 'none' };
+  const scenario = { depth: 2, soil: 'sand', water: 'dry' };
   for (const change of [{ depth: null }, { depth: 0 }, { soil: 'unknown' },
-    { water: 'wet' }, { water: 'unknown' }, { layers: 'many' },
-    { layers: 'unknown' }, { load: 'loaded' }, { load: 'unknown' }
+    { water: 'wet' }, { water: 'unknown' }
   ]) assert.equal(math.trainingWedge({ ...scenario, ...change }).distance, null);
 });
 

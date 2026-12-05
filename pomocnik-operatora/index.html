@@ -7,8 +7,8 @@
   <title>Pomocnik operatora</title>
   <link rel="icon" href="logo.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="calculations.js?v=5"></script>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="calculations.js?v=6"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <header class="masthead">
@@ -125,29 +125,23 @@
                 <label>Szerokość dna <span class="unit">m</span><input id="training-width" inputmode="decimal" placeholder="Opcjonalnie"></label>
                 <label>Głębokość <span class="unit">m</span><input id="training-depth" inputmode="decimal" placeholder="np. 2"></label>
               </div>
-              <p class="hint">Ćwiczenie dotyczy przekroju pionowej ściany. Długość i szerokość opisują wykop. Wynik przekroju zależy od głębokości i przyjętej proporcji gruntu.</p>
+              <p class="hint">Model zakłada pionową ścianę, jednorodny grunt i brak dodatkowego obciążenia przy krawędzi. Długość i szerokość opisują wykop. Wynik przekroju zależy od głębokości i przyjętej proporcji gruntu.</p>
               <div class="fields two">
-                <label>Przykładowy grunt<select id="training-soil"><option value="sand">Piasek suchy (kat. I)</option><option value="low">Grunt mało spoisty (kat. II)</option><option value="rock">Skała spękana</option><option value="clay">Glina (grunt spoisty)</option><option value="unknown">Inny lub nieustalony</option></select></label>
-                <label>Woda<select id="training-water"><option value="dry">Sucho w ćwiczeniu</option><option value="wet">Nawodnienie lub sączenie</option><option value="unknown">Nieustalone</option></select></label>
-                <label>Warstwy<select id="training-layers"><option value="one">Jednorodny profil</option><option value="many">Różne warstwy</option><option value="unknown">Nieustalone</option></select></label>
-                <label>Obciążenie przy krawędzi<select id="training-load"><option value="none">Bez dodatkowego obciążenia</option><option value="loaded">Sprzęt lub urobek przy krawędzi</option><option value="unknown">Nieustalone</option></select></label>
+                <label>Przykładowy grunt<select id="training-soil"><option value="sand">Piasek suchy (kat. I)</option><option value="low">Grunt mało spoisty (kat. II)</option><option value="rock">Margiel słabo spękany (kat. V)</option><option value="clay">Glina zwarta (kat. IV)</option></select></label>
+                <label>Woda<select id="training-water"><option value="dry">Sucho</option><option value="wet">Nawodnienie lub sączenie</option></select></label>
               </div>
               <p class="hint" id="training-type"></p>
-              <p class="hint"><a href="https://wit.lukasiewicz.gov.pl/wp-content/uploads/sites/17/2025/01/Koparki-jednonaczyniowe-Klasa-III_PYTANIA-I-ZADANIA.pdf#page=1">Łukasiewicz–WIT (dawniej IMBiGS), zadania dla koparek jednonaczyniowych kl. III, str. 1–2</a></p>
+              <p class="hint"><a href="https://wit.lukasiewicz.gov.pl/wp-content/uploads/sites/17/2025/01/Koparki-jednonaczyniowe-Klasa-III_PYTANIA-I-ZADANIA.pdf#page=1">Łukasiewicz–WIT (dawniej IMBiGS), zadania dla koparek jednonaczyniowych kl. III, str. 1–2</a>. <a href="https://npn.gov.pl/uploads/files/6790a22dd3aa2877485084.pdf#page=30">Kategorie odspajalności, SST-01-H, tabela 1</a></p>
               <p class="status warning" id="training-result" role="status"></p>
               <ul>
                 <li>Woda może osłabić grunt lub wypłukiwać ziarna.</li>
-                <li>Słabsza warstwa może zmienić przebieg odłamu.</li>
-                <li>Sprzęt i urobek przy krawędzi mogą pogorszyć stateczność.</li>
                 <li>Na budowie § 158 wymaga co najmniej 0,6 m poza rzeczywistą granicą klina. Granicę i warunki pracy ustal na podstawie warunków gruntowych i dokumentacji budowy.</li>
               </ul>
             </div>
             <svg class="diagram" viewBox="0 0 400 220" role="img" aria-label="Schemat szkoleniowy przekroju gruntu przy wykopie">
               <path class="soil" d="M93 70H382V185H93Z"/><path class="line" d="M16 185H93V70H382"/>
               <path id="training-wedge-mark" class="dash" hidden/><text x="13" y="169">Wykop</text><text x="142" y="210">Schemat bez skali</text>
-              <path id="training-layer-mark" class="line" d="M94 118H382M94 157H382" hidden/>
               <path id="training-water-mark" d="M95 137h280" stroke="#246995" stroke-width="3" stroke-dasharray="4 5" hidden/>
-              <g id="training-load-mark" hidden><rect class="soil" x="122" y="45" width="92" height="25"/><text x="129" y="61">Obciążenie</text></g>
             </svg>
           </div>
         </section>

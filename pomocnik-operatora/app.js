@@ -159,26 +159,20 @@ function updateWedge() {
   const width = number('training-width');
   const soil = field('training-soil');
   const water = field('training-water');
-  const layers = field('training-layers');
-  const load = field('training-load');
-  const result = OperatorMath.trainingWedge({ depth, soil, water, layers, load });
+  const result = OperatorMath.trainingWedge({ depth, soil, water });
   const errors = [];
   if (depth === null) errors.push('Podaj dodatnią głębokość wykopu.');
   if ((field('training-length').trim() && length === null) || (field('training-width').trim() && width === null)) {
     errors.push('Długość i szerokość, jeśli wpisane, muszą być dodatnie.');
   }
   if (result.ratio === null) errors.push('Wybierz rodzaj gruntu opisany w tabeli ćwiczenia.');
-  if (water !== 'dry') errors.push('Nawodnienie, sączenie lub brak danych o wodzie wykraczają poza model.');
-  if (layers !== 'one') errors.push('Model wymaga założenia jednorodnego profilu.');
-  if (load !== 'none') errors.push('Model nie wyznacza wpływu obciążeń przy krawędzi.');
+  if (water !== 'dry') errors.push('Nawodnienie lub sączenie wykracza poza model.');
   if (errors.length === 0 && result.distance === null) errors.push('Głębokość wykracza poza zakres obliczeń.');
   const valid = errors.length === 0;
 
   set('training-type', result.ratio === null ? 'Brak pozycji porównawczej w tabeli WIT.' :
-    `Rodzaj i pochylenie w tabeli WIT, h:a = 1:${display(result.ratio)}.`);
-  show('training-layer-mark', layers === 'many');
+    `${{ sand: 'Piasek suchy bez spoiwa', low: 'Grunt mało spoisty w przykładzie WIT', rock: 'Margiel miękki lub średnio twardy, słabo spękany', clay: 'Glina małowilgotna, zwarta' }[soil]}. Proporcja w ćwiczeniu WIT h:a = 1:${display(result.ratio)}.`);
   show('training-water-mark', water === 'wet');
-  show('training-load-mark', load === 'loaded');
   show('training-wedge-mark', valid);
   if (valid) {
     byId('training-wedge-mark').setAttribute('d', `M93 185L${93 + 115 * result.ratio} 70`);

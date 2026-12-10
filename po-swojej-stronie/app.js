@@ -102,9 +102,8 @@ async function refreshSports() {
   if (!wanted.length || refreshes.size) return;
   const redraw = () => {
     if (location.hash !== hash) return;
-    const focusID = document.activeElement?.closest('.filters') && document.activeElement.id;
-    render();
-    if (focusID) $(focusID)?.focus({ preventScroll: true });
+    if (matchesPage) renderMatchResults();
+    else render();
   };
   const drain = async () => {
     while (wanted.length && location.hash === hash) {
@@ -200,16 +199,7 @@ function today() {
 }
 
 function matches() {
-  const current = profile();
-  const filters = current.filters;
-  const from = warsawDay();
-  const recent = filters.period === 'recent';
-  const until = addDays(from, filters.period === 'week' ? 7 : 1);
-  const items = filterGames(scheduleGames(), { from: recent ? addDays(from, -6) : from, until,
-    league: filters.league, favorites: current.favorites, onlyFavorites: filters.favorites })
-    .filter(game => !recent || game.status === 'final');
-  if (recent) items.reverse();
-  const visible = Object.values(leagues).filter(league => filters.league === 'all' || filters.league === league.league);
+  const filters = profile().filters;
   main.innerHTML = title('Mecze', 'Terminarze i wyniki') + `
     <div class="filters">
       <label>Zakres <select id="period">
@@ -221,6 +211,24 @@ function matches() {
         `<option value="${league.league}" ${selected(league.league, filters.league)}>${escape(league.name)}</option>`).join('')}</select></label>
       <label class="check-row"><input id="only-favorites" type="checkbox" ${checked(filters.favorites)}> Tylko ulubione</label>
     </div>
+    <div id="match-results"></div>`;
+  renderMatchResults();
+}
+
+function renderMatchResults() {
+  const results = $('match-results');
+  if (!results) return;
+  const current = profile();
+  const filters = current.filters;
+  const from = warsawDay();
+  const recent = filters.period === 'recent';
+  const until = addDays(from, filters.period === 'week' ? 7 : 1);
+  const items = filterGames(scheduleGames(), { from: recent ? addDays(from, -6) : from, until,
+    league: filters.league, favorites: current.favorites, onlyFavorites: filters.favorites })
+    .filter(game => !recent || game.status === 'final');
+  if (recent) items.reverse();
+  const visible = Object.values(leagues).filter(league => filters.league === 'all' || filters.league === league.league);
+  results.innerHTML = `
     ${items.length ? `<section class="panel">${items.map(game => renderGame(game, true)).join('')}</section>` :
       `<p class="notice">${filters.favorites && !current.favorites.length ?
         'Dodaj ulubioną drużynę na ekranie Drużyny.' : refreshes.size ? 'Pobieram mecze…' :
@@ -363,7 +371,8 @@ function checkDay() {
   const day = warsawDay();
   if (displayedDay === day) return;
   displayedDay = day;
-  if (!location.hash || location.hash === '#dzisiaj' || location.hash === '#mecze') render();
+  if (location.hash === '#mecze') renderMatchResults();
+  else if (!location.hash || location.hash === '#dzisiaj') render();
 }
 document.addEventListener('visibilitychange', () => { checkDay(); void refreshSports(); });
 setInterval(refreshSports, refreshMs);
@@ -383,8 +392,7 @@ main.addEventListener('change', event => {
   else return;
   save();
   if (['period', 'league', 'only-favorites'].includes(target.id)) {
-    matches();
-    $(target.id).focus();
+    renderMatchResults();
     if (target.id !== 'period') void refreshSports();
   }
 });

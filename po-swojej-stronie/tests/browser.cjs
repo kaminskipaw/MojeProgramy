@@ -107,6 +107,9 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     await testPage.getByRole('link', { name: 'Mecze', exact: true }).click();
     await testPage.getByRole('link', { name: 'Subskrybuj oficjalny kalendarz NBA' }).waitFor();
     await testPage.locator('#period').waitFor();
+    await testPage.evaluate(() => {
+      window.matchInputs = ['period', 'league', 'only-favorites'].map(id => document.getElementById(id));
+    });
     assert.equal(await testPage.locator('.game').count(), 0);
     await testPage.locator('#period').selectOption('week');
     assert.match(await testPage.locator('.game').textContent(), /piątek, 11 grudnia · 00:30/);
@@ -114,6 +117,11 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     assert.match(await testPage.locator('.game').textContent(), /PGE Start Lublin.*100:95/s);
     await testPage.locator('#period').selectOption('week');
     await testPage.getByRole('link', { name: 'Powered by SportScore' }).waitFor();
+    await testPage.locator('#league').selectOption('nba');
+    await testPage.locator('#only-favorites').check();
+    await testPage.locator('#only-favorites').uncheck();
+    assert.equal(await testPage.evaluate(() => window.matchInputs.every(input =>
+      input === document.getElementById(input.id))), true);
     await testPage.getByRole('link', { name: 'Chicago Bulls', exact: true }).click();
     await testPage.getByRole('heading', { name: 'Chicago Bulls.' }).waitFor();
     await fixture.close();

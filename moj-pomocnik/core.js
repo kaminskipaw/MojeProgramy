@@ -17,12 +17,25 @@ export function localDateLabel(day) {
   }).format(new Date(day + 'T12:00:00Z'));
 }
 
+function presentText(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function httpsLink(value) {
+  if (typeof value !== 'string') return false;
+  try { return new URL(value).protocol === 'https:'; }
+  catch { return false; }
+}
+
 export function validQuotes(pool) {
-  return Array.isArray(pool) && pool.length > 0 &&
-    pool.every(item => typeof item?.id === 'string' && item.id.trim() &&
-      typeof item.text === 'string' && item.text.trim()) &&
+  return Array.isArray(pool) && pool.length >= 365 &&
+    pool.every(item => presentText(item?.id) && /^[a-z0-9][a-z0-9_-]*$/i.test(item.id) &&
+      presentText(item.text) && presentText(item.topic) && presentText(item.explanation) &&
+      (item.source === undefined || (item.source && presentText(item.source.author) &&
+        presentText(item.source.title) && httpsLink(item.source.url) &&
+        (item.source.biography === undefined || httpsLink(item.source.biography))))) &&
     new Set(pool.map(item => item.id)).size === pool.length &&
-    new Set(pool.map(item => item.text.trim())).size === pool.length;
+    new Set(pool.map(item => item.text.normalize('NFC').trim().replace(/\s+/g, ' '))).size === pool.length;
 }
 
 export function chooseQuote(state, pool, day, another = false, random = Math.random) {
@@ -32,11 +45,29 @@ export function chooseQuote(state, pool, day, another = false, random = Math.ran
   let remaining = pool.filter(item => !used.has(item.id));
   if (!remaining.length) {
     used.clear();
-    remaining = pool.length === 1 ? pool : pool.filter(item =>
-      item.id !== state.current?.id && item.text !== state.current?.text);
-    if (!remaining.length) remaining = pool.filter(item => item.id !== state.current?.id);
+    remaining = pool;
   }
-  const picked = remaining[Math.floor(random() * remaining.length)];
+
+  const previous = state.current;
+  const previousTopic = previous?.topic ?? pool.find(item => item.id === previous?.id)?.topic;
+  const otherText = remaining.filter(item => item.id !== previous?.id && item.text !== previous?.text);
+  const candidates = otherText.length ? otherText : remaining;
+  const otherTopics = candidates.filter(item => item.topic !== previousTopic);
+  let varied = otherTopics.length ? otherTopics : candidates;
+
+  // If one topic would be left over at the end, alternate it while there are still other topics.
+  const counts = new Map();
+  for (const { topic } of remaining) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+  const dominant = [...counts].find(([topic, count]) => topic !== previousTopic && count > remaining.length / 2);
+  if (dominant) varied = varied.filter(item => item.topic === dominant[0]);
+
+  const quoteCount = pool.filter(item => item.source).length;
+  const unseenQuotes = remaining.filter(item => item.source).length;
+  const nextQuoteAt = quoteCount ? Math.floor((quoteCount - unseenQuotes + 0.5) * pool.length / quoteCount) : Infinity;
+  const quoteDue = pool.length - remaining.length >= nextQuoteAt;
+  const paced = varied.filter(item => Boolean(item.source) === quoteDue);
+  const choices = paced.length ? paced : varied;
+  const picked = choices[Math.floor(random() * choices.length)];
   used.add(picked.id);
   state.used = [...used];
   state.current = { ...picked, day };

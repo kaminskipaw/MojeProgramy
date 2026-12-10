@@ -10,12 +10,25 @@ import {
 } from '../core.js';
 
 const pool = JSON.parse(await readFile(new URL('../data/hasla.json', import.meta.url), 'utf8'));
-test('120 unikalnych zdań, bez powtórki w puli i na styku cykli', () => {
-  assert.ok(pool.length >= 120 && validQuotes(pool));
+test('365 wpisów, 5 cytatów, różne tematy i bez powtórek w cyklu', async () => {
+  assert.equal(pool.length, 365);
+  assert.equal(pool.filter(item => item.source).length, 5);
+  assert.ok(validQuotes(pool));
+  assert.equal(validQuotes([...pool.slice(1), pool[1]]), false);
+  assert.equal(validQuotes([{ ...pool[0], explanation: '' }, ...pool.slice(1)]), false);
+  const starter = JSON.parse(await readFile(new URL('../data/hasla-start.json', import.meta.url), 'utf8'));
+  assert.ok(validQuotes(starter));
   const state = {};
   const pick = () => chooseQuote(state, pool, '2026-12-10', true, () => 0.99999);
-  const seen = new Set(Array.from({ length: pool.length }, pick));
-  assert.equal(seen.size, pool.length);
+  const seen = new Set();
+  let topic;
+  for (const _ of pool) {
+    const text = pick();
+    assert.ok(!seen.has(text));
+    seen.add(text);
+    assert.notEqual(state.current.topic, topic);
+    topic = state.current.topic;
+  }
   assert.notEqual(pick(), [...seen].at(-1));
 });
 
@@ -27,14 +40,18 @@ test('migracja aktywnego profilu, stabilny dzień i zmodyfikowana pula', () => {
   profiles[0].lists[0].items[0].done = true;
   const migrated = restoreProfile(null, JSON.parse(JSON.stringify({ active: 0, profiles })));
   const second = restoreProfile(null, { active: 1, profiles });
-  const changed = [...pool.slice(1).reverse(), { id: 'later', text: 'Nowe zdanie.' }];
+  const previous = second.quote.current;
+  const changed = [...pool.slice(1).reverse(),
+    { id: 'later', text: 'Nowe zdanie.', topic: 'nowy', explanation: 'Przykład.' }];
   assert.equal(chooseQuote(migrated.quote, changed, day), pool[0].text);
-  assert.equal(chooseQuote(second.quote, changed, day), pool[60].text);
+  assert.equal(chooseQuote(second.quote, changed, day), previous.text);
   assert.equal(migrated.lists[0].items[0].done, true);
   assert.equal(second.lists[0].items[0].done, false);
   assert.equal(chooseQuote(migrated.quote, [...pool, ...changed.slice(-1)], addDays(day, 1), false, () => 0), pool[1].text);
   assert.equal(restoreProfile(migrated, { active: 1, profiles }), migrated);
-  assert.deepEqual(second.quote.used, [pool[60].id]);
+  assert.deepEqual(second.quote.used, [previous.id]);
+  const exhausted = { used: pool.map(item => item.id), current: migrated.quote.current };
+  assert.equal(chooseQuote(exhausted, [...pool, changed.at(-1)], day, true), 'Nowe zdanie.');
   const { lists, ...older } = migrated;
   const legacyList = restoreProfile({ ...older, shortlist: lists[0], reminderList: 'Treningi' });
   assert.equal(legacyList.lists[0].reminder.target, 'Treningi');

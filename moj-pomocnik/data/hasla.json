@@ -1,482 +1,2222 @@
 [
   {
     "id": "h001",
-    "text": "Jedna próba może ci pokazać coś, czego nie widać z boku."
+    "text": "Jedna próba może ci pokazać coś, czego nie widać z boku.",
+    "topic": "proby",
+    "explanation": "Przy przymierzaniu kasku możesz odkryć, gdzie uciska, choć z boku wyglądał na dobry."
   },
   {
     "id": "h002",
-    "text": "Możesz zacząć, nawet jeśli jeszcze nie wiesz, jak skończysz."
+    "text": "Możesz zacząć, nawet jeśli jeszcze nie wiesz, jak skończysz.",
+    "topic": "pomysly",
+    "explanation": "Otwórz zeszyt i naszkicuj początek komiksu. Koniec możesz wymyślić później."
   },
   {
     "id": "h003",
-    "text": "Pierwszy rzut to dobry sposób, żeby poczuć piłkę."
+    "text": "Pierwszy rzut to dobry sposób, żeby poczuć piłkę.",
+    "topic": "sport",
+    "explanation": "Kilka spokojnych rzutów pokaże, jak dziś układa ci się piłka w dłoniach."
   },
   {
     "id": "h004",
-    "text": "Swoje tempo najłatwiej znaleźć w ruchu."
+    "text": "Swoje tempo najłatwiej znaleźć w ruchu.",
+    "topic": "swojetempo",
+    "explanation": "Przy spacerze łatwiej zdecydować, czy chcesz iść szybciej, czy wolniej."
   },
   {
     "id": "h005",
-    "text": "Warto dać nowemu pomysłowi chwilę na boisku."
+    "text": "Warto dać nowemu pomysłowi chwilę na boisku.",
+    "topic": "sport",
+    "explanation": "Spróbujcie nowego ustawienia przez jedną krótką akcję i zobaczcie, co zadziałało."
   },
   {
     "id": "h006",
-    "text": "Czasem wystarczy jedno pytanie, żeby ruszyć z miejsca."
+    "text": "Czasem wystarczy jedno pytanie, żeby ruszyć z miejsca.",
+    "topic": "pomoc",
+    "explanation": "„Gdzie odłożyliśmy instrukcję?” może wystarczyć, żeby wrócić do budowania gry."
   },
   {
     "id": "h007",
-    "text": "Jeśli nie wiesz, od czego zacząć, rozejrzyj się za małym kawałkiem."
+    "text": "Jeśli nie wiesz, od czego zacząć, rozejrzyj się za małym kawałkiem.",
+    "topic": "proby",
+    "explanation": "Przy dużych puzzlach możesz zacząć od ułożenia kilku części w jednym kolorze."
   },
   {
     "id": "h008",
-    "text": "Możesz zrobić rozgrzewkę i dopiero potem zdecydować, co dalej."
+    "text": "Możesz zrobić rozgrzewkę i dopiero potem zdecydować, co dalej.",
+    "topic": "odpoczynek",
+    "explanation": "Po spokojnej rozgrzewce łatwiej ocenisz, czy masz ochotę przyspieszyć."
   },
   {
     "id": "h009",
-    "text": "Nie każda próba kończy się koszem, ale każda wygląda trochę inaczej."
+    "text": "Nie każda próba kończy się koszem, ale każda wygląda trochę inaczej.",
+    "topic": "sport",
+    "explanation": "Rzut z miejsca i rzut po kozłowaniu dają ci inne okazje do obserwacji."
   },
   {
     "id": "h010",
-    "text": "Na początek można po prostu sprawdzić, jak to działa."
+    "text": "Na początek można po prostu sprawdzić, jak to działa.",
+    "topic": "ciekawosc",
+    "explanation": "Przy pożyczonej grze możecie rozegrać krótką rundę zapoznawczą."
   },
   {
     "id": "h011",
-    "text": "Pierwsze podejście może być krótkie."
+    "text": "Pierwsze podejście może być krótkie.",
+    "topic": "proby",
+    "explanation": "Przymierz pierwszą część stroju. Na resztę możesz wrócić po chwili."
   },
   {
     "id": "h012",
-    "text": "Zanim spróbujesz jeszcze raz, możesz zmienić jeden szczegół."
+    "text": "Zanim spróbujesz jeszcze raz, możesz zmienić jeden szczegół.",
+    "topic": "proby",
+    "explanation": "Jeśli ostatni rzut był za mocny, następnym razem sprawdź trochę lżejszy ruch."
   },
   {
     "id": "h013",
-    "text": "Pytanie o pomoc to też sposób na ruszenie z miejsca."
+    "text": "Pytanie o pomoc to też sposób na ruszenie z miejsca.",
+    "topic": "pomoc",
+    "explanation": "Poproś kogoś o pokazanie, gdzie wpina się pierwszy element zamka."
   },
   {
     "id": "h014",
-    "text": "Nowy ruch najpierw może wyglądać trochę dziwnie."
+    "text": "Nowy ruch najpierw może wyglądać trochę dziwnie.",
+    "topic": "proby",
+    "explanation": "Kiedy uczysz się kroku tanecznego, na początku możesz ustawiać nogi powoli."
   },
   {
     "id": "h015",
-    "text": "Czasem dobry początek to kartka z jednym zdaniem."
+    "text": "Czasem dobry początek to kartka z jednym zdaniem.",
+    "topic": "pomysly",
+    "explanation": "Zapisz imię bohatera albo jedno miejsce. Historia może zacząć się właśnie tam."
   },
   {
     "id": "h016",
-    "text": "Możesz wypróbować pomysł, zanim nazwiesz go swoim."
+    "text": "Możesz wypróbować pomysł, zanim nazwiesz go swoim.",
+    "topic": "pomysly",
+    "explanation": "Zrób jeden węzeł według nowego pomysłu i zdecyduj, czy chcesz go użyć dalej."
   },
   {
     "id": "h017",
-    "text": "Łatwiej złapać rytm, kiedy dasz sobie kilka podań."
+    "text": "Łatwiej złapać rytm, kiedy dasz sobie kilka podań.",
+    "topic": "sport",
+    "explanation": "Zacznij z kolegą od spokojnych podań, żeby poczuć tempo przed grą."
   },
   {
     "id": "h018",
-    "text": "Jeśli coś cię ciekawi, możesz zacząć właśnie od tego."
+    "text": "Jeśli coś cię ciekawi, możesz zacząć właśnie od tego.",
+    "topic": "ciekawosc",
+    "explanation": "Jeśli zaciekawiła cię jedna ilustracja, zacznij czytanie od jej podpisu."
   },
   {
     "id": "h019",
-    "text": "Na rozruch wystarczy kawałek wolnego miejsca."
+    "text": "Na rozruch wystarczy kawałek wolnego miejsca.",
+    "topic": "proby",
+    "explanation": "Przy domowym ćwiczeniu przestaw jedną rzecz, żeby dało się wygodnie stanąć."
   },
   {
     "id": "h020",
-    "text": "Dobrze czasem zobaczyć, co się stanie po jednym kroku."
+    "text": "Dobrze czasem zobaczyć, co się stanie po jednym kroku.",
+    "topic": "proby",
+    "explanation": "Przesuń jedną część układanki i sprawdź, czy obok robi się miejsce na następną."
   },
   {
     "id": "h021",
-    "text": "Gorszy dzień nie zabiera tego, czego już się nauczyłeś."
+    "text": "Gorszy dzień nie zabiera tego, czego już się nauczyłeś.",
+    "topic": "wartosc",
+    "explanation": "To, że dziś trudno ci coś wyjaśnić, nie zabiera tego, co rozumiałeś wczoraj."
   },
   {
     "id": "h022",
-    "text": "Kiedy jeden rzut nie wpada, piłka prędzej czy później wraca do gry."
+    "text": "Kiedy jeden rzut nie wpada, piłka prędzej czy później wraca do gry.",
+    "topic": "sport",
+    "explanation": "Po niecelnym rzucie możesz już patrzeć, gdzie będzie potrzebne następne podanie."
   },
   {
     "id": "h023",
-    "text": "Nawet w dobrym meczu zdarzają się krzywe podania."
+    "text": "Nawet w dobrym meczu zdarzają się krzywe podania.",
+    "topic": "sport",
+    "explanation": "Jedna piłka za daleko nie oznacza, że cała drużyna gra źle."
   },
   {
     "id": "h024",
-    "text": "Dziś możesz zrobić mniej i zamknąć temat na ten dzień."
+    "text": "Dziś możesz zrobić mniej i zamknąć temat na ten dzień.",
+    "topic": "swojetempo",
+    "explanation": "Zamknij zeszyt po tej części, jeśli reszta spokojnie może poczekać do jutra."
   },
   {
     "id": "h025",
-    "text": "Wpadka może zostać w tej jednej akcji."
+    "text": "Wpadka może zostać w tej jednej akcji.",
+    "topic": "emocje",
+    "explanation": "Po stracie piłki nowa akcja daje inne zadanie, np. wrócić do obrony."
   },
   {
     "id": "h026",
-    "text": "Czasem następna akcja zaczyna się od powrotu na swoją połowę."
+    "text": "Czasem następna akcja zaczyna się od powrotu na swoją połowę.",
+    "topic": "sport",
+    "explanation": "Jeśli stracisz piłkę, możesz odzyskać rytm, ustawiając się do następnej akcji."
   },
   {
     "id": "h027",
-    "text": "Nie każdy dzień układa się równo od pierwszego gwizdka."
+    "text": "Nie każdy dzień układa się równo od pierwszego gwizdka.",
+    "topic": "emocje",
+    "explanation": "Kiepski poranek nie przesądza, czy dobrze spędzisz przerwę z kolegą."
   },
   {
     "id": "h028",
-    "text": "Gdy coś się rozsypie, można zacząć od zebrania jednej rzeczy."
+    "text": "Gdy coś się rozsypie, można zacząć od zebrania jednej rzeczy.",
+    "topic": "proby",
+    "explanation": "Gdy rozsypią się kredki, podnieś najbliższą. Resztą zajmiesz się po kolei."
   },
   {
     "id": "h029",
-    "text": "Rzut z obręczy dalej jest częścią gry."
+    "text": "Rzut z obręczy dalej jest częścią gry.",
+    "topic": "sport",
+    "explanation": "Rzut, który odbił się od obręczy, może pomóc poczuć, ile brakuje do trafienia."
   },
   {
     "id": "h030",
-    "text": "Jeśli zrobiło się za głośno, możesz poszukać chwili ciszy."
+    "text": "Jeśli zrobiło się za głośno, możesz poszukać chwili ciszy.",
+    "topic": "odpoczynek",
+    "explanation": "Możesz odsunąć się od głośnej przerwy i posiedzieć chwilę w spokojniejszym miejscu."
   },
   {
     "id": "h031",
-    "text": "Po nieudanej akcji dobrze znów poczuć stopy na parkiecie."
+    "text": "Po nieudanej akcji dobrze znów poczuć stopy na parkiecie.",
+    "topic": "sport",
+    "explanation": "Zanim znowu pobiegniesz, możesz zauważyć, gdzie stoisz i co dzieje się z piłką."
   },
   {
     "id": "h032",
-    "text": "Trudna chwila może minąć, zanim minie cały dzień."
+    "text": "Trudna chwila może minąć, zanim minie cały dzień.",
+    "topic": "emocje",
+    "explanation": "Złość po porannym spięciu może opaść, zanim skończą się lekcje."
   },
   {
     "id": "h033",
-    "text": "Możesz wrócić do zadania po posiłku albo jutro."
+    "text": "Możesz wrócić do zadania po posiłku albo jutro.",
+    "topic": "odpoczynek",
+    "explanation": "Niedokończona układanka może poczekać na twój powrót."
   },
   {
     "id": "h034",
-    "text": "Czasem wystarczy powiedzieć komuś, że dziś idzie ciężko."
+    "text": "Czasem wystarczy powiedzieć komuś, że dziś idzie ciężko.",
+    "topic": "pomoc",
+    "explanation": "Jedno szczere zdanie może pomóc domownikowi zrozumieć, dlaczego potrzebujesz chwili."
   },
   {
     "id": "h035",
-    "text": "Jeśli plan się zmienił, możesz wybrać tylko to, co jeszcze pasuje."
+    "text": "Jeśli plan się zmienił, możesz wybrać tylko to, co jeszcze pasuje.",
+    "topic": "swojetempo",
+    "explanation": "Gdy deszcz przerwał spacer, możesz zrealizować tę część planu, na którą akurat jest miejsce."
   },
   {
     "id": "h036",
-    "text": "Nawet kiedy coś nie wyszło, możesz pamiętać, co w tym lubisz."
+    "text": "Nawet kiedy coś nie wyszło, możesz pamiętać, co w tym lubisz.",
+    "topic": "sport",
+    "explanation": "Nieudany obrót na deskorolce nie zmienia tego, że lubisz samą jazdę."
   },
   {
     "id": "h037",
-    "text": "Nieudana próba nie rozstrzyga, jak pójdzie następnym razem."
+    "text": "Nieudana próba nie rozstrzyga, jak pójdzie następnym razem.",
+    "topic": "proby",
+    "explanation": "Następna próba może odbyć się spokojniej, z innym ustawieniem dłoni albo stóp."
   },
   {
     "id": "h038",
-    "text": "Możesz zacząć od rzeczy, którą masz pod ręką."
+    "text": "Możesz zacząć od rzeczy, którą masz pod ręką.",
+    "topic": "proby",
+    "explanation": "Zamiast szukać wszystkich flamastrów, napisz roboczy tytuł tym, który już masz."
   },
   {
     "id": "h039",
-    "text": "W gorszy dzień dobrze mieć coś prostego do zrobienia."
+    "text": "W gorszy dzień dobrze mieć coś prostego do zrobienia.",
+    "topic": "swojetempo",
+    "explanation": "Możesz zacząć od nalania wody albo odłożenia jednej rzeczy na miejsce."
   },
   {
     "id": "h040",
-    "text": "Za chwilę może wrócić spokój, nawet jeśli sprawa jeszcze się nie skończyła."
+    "text": "Za chwilę może wrócić spokój, nawet jeśli sprawa jeszcze się nie skończyła.",
+    "topic": "emocje",
+    "explanation": "Po krótkiej przerwie możesz mówić spokojniej, chociaż temat nadal jest otwarty."
   },
   {
     "id": "h041",
-    "text": "Czytanie instrukcji po kawałku też działa."
+    "text": "Czytanie instrukcji po kawałku też działa.",
+    "topic": "nauka",
+    "explanation": "Przeczytaj pierwszy krok, zrób go, a dopiero później wróć po następny."
   },
   {
     "id": "h042",
-    "text": "Rozrysowany pomysł czasem widać wyraźniej niż opisany."
+    "text": "Rozrysowany pomysł czasem widać wyraźniej niż opisany.",
+    "topic": "nauka",
+    "explanation": "Gdy opis drogi się plącze, narysuj zakręty i ważne miejsca."
   },
   {
     "id": "h043",
-    "text": "Kiedy utkniesz w zadaniu, sprawdź, który fragment już rozumiesz."
+    "text": "Kiedy utkniesz w zadaniu, sprawdź, który fragment już rozumiesz.",
+    "topic": "nauka",
+    "explanation": "Zaznacz ostatnie miejsce, które rozumiesz, i pokaż komuś to, które jest tuż za nim."
   },
   {
     "id": "h044",
-    "text": "Dobre pytanie może być krótsze niż długa odpowiedź."
+    "text": "Dobre pytanie może być krótsze niż długa odpowiedź.",
+    "topic": "nauka",
+    "explanation": "„Gdzie wpina się kabel?” może szybciej pomóc niż czytanie całego opisu urządzenia."
   },
   {
     "id": "h045",
-    "text": "Czasem przykład mówi więcej niż cała reguła."
+    "text": "Czasem przykład mówi więcej niż cała reguła.",
+    "topic": "nauka",
+    "explanation": "Porównanie połówki jabłka i połówki kartki może pomóc zobaczyć, czym jest połowa."
   },
   {
     "id": "h046",
-    "text": "Możesz powiedzieć własnymi słowami to, co właśnie odkryłeś."
+    "text": "Możesz powiedzieć własnymi słowami to, co właśnie odkryłeś.",
+    "topic": "nauka",
+    "explanation": "Spróbuj opowiedzieć komuś o maszynie, którą właśnie zrozumiałeś."
   },
   {
     "id": "h047",
-    "text": "Jedno kolorowe podkreślenie może pomóc odszukać ważne miejsce."
+    "text": "Jedno kolorowe podkreślenie może pomóc odszukać ważne miejsce.",
+    "topic": "nauka",
+    "explanation": "Zaznacz jedno zdanie, do którego chcesz wrócić zamiast kolorować całą stronę."
   },
   {
     "id": "h048",
-    "text": "Lista rzeczy do zrobienia może mieć tylko jedną pozycję."
+    "text": "Lista rzeczy do zrobienia może mieć tylko jedną pozycję.",
+    "topic": "nauka",
+    "explanation": "„Włożyć buty do torby” wystarczy, jeśli to jest dzisiaj najważniejsze."
   },
   {
     "id": "h049",
-    "text": "Możesz odłożyć trudniejsze pytanie i wrócić do niego ze świeżą głową."
+    "text": "Możesz odłożyć trudniejsze pytanie i wrócić do niego ze świeżą głową.",
+    "topic": "nauka",
+    "explanation": "Możesz zaznaczyć skomplikowaną zagadkę i otworzyć najpierw łatwiejszą."
   },
   {
     "id": "h050",
-    "text": "Dobrze zostawić miejsce na skreślenia."
+    "text": "Dobrze zostawić miejsce na skreślenia.",
+    "topic": "nauka",
+    "explanation": "Na brudnopisie możesz przerobić słowo bez zaczynania całej strony od nowa."
   },
   {
     "id": "h051",
-    "text": "Gdy słowo jest nowe, możesz poszukać go w zwykłym zdaniu."
+    "text": "Gdy słowo jest nowe, możesz poszukać go w zwykłym zdaniu.",
+    "topic": "nauka",
+    "explanation": "Jeśli czytasz słowo „oaza”, sprawdź, w jakiej scenie ktoś mógłby go użyć."
   },
   {
     "id": "h052",
-    "text": "Jeśli rachunek się plącze, spróbuj położyć przed sobą kilka przedmiotów."
+    "text": "Jeśli rachunek się plącze, spróbuj położyć przed sobą kilka przedmiotów.",
+    "topic": "nauka",
+    "explanation": "Rozłóż na stole monety albo klocki i sprawdź na nich dzielenie."
   },
   {
     "id": "h053",
-    "text": "To samo ćwiczenie potrafi wyglądać inaczej po przerwie."
+    "text": "To samo ćwiczenie potrafi wyglądać inaczej po przerwie.",
+    "topic": "nauka",
+    "explanation": "Po krótkim spacerze możesz od razu dostrzec fragment, który wcześniej ci umykał."
   },
   {
     "id": "h054",
-    "text": "Pomyłka może wskazać miejsce, które warto obejrzeć jeszcze raz."
+    "text": "Pomyłka może wskazać miejsce, które warto obejrzeć jeszcze raz.",
+    "topic": "nauka",
+    "explanation": "Źle podpisany bok figury pokazuje, którą nazwę warto sprawdzić w zeszycie."
   },
   {
     "id": "h055",
-    "text": "Śmiało dopisz znak zapytania tam, gdzie coś jest niejasne."
+    "text": "Śmiało dopisz znak zapytania tam, gdzie coś jest niejasne.",
+    "topic": "nauka",
+    "explanation": "Znak zapytania przy rysunku przypomni ci, o co możesz później dopytać."
   },
   {
     "id": "h056",
-    "text": "Zeszyt łatwiej otworzyć, gdy wiesz, gdzie skończyłeś."
+    "text": "Zeszyt łatwiej otworzyć, gdy wiesz, gdzie skończyłeś.",
+    "topic": "nauka",
+    "explanation": "Zostaw zakładkę przy ostatnim ćwiczeniu zamiast za każdym razem szukać go od początku."
   },
   {
     "id": "h057",
-    "text": "Zadanie czasem robi się prostsze, gdy je przeczytasz na głos."
+    "text": "Zadanie czasem robi się prostsze, gdy je przeczytasz na głos.",
+    "topic": "nauka",
+    "explanation": "Gdy instrukcja ma wiele części, twój głos może pomóc zauważyć kolejność."
   },
   {
     "id": "h058",
-    "text": "Możesz zacząć naukę od przypomnienia sobie jednej rzeczy."
+    "text": "Możesz zacząć naukę od przypomnienia sobie jednej rzeczy.",
+    "topic": "nauka",
+    "explanation": "Przypomnij sobie jedną nazwę z wczoraj, zanim przejdziesz do nowego rozdziału."
   },
   {
     "id": "h059",
-    "text": "Gdy dwa pomysły pasują, sprawdź oba na małym przykładzie."
+    "text": "Gdy dwa pomysły pasują, sprawdź oba na małym przykładzie.",
+    "topic": "nauka",
+    "explanation": "Przy dwóch pomysłach na podpórkę zrób krótką próbę z kartonu."
   },
   {
     "id": "h060",
-    "text": "Łatwiej wrócić do pracy, kiedy zostawisz sobie krótką wskazówkę."
+    "text": "Łatwiej wrócić do pracy, kiedy zostawisz sobie krótką wskazówkę.",
+    "topic": "nauka",
+    "explanation": "Dopisz „zacznij od tytułu”, jeśli chcesz jutro szybko wrócić do plakatu."
   },
   {
     "id": "h061",
-    "text": "Chwila z wodą i spokojnym oddechem mieści się nawet w pełnym dniu."
+    "text": "Chwila z wodą i spokojnym oddechem mieści się nawet w pełnym dniu.",
+    "topic": "odpoczynek",
+    "explanation": "Między obiadem a wyjściem możesz zatrzymać się na łyk wody."
   },
   {
     "id": "h062",
-    "text": "Na ławce też można złapać rytm meczu."
+    "text": "Na ławce też można złapać rytm meczu.",
+    "topic": "odpoczynek",
+    "explanation": "Na ławce możesz zobaczyć, którędy najczęściej przechodzi piłka."
   },
   {
     "id": "h063",
-    "text": "Dobrze czasem położyć piłkę obok siebie."
+    "text": "Dobrze czasem położyć piłkę obok siebie.",
+    "topic": "odpoczynek",
+    "explanation": "Chwila z pustymi dłońmi jest w porządku, nawet jeśli możesz dalej kozłować."
   },
   {
     "id": "h064",
-    "text": "Nie każdą wolną chwilę trzeba wypełniać."
+    "text": "Nie każdą wolną chwilę trzeba wypełniać.",
+    "topic": "odpoczynek",
+    "explanation": "Domaganie się od siebie planu na każdą chwilę potrafi zmęczyć. Możesz przez moment niczego nie wybierać."
   },
   {
     "id": "h065",
-    "text": "Po treningu możesz dać nogom odpocząć."
+    "text": "Po treningu możesz dać nogom odpocząć.",
+    "topic": "odpoczynek",
+    "explanation": "Po treningu możesz usiąść, zanim zaczniesz się pakować."
   },
   {
     "id": "h066",
-    "text": "Krótki spacer bywa dobrym przejściem między zadaniami."
+    "text": "Krótki spacer bywa dobrym przejściem między zadaniami.",
+    "topic": "odpoczynek",
+    "explanation": "Droga do końca korytarza i z powrotem może oddzielić dwa długie zadania."
   },
   {
     "id": "h067",
-    "text": "Możesz odłożyć ekran i przez chwilę posłuchać, co słychać za oknem."
+    "text": "Możesz odłożyć ekran i przez chwilę posłuchać, co słychać za oknem.",
+    "topic": "odpoczynek",
+    "explanation": "Przy otwartym oknie spróbuj rozpoznać jeden dźwięk z ulicy."
   },
   {
     "id": "h068",
-    "text": "Pora odpoczynku nie zależy od tego, ile dziś wpadło."
+    "text": "Pora odpoczynku nie zależy od tego, ile dziś wpadło.",
+    "topic": "odpoczynek",
+    "explanation": "Możesz usiąść na przerwę niezależnie od tego, jak poszło na boisku."
   },
   {
     "id": "h069",
-    "text": "Między jedną sprawą a drugą jest miejsce na łyk wody."
+    "text": "Między jedną sprawą a drugą jest miejsce na łyk wody.",
+    "topic": "odpoczynek",
+    "explanation": "W drodze po zeszyt możesz zabrać również kubek i przez chwilę się napić."
   },
   {
     "id": "h070",
-    "text": "Na wieczór może wystarczyć jedna spokojna rzecz."
+    "text": "Na wieczór może wystarczyć jedna spokojna rzecz.",
+    "topic": "odpoczynek",
+    "explanation": "Pod koniec dnia można wybrać spokojną muzykę albo kilka stron książki."
   },
   {
     "id": "h071",
-    "text": "Po szybkiej akcji dobrze chwilę pochodzić."
+    "text": "Po szybkiej akcji dobrze chwilę pochodzić.",
+    "topic": "odpoczynek",
+    "explanation": "Po biegu możesz zrobić kilka wolnych kroków i poczekać, aż poczujesz się gotowy."
   },
   {
     "id": "h072",
-    "text": "Dzień mieści także czas na robienie rzeczy powoli."
+    "text": "Dzień mieści także czas na robienie rzeczy powoli.",
+    "topic": "odpoczynek",
+    "explanation": "Nie wszystko dziś potrzebuje pośpiechu. Przy wycinaniu możesz spokojnie skręcać papier."
   },
   {
     "id": "h073",
-    "text": "Niekiedy pora skończyć, nawet jeśli ćwiczenie da się ciągnąć dalej."
+    "text": "Niekiedy pora skończyć, nawet jeśli ćwiczenie da się ciągnąć dalej.",
+    "topic": "odpoczynek",
+    "explanation": "Gdy słabnie ochota na dalsze ćwiczenie, zapamiętaj ostatni ruch i spróbuj kiedy indziej."
   },
   {
     "id": "h074",
-    "text": "Możesz zostawić rozgrzebany rysunek do jutra."
+    "text": "Możesz zostawić rozgrzebany rysunek do jutra.",
+    "topic": "odpoczynek",
+    "explanation": "Możesz odłożyć kartkę i zostawić ją w miejscu, gdzie jutro łatwo do niej wrócisz."
   },
   {
     "id": "h075",
-    "text": "Po odpoczynku ten sam kawałek dnia może wyglądać inaczej."
+    "text": "Po odpoczynku ten sam kawałek dnia może wyglądać inaczej.",
+    "topic": "odpoczynek",
+    "explanation": "Po odpoczynku rozmowa o tej samej sprawie może być łatwiejsza."
   },
   {
     "id": "h076",
-    "text": "Przerwa bez planu też jest przerwą."
+    "text": "Przerwa bez planu też jest przerwą.",
+    "topic": "odpoczynek",
+    "explanation": "W przerwie można po prostu usiąść obok kogoś, bez ustalania następnego zadania."
   },
   {
     "id": "h077",
-    "text": "Dobrze czasem spojrzeć dalej niż na swoje biurko."
+    "text": "Dobrze czasem spojrzeć dalej niż na swoje biurko.",
+    "topic": "odpoczynek",
+    "explanation": "Popatrzenie w dal daje chwilę na zauważenie, co dzieje się poza zeszytem."
   },
   {
     "id": "h078",
-    "text": "Na krótką przerwę nie trzeba czekać do końca wszystkich zadań."
+    "text": "Na krótką przerwę nie trzeba czekać do końca wszystkich zadań.",
+    "topic": "odpoczynek",
+    "explanation": "Jeśli potrzebujesz przerwy w połowie długiej pracy, zatrzymaj się w dogodnym miejscu."
   },
   {
     "id": "h079",
-    "text": "W spokojnym tempie łatwiej usłyszeć, czego dziś potrzebujesz."
+    "text": "W spokojnym tempie łatwiej usłyszeć, czego dziś potrzebujesz.",
+    "topic": "odpoczynek",
+    "explanation": "Gdy przestajesz się śpieszyć, możesz zauważyć, że masz ochotę pobyć sam przez chwilę."
   },
   {
     "id": "h080",
-    "text": "Dobrze mieć chwilę, w której nikt nie odmierza ci czasu."
+    "text": "Dobrze mieć chwilę, w której nikt nie odmierza ci czasu.",
+    "topic": "odpoczynek",
+    "explanation": "Możesz wybrać zabawę, podczas której nie ma stopera ani liczenia prób."
   },
   {
     "id": "h081",
-    "text": "Podanie otwiera miejsce na pomysł drugiej osoby."
+    "text": "Podanie otwiera miejsce na pomysł drugiej osoby.",
+    "topic": "wspolpraca",
+    "explanation": "Gdy oddajesz piłkę, ktoś inny może znaleźć sposób na dalszą akcję."
   },
   {
     "id": "h082",
-    "text": "Ktoś może zobaczyć wolne miejsce, którego nie widzisz ze swojej strony."
+    "text": "Ktoś może zobaczyć wolne miejsce, którego nie widzisz ze swojej strony.",
+    "topic": "wspolpraca",
+    "explanation": "Dopytanie o wolne miejsce może pomóc ustawić się w lepszym punkcie."
   },
   {
     "id": "h083",
-    "text": "Dobre podanie często zaczyna się od spojrzenia."
+    "text": "Dobre podanie często zaczyna się od spojrzenia.",
+    "topic": "wspolpraca",
+    "explanation": "Spojrzenie daje koledze znak, że za moment piłka może polecieć do niego."
   },
   {
     "id": "h084",
-    "text": "Jeśli gracie razem, możecie się umówić na jedno krótkie hasło."
+    "text": "Jeśli gracie razem, możecie się umówić na jedno krótkie hasło.",
+    "topic": "wspolpraca",
+    "explanation": "Przy krótkim haśle każdy wie, kiedy np. zamienić się miejscami."
   },
   {
     "id": "h085",
-    "text": "Kiedy ktoś tłumaczy pomysł, możesz dać mu chwilę na dokończenie."
+    "text": "Kiedy ktoś tłumaczy pomysł, możesz dać mu chwilę na dokończenie.",
+    "topic": "wspolpraca",
+    "explanation": "Pozwól koledze skończyć opis budowli, zanim dorzucisz własny pomysł."
   },
   {
     "id": "h086",
-    "text": "Przy wspólnym zadaniu dobrze czasem zamienić się rolami."
+    "text": "Przy wspólnym zadaniu dobrze czasem zamienić się rolami.",
+    "topic": "wspolpraca",
+    "explanation": "Ten, kto dotąd wybierał klocki, może w kolejnej rundzie je układać."
   },
   {
     "id": "h087",
-    "text": "Jedno „mam” potrafi ułatwić akcję całej drużynie."
+    "text": "Jedno „mam” potrafi ułatwić akcję całej drużynie.",
+    "topic": "wspolpraca",
+    "explanation": "Słowo „mam” może powstrzymać dwie osoby przed wbiegnięciem na tę samą piłkę."
   },
   {
     "id": "h088",
-    "text": "Pomoc może być mała jak przytrzymanie drzwi."
+    "text": "Pomoc może być mała jak przytrzymanie drzwi.",
+    "topic": "wspolpraca",
+    "explanation": "Jeśli ktoś niesie planszę obiema rękami, możesz otworzyć mu drzwi."
   },
   {
     "id": "h089",
-    "text": "Jeśli dwie osoby chcą zacząć, można ustalić kolejność razem."
+    "text": "Jeśli dwie osoby chcą zacząć, można ustalić kolejność razem.",
+    "topic": "wspolpraca",
+    "explanation": "Możecie wylosować pierwszą osobę, jeśli każda chce zacząć od razu."
   },
   {
     "id": "h090",
-    "text": "Na boisku jest miejsce dla kogoś, kto podaje, zbiera albo robi miejsce."
+    "text": "Na boisku jest miejsce dla kogoś, kto podaje, zbiera albo robi miejsce.",
+    "topic": "wspolpraca",
+    "explanation": "Po twoim podaniu akcja może potoczyć się dobrze, choć to ktoś inny rzuca."
   },
   {
     "id": "h091",
-    "text": "Czasem po podaniu możesz ruszyć tam, gdzie nikt nie stoi."
+    "text": "Czasem po podaniu możesz ruszyć tam, gdzie nikt nie stoi.",
+    "topic": "wspolpraca",
+    "explanation": "Ruszenie na bok może dać następnej osobie więcej miejsca na podanie."
   },
   {
     "id": "h092",
-    "text": "Każdy w drużynie patrzy na parkiet z trochę innego miejsca."
+    "text": "Każdy w drużynie patrzy na parkiet z trochę innego miejsca.",
+    "topic": "wspolpraca",
+    "explanation": "Z różnych miejsc widać różne przeszkody. Czasem warto słuchać osoby stojącej daleko."
   },
   {
     "id": "h093",
-    "text": "Wspólny plan może powstać z dwóch różnych pomysłów."
+    "text": "Wspólny plan może powstać z dwóch różnych pomysłów.",
+    "topic": "wspolpraca",
+    "explanation": "Jeśli jeden pomysł daje początek, a drugi koniec gry, możecie je połączyć."
   },
   {
     "id": "h094",
-    "text": "Możesz kogoś zaprosić do gry jednym prostym zdaniem."
+    "text": "Możesz kogoś zaprosić do gry jednym prostym zdaniem.",
+    "topic": "wspolpraca",
+    "explanation": "„Chcesz zagrać w następnej rundzie?” może otworzyć zabawę dla nowej osoby."
   },
   {
     "id": "h095",
-    "text": "Dobrze usłyszeć, kiedy ktoś mówi, że potrzebuje zmiany."
+    "text": "Dobrze usłyszeć, kiedy ktoś mówi, że potrzebuje zmiany.",
+    "topic": "wspolpraca",
+    "explanation": "Gdy ktoś prosi o zejście na ławkę, można dać mu chwilę przerwy w grze."
   },
   {
     "id": "h096",
-    "text": "Przy wspólnej zabawie można ustalić zasady od nowa."
+    "text": "Przy wspólnej zabawie można ustalić zasady od nowa.",
+    "topic": "wspolpraca",
+    "explanation": "Jeśli zasady gry sprawiają kłopot, możecie zatrzymać rundę i ustalić prostsze."
   },
   {
     "id": "h097",
-    "text": "Możesz podziękować za podanie, także kiedy rzut nie wpadł."
+    "text": "Możesz podziękować za podanie, także kiedy rzut nie wpadł.",
+    "topic": "wspolpraca",
+    "explanation": "Podanie mogło być dobrze wybrane, nawet jeśli rzut się nie udał."
   },
   {
     "id": "h098",
-    "text": "Kiedy robicie coś we dwóch, czasem warto najpierw podzielić pracę."
+    "text": "Kiedy robicie coś we dwóch, czasem warto najpierw podzielić pracę.",
+    "topic": "wspolpraca",
+    "explanation": "Jedna osoba może przynieść materiały, a druga przygotować miejsce do pracy."
   },
   {
     "id": "h099",
-    "text": "Dobre słowo z ławki potrafi dotrzeć aż pod kosz."
+    "text": "Dobre słowo z ławki potrafi dotrzeć aż pod kosz.",
+    "topic": "wspolpraca",
+    "explanation": "Konkretny okrzyk „masz czas!” może pomóc koledze spokojnie spojrzeć, gdzie podać."
   },
   {
     "id": "h100",
-    "text": "Jedno pytanie może zrobić miejsce dla osoby, która jeszcze nic nie powiedziała."
+    "text": "Jedno pytanie może zrobić miejsce dla osoby, która jeszcze nic nie powiedziała.",
+    "topic": "wspolpraca",
+    "explanation": "„A ty jak byś to zrobił?” daje komuś chwilę na własną odpowiedź."
   },
   {
     "id": "h101",
-    "text": "Przyjemnie usłyszeć czyste odbicie piłki od parkietu."
+    "text": "Przyjemnie usłyszeć czyste odbicie piłki od parkietu.",
+    "topic": "sport",
+    "explanation": "Dźwięk piłki jest częścią zabawy, nawet gdy nie ćwiczysz niczego konkretnego."
   },
   {
     "id": "h102",
-    "text": "Fajna akcja może skończyć się śmiechem zamiast punktami."
+    "text": "Fajna akcja może skończyć się śmiechem zamiast punktami.",
+    "topic": "sport",
+    "explanation": "Po dziwnym odbiciu możecie się zaśmiać i bez liczenia grać dalej."
   },
   {
     "id": "h103",
-    "text": "Rzut o tablicę też ma swój dźwięk."
+    "text": "Rzut o tablicę też ma swój dźwięk.",
+    "topic": "sport",
+    "explanation": "Rzucanie o tablicę może być sposobem na zabawę różnymi dźwiękami na boisku."
   },
   {
     "id": "h104",
-    "text": "Czasem najciekawsza akcja zaczyna się od dziwnego odbicia."
+    "text": "Czasem najciekawsza akcja zaczyna się od dziwnego odbicia.",
+    "topic": "sport",
+    "explanation": "Nieprzewidziane odbicie może zmienić kierunek akcji i zrobić w niej coś ciekawego."
   },
   {
     "id": "h105",
-    "text": "Warto zapamiętać akcję, którą chciałbyś powtórzyć dla zabawy."
+    "text": "Warto zapamiętać akcję, którą chciałbyś powtórzyć dla zabawy.",
+    "topic": "sport",
+    "explanation": "Jeśli wypadło fajne podanie, możecie kiedyś spróbować go jeszcze raz dla samej frajdy."
   },
   {
     "id": "h106",
-    "text": "Kozłowanie w miejscu może się zamienić w zabawę z rytmem."
+    "text": "Kozłowanie w miejscu może się zamienić w zabawę z rytmem.",
+    "topic": "sport",
+    "explanation": "Możesz kozłować na zmianę dwa razy wolno i raz szybciej dla zabawy."
   },
   {
     "id": "h107",
-    "text": "Czasem przyjemność sprawia sama droga z piłką pod kosz."
+    "text": "Czasem przyjemność sprawia sama droga z piłką pod kosz.",
+    "topic": "sport",
+    "explanation": "Przyjemny może być sam ruch z piłką, nawet jeśli nie zamierzasz rzucać."
   },
   {
     "id": "h108",
-    "text": "Możesz poćwiczyć jeden ruch tylko dlatego, że dobrze się go robi."
+    "text": "Możesz poćwiczyć jeden ruch tylko dlatego, że dobrze się go robi.",
+    "topic": "sport",
+    "explanation": "Nie trzeba liczyć powtórzeń ulubionego zwodu, żeby czerpać z niego frajdę."
   },
   {
     "id": "h109",
-    "text": "Fajnie czasem zagrać na jeden kosz i wymyślić własne zasady."
+    "text": "Fajnie czasem zagrać na jeden kosz i wymyślić własne zasady.",
+    "topic": "sport",
+    "explanation": "Możecie umówić się, że dziś punktuje najdziwniejsze podanie zamiast liczby rzutów."
   },
   {
     "id": "h110",
-    "text": "Piłka potrafi odbić się dokładnie tam, gdzie nikt się jej nie spodziewał."
+    "text": "Piłka potrafi odbić się dokładnie tam, gdzie nikt się jej nie spodziewał.",
+    "topic": "sport",
+    "explanation": "Dziwne odbicie uczy obserwować, gdzie potoczy się akcja, zamiast zakładać jej przebieg."
   },
   {
     "id": "h111",
-    "text": "Nawet bez meczu można wyjść i porzucać przez chwilę."
+    "text": "Nawet bez meczu można wyjść i porzucać przez chwilę.",
+    "topic": "sport",
+    "explanation": "Kilka spokojnych rzutów na pustym boisku też może być fajnym popołudniem."
   },
   {
     "id": "h112",
-    "text": "Masz miejsce na swój własny sposób świętowania dobrego podania."
+    "text": "Masz miejsce na swój własny sposób świętowania dobrego podania.",
+    "topic": "sport",
+    "explanation": "Możesz się uśmiechnąć, przybić piątkę albo po prostu powiedzieć „dzięki za podanie”."
   },
   {
     "id": "h113",
-    "text": "Dobrze, kiedy po grze pamiętasz też żarty z przerw."
+    "text": "Dobrze, kiedy po grze pamiętasz też żarty z przerw.",
+    "topic": "sport",
+    "explanation": "Rozmowa na ławce może być równie pamiętna co ostatni rzut."
   },
   {
     "id": "h114",
-    "text": "Rzut z bliska może dać tyle samo frajdy co daleki."
+    "text": "Rzut z bliska może dać tyle samo frajdy co daleki.",
+    "topic": "sport",
+    "explanation": "Bliski rzut daje radość z ruchu i nie musi być pokazem umiejętności."
   },
   {
     "id": "h115",
-    "text": "Czasem przyjemnie po prostu patrzeć, jak układa się akcja."
+    "text": "Czasem przyjemnie po prostu patrzeć, jak układa się akcja.",
+    "topic": "sport",
+    "explanation": "Możesz wypatrzyć, jak ktoś robi miejsce, żeby inna osoba mogła ruszyć z piłką."
   },
   {
     "id": "h116",
-    "text": "Zabawa zaczyna się czasem od pytania „a co, jeśli?”."
+    "text": "Zabawa zaczyna się czasem od pytania „a co, jeśli?”.",
+    "topic": "sport",
+    "explanation": "Możesz zaproponować, żeby przez minutę rzucać tylko z jednego nietypowego miejsca."
   },
   {
     "id": "h117",
-    "text": "Kozioł pod nogą może cię rozśmieszyć, nawet kiedy robisz go dziesiąty raz."
+    "text": "Kozioł pod nogą może cię rozśmieszyć, nawet kiedy robisz go dziesiąty raz.",
+    "topic": "sport",
+    "explanation": "Jeśli piłka przejdzie pod nogą w zabawną stronę, możecie uznać to za część ćwiczenia."
   },
   {
     "id": "h118",
-    "text": "Miło wrócić na boisko, którego linie znasz na pamięć."
+    "text": "Miło wrócić na boisko, którego linie znasz na pamięć.",
+    "topic": "sport",
+    "explanation": "Na znajomym boisku możesz zacząć od swojego zwykłego miejsca i się rozgrzać."
   },
   {
     "id": "h119",
-    "text": "Kiedy siatka cicho zaszeleści, chce się posłuchać jeszcze raz."
+    "text": "Kiedy siatka cicho zaszeleści, chce się posłuchać jeszcze raz.",
+    "topic": "sport",
+    "explanation": "Możesz na chwilę przestać liczyć punkty i wsłuchać się w odgłos trafienia."
   },
   {
     "id": "h120",
-    "text": "Czasem najlepszy pomysł na grę wpada do głowy już w trakcie."
+    "text": "Czasem najlepszy pomysł na grę wpada do głowy już w trakcie.",
+    "topic": "sport",
+    "explanation": "Gdy na podwórku pojawi się ktoś nowy, możecie zmienić sposób gry i ciasnota przestanie przeszkadzać."
+  },
+  {
+    "id": "h121",
+    "text": "Nawet kiedy wszystko dziś idzie krzywo, jesteś tak samo ważny.",
+    "topic": "wartosc",
+    "explanation": "Rozlana woda i zapomniany zeszyt to kłopoty do ogarnięcia, a nie opis ciebie."
+  },
+  {
+    "id": "h122",
+    "text": "Możesz być z czegoś dumny, choć nikt tego nie widział.",
+    "topic": "wartosc",
+    "explanation": "Sam wiesz, ile pracy włożyłeś w rozmowę, na którą trudno ci było się zdecydować."
+  },
+  {
+    "id": "h123",
+    "text": "W grupie jest miejsce także dla osoby, która ma dziś ochotę milczeć.",
+    "topic": "wartosc",
+    "explanation": "Możesz słuchać rozmowy i odezwać się, kiedy będziesz mieć coś do powiedzenia."
+  },
+  {
+    "id": "h124",
+    "text": "Twoja ulubiona rzecz nie potrzebuje głosowania.",
+    "topic": "wartosc",
+    "explanation": "Jeśli lubisz oglądać ptaki, możesz się tym cieszyć, nawet gdy znajomi wolą coś innego."
+  },
+  {
+    "id": "h125",
+    "text": "Możesz nie znać odpowiedzi i dalej być częścią rozmowy.",
+    "topic": "wartosc",
+    "explanation": "„Nie wiem” może prowadzić do wspólnego sprawdzenia, jak jest."
+  },
+  {
+    "id": "h126",
+    "text": "Nie każdy musi widzieć twoją dobrą stronę, żeby istniała.",
+    "topic": "wartosc",
+    "explanation": "Ktoś może cię znać tylko z boiska, choć w domu świetnie wymyślasz historie."
+  },
+  {
+    "id": "h127",
+    "text": "To, co lubisz w sobie, nie musi nikomu imponować.",
+    "topic": "wartosc",
+    "explanation": "Może podoba ci się, że umiesz dostrzec zabawne kształty w zwykłych rzeczach."
+  },
+  {
+    "id": "h128",
+    "text": "Twoje imię warto wymówić tak, jak tobie pasuje.",
+    "topic": "wartosc",
+    "explanation": "Możesz spokojnie poprawić kogoś, kto przekręca je na lekcji."
+  },
+  {
+    "id": "h129",
+    "text": "Zły humor nie zamienia cię w złego człowieka.",
+    "topic": "wartosc",
+    "explanation": "Możesz mieć dość hałasu i potrzebować ciszy, choć zwykle lubisz towarzystwo."
+  },
+  {
+    "id": "h130",
+    "text": "Możesz być sobą, nawet jeśli komuś trudno cię zrozumieć.",
+    "topic": "wartosc",
+    "explanation": "Jedna osoba lubi długie rozmowy, a druga woli wspólnie coś robić."
+  },
+  {
+    "id": "h131",
+    "text": "Wynik mówi, jak poszło zadanie, a nie ile jesteś wart.",
+    "topic": "wartosc",
+    "explanation": "Jedna kartkówka nie pokazuje tego, jak dbasz o przyjaciół albo co potrafisz wymyślić."
+  },
+  {
+    "id": "h132",
+    "text": "Możesz coś lubić, choć dopiero się tego uczysz.",
+    "topic": "wartosc",
+    "explanation": "Frajdę z grania na gitarze da się mieć już przy jednym prostym akordzie."
+  },
+  {
+    "id": "h133",
+    "text": "Twój głos się liczy, nawet jeśli jesteś w grupie najmłodszy.",
+    "topic": "wartosc",
+    "explanation": "Gdy wspólnie wybieracie zabawę, twoja propozycja też może trafić na listę."
+  },
+  {
+    "id": "h134",
+    "text": "Masz prawo zajmować miejsce przy wspólnym stole.",
+    "topic": "wartosc",
+    "explanation": "Jeśli ktoś przesunął twoje rzeczy, możesz poprosić, żeby zrobił ci miejsce."
+  },
+  {
+    "id": "h135",
+    "text": "Możesz się cieszyć z czegoś, czego inni nawet nie zauważyli.",
+    "topic": "wartosc",
+    "explanation": "Znalezienie zgubionej śrubki do roweru może poprawić twój dzień."
+  },
+  {
+    "id": "h136",
+    "text": "Zmienianie zdania też może być twoją decyzją.",
+    "topic": "wartosc",
+    "explanation": "Możesz polubić grę, z której kiedyś nie miałeś żadnej frajdy."
+  },
+  {
+    "id": "h137",
+    "text": "Lubienie ciszy nie wyklucza lubienia ludzi.",
+    "topic": "wartosc",
+    "explanation": "Możesz chcieć być z bliską osobą, a jednocześnie wolniej zbierać słowa."
+  },
+  {
+    "id": "h138",
+    "text": "Ktoś może się z tobą nie zgadzać i wciąż traktować cię poważnie.",
+    "topic": "wartosc",
+    "explanation": "Dwie osoby mogą wybrać inne książki i z ciekawością pogadać o obu."
+  },
+  {
+    "id": "h139",
+    "text": "Twoje zdanie zasługuje na wysłuchanie, choć nie zawsze wygrywa.",
+    "topic": "wartosc",
+    "explanation": "W domu możesz powiedzieć, dlaczego wolisz inną porę wspólnego wyjścia."
+  },
+  {
+    "id": "h140",
+    "text": "Nic dziwnego, że robienie czegoś po raz pierwszy wygląda po twojemu.",
+    "topic": "wartosc",
+    "explanation": "Przy pierwszym pieczeniu twoje bułki mogą mieć zupełnie inne kształty niż na zdjęciu."
+  },
+  {
+    "id": "h141",
+    "text": "Nie wszystko, co umiesz, da się ocenić stopniem.",
+    "topic": "wartosc",
+    "explanation": "Możesz wiedzieć, kiedy żart już komuś nie służy, i zmienić temat."
+  },
+  {
+    "id": "h142",
+    "text": "Dzień z odłożonym planem nadal jest twoim dniem.",
+    "topic": "wartosc",
+    "explanation": "Gdy nie poszedłeś na rolki, nadal możesz wybrać, co zrobisz z wolnym popołudniem."
+  },
+  {
+    "id": "h143",
+    "text": "Możesz się lubić, nawet gdy chcesz coś w sobie zmienić.",
+    "topic": "wartosc",
+    "explanation": "Chęć spokojniejszej rozmowy nie odbiera ci tego, co już w sobie cenisz."
+  },
+  {
+    "id": "h144",
+    "text": "Miejsce w paczce nie zależy od tego, czy masz najlepszy pomysł.",
+    "topic": "wartosc",
+    "explanation": "Możesz dołączyć do wspólnej zabawy również wtedy, gdy dziś pomysł podał ktoś inny."
+  },
+  {
+    "id": "h145",
+    "text": "„Siadaj z nami” to czasem zaproszenie, którego komuś brakowało.",
+    "topic": "przyjazn",
+    "explanation": "Jeśli ktoś je sam, możesz zaproponować mu wolne miejsce obok was."
+  },
+  {
+    "id": "h146",
+    "text": "Dobrze czasem zapytać przyjaciela, czy chce pogadać, czy pobyć razem w ciszy.",
+    "topic": "przyjazn",
+    "explanation": "Ktoś po trudnym dniu może mieć ochotę tylko przejść się obok ciebie."
+  },
+  {
+    "id": "h147",
+    "text": "Przyjaźń mieści różne pomysły na dobre popołudnie.",
+    "topic": "przyjazn",
+    "explanation": "Ty możesz wybrać komiks, a druga osoba spacer. Możecie spotkać się później."
+  },
+  {
+    "id": "h148",
+    "text": "Mała wiadomość może komuś przypomnieć, że o nim pamiętasz.",
+    "topic": "przyjazn",
+    "explanation": "Gdy koleżanka choruje, zwykłe „co u ciebie?” może wystarczyć."
+  },
+  {
+    "id": "h149",
+    "text": "Ktoś może chcieć dołączyć, a nie wiedzieć, jak zapytać.",
+    "topic": "przyjazn",
+    "explanation": "Jeśli ktoś przygląda się zabawie, powiedz jasno, że jest miejsce na kolejną osobę."
+  },
+  {
+    "id": "h150",
+    "text": "Wspólny żart ma sens, kiedy obie osoby mogą się śmiać.",
+    "topic": "przyjazn",
+    "explanation": "Jeśli przyjaciel cichnie po żarcie, zapytaj, czy nie zrobiło mu się przykro."
+  },
+  {
+    "id": "h151",
+    "text": "Możesz cieszyć się z czyjegoś sukcesu i mieć ochotę na własny.",
+    "topic": "przyjazn",
+    "explanation": "To normalne kibicować komuś i samemu też chcieć kiedyś wejść na podium."
+  },
+  {
+    "id": "h152",
+    "text": "Czasem miło usłyszeć dokładnie, za co ktoś ci dziękuje.",
+    "topic": "przyjazn",
+    "explanation": "„Dzięki, że zaczekałeś na mnie po lekcji” mówi więcej niż szybkie „dzięki”."
+  },
+  {
+    "id": "h153",
+    "text": "Nie każda kłótnia kończy przyjaźń.",
+    "topic": "przyjazn",
+    "explanation": "Po sprzeczce można wrócić i powiedzieć, co każde z was zapamiętało inaczej."
+  },
+  {
+    "id": "h154",
+    "text": "Zapytaj znajomego o coś, o czym lubi opowiadać.",
+    "topic": "przyjazn",
+    "explanation": "Może pokaże ci, jak nazywają się planety, które umie znaleźć na niebie."
+  },
+  {
+    "id": "h155",
+    "text": "Możesz się z kimś zaprzyjaźnić przy robieniu zwykłych rzeczy.",
+    "topic": "przyjazn",
+    "explanation": "Czasem rozmowa zaczyna się przy odkładaniu gier na półkę w świetlicy."
+  },
+  {
+    "id": "h156",
+    "text": "Łatwiej dołączyć do grupy, kiedy ktoś powie, co właśnie robicie.",
+    "topic": "przyjazn",
+    "explanation": "Nowa osoba przy planszówce może potrzebować jednego zdania o zasadach."
+  },
+  {
+    "id": "h157",
+    "text": "Możesz zaprosić kogoś jeszcze, nawet jeśli od dawna gracie tym samym składem.",
+    "topic": "przyjazn",
+    "explanation": "Spróbujcie jednej rundy z nową osobą i pokażcie jej, jak zaczynacie."
+  },
+  {
+    "id": "h158",
+    "text": "Przeprosiny mogą zaczynać się od nazwania tego, co zrobiłeś.",
+    "topic": "przyjazn",
+    "explanation": "„Przerwałem ci w połowie zdania, przepraszam. Chcesz dokończyć?”."
+  },
+  {
+    "id": "h159",
+    "text": "Czasem najlepszy prezent dla przyjaciela to przypomnienie wspólnego żartu.",
+    "topic": "przyjazn",
+    "explanation": "Narysuj małą scenkę z dnia, o którym oboje wciąż chętnie opowiadacie."
+  },
+  {
+    "id": "h160",
+    "text": "Możesz tęsknić za kimś, kogo dawno nie widziałeś.",
+    "topic": "przyjazn",
+    "explanation": "Jeśli chcesz się odezwać, możesz zacząć od krótkiego „dawno nie gadaliśmy”."
+  },
+  {
+    "id": "h161",
+    "text": "Kiedy ktoś opowiada o czymś ważnym, warto dać mu skończyć.",
+    "topic": "przyjazn",
+    "explanation": "Dopytanie o ostatnie zdanie pomaga lepiej zrozumieć całą historię."
+  },
+  {
+    "id": "h162",
+    "text": "Przyjaciel może potrzebować czasu na odpowiedź.",
+    "topic": "przyjazn",
+    "explanation": "Jeśli wiadomość chwilę wisi, druga osoba może być zajęta albo odpoczywać od telefonu."
+  },
+  {
+    "id": "h163",
+    "text": "Można dogadać się o jednej rzeczy, choć w innej wciąż się różnicie.",
+    "topic": "przyjazn",
+    "explanation": "Na wycieczce możecie wybrać wspólną trasę, choć macie inne pomysły na postoje."
+  },
+  {
+    "id": "h164",
+    "text": "Dobra rozmowa może zacząć się od rzeczy, którą oboje zauważyliście.",
+    "topic": "przyjazn",
+    "explanation": "Jeśli pada pierwszy śnieg, możesz zapytać, co druga osoba robi na dworze zimą."
+  },
+  {
+    "id": "h165",
+    "text": "Jeśli kogoś pominięto, możesz zapytać, czy chce dołączyć do kolejnej rundy.",
+    "topic": "przyjazn",
+    "explanation": "Nie trzeba od razu zmieniać całej zabawy, żeby znalazło się miejsce dla jeszcze jednej osoby."
+  },
+  {
+    "id": "h166",
+    "text": "Możesz przypomnieć znajomemu, że jego opowieść cię zaciekawiła.",
+    "topic": "przyjazn",
+    "explanation": "„Co było potem z tym psem?” pokaże, że słuchałeś."
+  },
+  {
+    "id": "h167",
+    "text": "Ktoś może być dobrym kolegą, choć rzadko się widujecie.",
+    "topic": "przyjazn",
+    "explanation": "Możecie mieć wspólne zajęcia raz w tygodniu i zawsze chętnie się witać."
+  },
+  {
+    "id": "h168",
+    "text": "Możesz powiedzieć, co cię ucieszyło we wspólnym dniu.",
+    "topic": "przyjazn",
+    "explanation": "Druga osoba może nawet nie wiedzieć, że jej pomysł na drogę do domu poprawił ci humor."
+  },
+  {
+    "id": "h169",
+    "text": "„Ciekawe, skąd to się bierze” wystarczy, żeby zacząć odkrywać.",
+    "topic": "ciekawosc",
+    "explanation": "Możesz przyjrzeć się, dlaczego na jednej stronie szyby pojawia się para."
+  },
+  {
+    "id": "h170",
+    "text": "Twój dziwny pomysł może prowadzić do ciekawego pytania.",
+    "topic": "ciekawosc",
+    "explanation": "Jeśli zastanawiasz się, czy mrówki rozpoznają drogę po ciemku, spróbuj o tym poczytać."
+  },
+  {
+    "id": "h171",
+    "text": "Warto rozejrzeć się, co inni przeoczyli.",
+    "topic": "ciekawosc",
+    "explanation": "Na znajomej ulicy możesz zauważyć małe okno, którego nigdy wcześniej nie widziałeś."
+  },
+  {
+    "id": "h172",
+    "text": "Rzeczy mają czasem historie, których nie widać od razu.",
+    "topic": "ciekawosc",
+    "explanation": "Zapytaj kogoś, dlaczego stół w domu ma na brzegu tyle rys."
+  },
+  {
+    "id": "h173",
+    "text": "Możesz odkryć coś ważnego, patrząc przez chwilę uważniej.",
+    "topic": "ciekawosc",
+    "explanation": "Na podwórku da się zauważyć, skąd ptaki zabierają drobne gałązki."
+  },
+  {
+    "id": "h174",
+    "text": "Dwa różne wyjaśnienia można z ciekawością porównać.",
+    "topic": "ciekawosc",
+    "explanation": "Gdy jeden kolega mówi, że chmury są z pary, a drugi, że z kropelek, poszukajcie wyjaśnienia razem."
+  },
+  {
+    "id": "h175",
+    "text": "Zwykły przedmiot może mieć więcej niż jedno zastosowanie.",
+    "topic": "ciekawosc",
+    "explanation": "Pudełko po butach może stać się sceną dla figurek."
+  },
+  {
+    "id": "h176",
+    "text": "Pytanie „co by było, gdyby” może rozruszać rozmowę.",
+    "topic": "ciekawosc",
+    "explanation": "Spróbujcie wymyślić, jak wyglądałaby ulica, gdyby zniknęły z niej samochody."
+  },
+  {
+    "id": "h177",
+    "text": "Nie trzeba umieć narysować mapy, żeby zauważyć ciekawy skrót.",
+    "topic": "ciekawosc",
+    "explanation": "Możesz zapisać na kartce, co mija się po kolei po drodze."
+  },
+  {
+    "id": "h178",
+    "text": "Możesz zadawać pytania o to, co inni uznają za oczywiste.",
+    "topic": "ciekawosc",
+    "explanation": "Skąd wiadomo, że autobus przyjedzie o tej porze? Rozkład też ktoś kiedyś układał."
+  },
+  {
+    "id": "h179",
+    "text": "Twoje ulubione zajęcie może kryć zupełnie nowy temat.",
+    "topic": "ciekawosc",
+    "explanation": "Jeśli grasz na komputerze, spróbuj odkryć, kto wymyśla dźwięki kroków w grach."
+  },
+  {
+    "id": "h180",
+    "text": "Czasem jedno dobre pytanie jest ciekawsze od szybkiej odpowiedzi.",
+    "topic": "ciekawosc",
+    "explanation": "„Dlaczego jedne drzewa tracą liście szybciej?” możesz obserwować przez kilka dni."
+  },
+  {
+    "id": "h181",
+    "text": "Warto zapytać starszą osobę, jak robiła coś w twoim wieku.",
+    "topic": "ciekawosc",
+    "explanation": "Możesz odkryć, jak ludzie umawiali się na boisko bez grupowego czatu."
+  },
+  {
+    "id": "h182",
+    "text": "W drodze do domu możesz wypatrzyć coś, co warto pokazać komuś innemu.",
+    "topic": "ciekawosc",
+    "explanation": "Może to być malutki mural albo dziwny kształt gałęzi."
+  },
+  {
+    "id": "h183",
+    "text": "Kiedy coś cię dziwi, spróbuj opisać, co widzisz.",
+    "topic": "ciekawosc",
+    "explanation": "„Plama robi się jaśniejsza” pomaga zrozumieć więcej niż „coś jest nie tak”."
+  },
+  {
+    "id": "h184",
+    "text": "Dobre pytania pojawiają się w różnych miejscach.",
+    "topic": "ciekawosc",
+    "explanation": "Ochota sprawdzenia, czemu naleśnik przywiera, może zacząć się przy patelni."
+  },
+  {
+    "id": "h185",
+    "text": "Zanim powtórzysz ciekawostkę, możesz sprawdzić, skąd się wzięła.",
+    "topic": "ciekawosc",
+    "explanation": "Jeśli filmik opowiada o rekordzie, poszukaj także zdjęcia lub zapisu zawodów."
+  },
+  {
+    "id": "h186",
+    "text": "Możesz przez chwilę pobyć przy czymś, co trudniej zauważyć w pośpiechu.",
+    "topic": "ciekawosc",
+    "explanation": "Podczas spaceru zatrzymaj się na moment i posłuchaj, skąd dobiegają odgłosy."
+  },
+  {
+    "id": "h187",
+    "text": "Możesz nie lubić całej książki, a polubić jedną jej stronę.",
+    "topic": "ciekawosc",
+    "explanation": "Jeden rysunek albo pomysł bohatera może zostać z tobą dłużej niż reszta."
+  },
+  {
+    "id": "h188",
+    "text": "Łatwiej zrozumieć rzecz, jeśli sprawdzisz ją na przykładzie z domu.",
+    "topic": "ciekawosc",
+    "explanation": "Fale możesz obserwować, kiedy upuścisz kropelkę do miski z wodą."
+  },
+  {
+    "id": "h189",
+    "text": "Jeśli każdy zauważył coś innego, możecie połączyć swoje obserwacje.",
+    "topic": "ciekawosc",
+    "explanation": "Ktoś dostrzegł ślady łap, ktoś usłyszał szczekanie. Razem macie większy kawałek historii."
+  },
+  {
+    "id": "h190",
+    "text": "Dziś możesz wybrać jedno słowo, którego pochodzenie cię ciekawi.",
+    "topic": "ciekawosc",
+    "explanation": "Zajrzyj do słownika, żeby dowiedzieć się, skąd do polskiego trafiła „herbata”."
+  },
+  {
+    "id": "h191",
+    "text": "Możesz pytać, choć odpowiedź może cię zaskoczyć.",
+    "topic": "ciekawosc",
+    "explanation": "Nazwa przystanku może mieć związek z czymś, czego dawno tu nie ma."
+  },
+  {
+    "id": "h192",
+    "text": "Czasem więcej widać, gdy popatrzysz na rzecz z drugiej strony.",
+    "topic": "ciekawosc",
+    "explanation": "Odwróć rysunek do góry nogami i sprawdź, jakie nowe kształty się pojawiają."
+  },
+  {
+    "id": "h193",
+    "text": "Proszenie o pomoc może zacząć się od wskazania miejsca, w którym utknąłeś.",
+    "topic": "pomoc",
+    "explanation": "Pokaż komuś zdanie w instrukcji, którego nie rozumiesz."
+  },
+  {
+    "id": "h194",
+    "text": "Możesz mieć trudny dzień i potrzebować czyjegoś towarzystwa.",
+    "topic": "pomoc",
+    "explanation": "„Czy możesz przez chwilę posiedzieć ze mną?” to wystarczająca prośba."
+  },
+  {
+    "id": "h195",
+    "text": "Masz prawo poprosić, żeby ktoś powiedział coś jeszcze raz.",
+    "topic": "pomoc",
+    "explanation": "Słowa łatwo umykają, zwłaszcza gdy w pomieszczeniu rozmawia kilka osób."
+  },
+  {
+    "id": "h196",
+    "text": "Kiedy trudno ci o czymś mówić, można zacząć od zapisania jednego zdania.",
+    "topic": "pomoc",
+    "explanation": "Kartkę możesz pokazać komuś, komu ufasz."
+  },
+  {
+    "id": "h197",
+    "text": "Nie każda pomoc oznacza, że ktoś zrobi wszystko za ciebie.",
+    "topic": "pomoc",
+    "explanation": "Kolega może pokazać początek zadania, a resztę sprawdzisz sam."
+  },
+  {
+    "id": "h198",
+    "text": "Możesz poprosić dorosłego, żeby pomógł ci uporządkować kilka spraw.",
+    "topic": "pomoc",
+    "explanation": "Gdy spotkało cię coś trudnego, możecie zacząć od ustalenia, co jest najpilniejsze."
+  },
+  {
+    "id": "h199",
+    "text": "Gdy jedna osoba nie wie, jak pomóc, możesz zwrócić się do kogoś innego.",
+    "topic": "pomoc",
+    "explanation": "W szkole możesz porozmawiać z wychowawcą albo innym zaufanym dorosłym."
+  },
+  {
+    "id": "h200",
+    "text": "Możesz pójść z kimś na trudną rozmowę.",
+    "topic": "pomoc",
+    "explanation": "Czasem łatwiej wejść do pokoju nauczyciela w towarzystwie kolegi."
+  },
+  {
+    "id": "h201",
+    "text": "Dobrze czasem powiedzieć, jakiej pomocy teraz potrzebujesz.",
+    "topic": "pomoc",
+    "explanation": "„Posłuchaj mnie przez chwilę” to inna prośba niż „pomóż mi znaleźć wyjście”."
+  },
+  {
+    "id": "h202",
+    "text": "Możesz pytać kogoś, kto już miał podobny problem.",
+    "topic": "pomoc",
+    "explanation": "Jeśli nie wiesz, jak umocować koszyk na rowerze, zapytaj osobę, która go montowała."
+  },
+  {
+    "id": "h203",
+    "text": "Kiedy pomoc przyszła zbyt szybko, możesz poprosić o chwilę na własną próbę.",
+    "topic": "pomoc",
+    "explanation": "„Pozwól mi zrobić pierwszy krok, zawołam cię, jeśli utknę”."
+  },
+  {
+    "id": "h204",
+    "text": "Przy proszeniu o pomoc możesz mówić prostymi słowami.",
+    "topic": "pomoc",
+    "explanation": "„Nie wiem, jak zacząć” często wystarcza, żeby druga osoba zrozumiała."
+  },
+  {
+    "id": "h205",
+    "text": "Możesz poprosić, żeby ktoś pokazał czynność, a nie tylko ją opisał.",
+    "topic": "pomoc",
+    "explanation": "Łatwiej zobaczyć, jak wiąże się sznurek, niż zapamiętać wszystkie kroki ze słuchu."
+  },
+  {
+    "id": "h206",
+    "text": "Jeśli pomysł na pomoc ci nie pasuje, możesz zaproponować inny.",
+    "topic": "pomoc",
+    "explanation": "Może chcesz, żeby ktoś tylko potrzymał papier, kiedy sam go przyklejasz."
+  },
+  {
+    "id": "h207",
+    "text": "Dobrze jest poprosić o chwilę rozmowy w spokojnym miejscu.",
+    "topic": "pomoc",
+    "explanation": "Nie każdą ważną rzecz łatwo wypowiedzieć w środku pełnej szatni."
+  },
+  {
+    "id": "h208",
+    "text": "Kiedy trudno ci zacząć, możesz zapytać, czy ktoś przez chwilę popracuje obok.",
+    "topic": "pomoc",
+    "explanation": "Nie musicie robić tego samego. Czasem wystarcza wspólny początek."
+  },
+  {
+    "id": "h209",
+    "text": "Możesz pomóc komuś zapytać, jeśli o to poprosi.",
+    "topic": "pomoc",
+    "explanation": "Przyjaciel może chcieć, żebyś był obok, kiedy pyta o zasady."
+  },
+  {
+    "id": "h210",
+    "text": "Dorośli też pytają o instrukcje.",
+    "topic": "pomoc",
+    "explanation": "Pytanie o drogę albo wskazówkę przy naprawie pomaga także ludziom z dużym doświadczeniem."
+  },
+  {
+    "id": "h211",
+    "text": "Jeśli martwisz się o kogoś, możesz porozmawiać o tym z zaufaną osobą.",
+    "topic": "pomoc",
+    "explanation": "Możesz się nią podzielić z dorosłym, któremu ufasz."
+  },
+  {
+    "id": "h212",
+    "text": "Poproszenie o przypomnienie to też sposób na radzenie sobie.",
+    "topic": "pomoc",
+    "explanation": "Możesz ustalić z domownikiem, że przypomni ci o podpisie na kartce przed wyjściem."
+  },
+  {
+    "id": "h213",
+    "text": "Czasem można pomóc, pytając najpierw, czy ktoś tego chce.",
+    "topic": "pomoc",
+    "explanation": "Kolega z rozsypanymi kredkami może chcieć pomocy albo woleć zebrać je sam."
+  },
+  {
+    "id": "h214",
+    "text": "Proszenie o pomoc nie odbiera ci pomysłu.",
+    "topic": "pomoc",
+    "explanation": "Nawet jeśli ktoś przytrzymał drabinkę do modelu, to ty wybrałeś, co zbudować."
+  },
+  {
+    "id": "h215",
+    "text": "Pomoc może być mała i dokładnie taka, jak trzeba.",
+    "topic": "pomoc",
+    "explanation": "Przy szukaniu rękawiczki przyda się osoba, która pamięta, gdzie ostatnio ją widziała."
+  },
+  {
+    "id": "h216",
+    "text": "Możesz wrócić do rozmowy, nawet jeśli za pierwszym razem nic nie powiedziałeś.",
+    "topic": "pomoc",
+    "explanation": "„Chciałem ci wczoraj coś powiedzieć. Masz chwilę?” otwiera drugą szansę."
+  },
+  {
+    "id": "h217",
+    "text": "„Nie dziś” to pełna odpowiedź.",
+    "topic": "granice",
+    "explanation": "Możesz odłożyć grę albo spotkanie, kiedy akurat potrzebujesz odpocząć."
+  },
+  {
+    "id": "h218",
+    "text": "Możesz lubić kogoś i nie chcieć się teraz przytulać.",
+    "topic": "granice",
+    "explanation": "Spróbuj zaproponować inny sposób przywitania, jeśli masz na to ochotę."
+  },
+  {
+    "id": "h219",
+    "text": "Twoje rzeczy są twoje także wtedy, gdy ktoś bardzo chce je pożyczyć.",
+    "topic": "granice",
+    "explanation": "Możesz odmówić albo ustalić, na jak długo komuś coś oddajesz."
+  },
+  {
+    "id": "h220",
+    "text": "Jeśli żart cię rani, możesz powiedzieć, że ma się skończyć.",
+    "topic": "granice",
+    "explanation": "„Nie nazywaj mnie tak” mówi wprost, co powinno się zmienić."
+  },
+  {
+    "id": "h221",
+    "text": "Możesz zdecydować, kiedy chcesz odpowiedzieć.",
+    "topic": "granice",
+    "explanation": "W rozmowie na czacie możesz napisać „przeczytam i odpiszę później”."
+  },
+  {
+    "id": "h222",
+    "text": "Sekret o czyjejś krzywdzie możesz powiedzieć zaufanemu dorosłemu.",
+    "topic": "granice",
+    "explanation": "Jeśli sekret dotyczy krzywdy albo niebezpieczeństwa, powiedz o tym zaufanemu dorosłemu."
+  },
+  {
+    "id": "h223",
+    "text": "Możesz nie zgodzić się na udostępnienie swojego zdjęcia.",
+    "topic": "granice",
+    "explanation": "Powiedz, że wolisz, żeby nie wysyłano go na wspólny czat."
+  },
+  {
+    "id": "h224",
+    "text": "Gdy ktoś mówi „stop”, warto od razu się zatrzymać.",
+    "topic": "granice",
+    "explanation": "Zasada działa tak samo przy łaskotaniu, berku i przekomarzaniu."
+  },
+  {
+    "id": "h225",
+    "text": "Możesz opuścić rozmowę, która robi się dla ciebie przykra.",
+    "topic": "granice",
+    "explanation": "Jeśli możesz, odejdź na chwilę. W razie potrzeby powiedz dorosłemu, co się stało."
+  },
+  {
+    "id": "h226",
+    "text": "Odmowa nie musi mieć długiego uzasadnienia.",
+    "topic": "granice",
+    "explanation": "„Nie chcę brać w tym udziału” może wystarczyć."
+  },
+  {
+    "id": "h227",
+    "text": "Możesz zmienić zdanie po rozpoczęciu zabawy.",
+    "topic": "granice",
+    "explanation": "Jeśli zabawa robi się za ostra, powiedz, że kończysz tę rundę."
+  },
+  {
+    "id": "h228",
+    "text": "Masz prawo powiedzieć, że czegoś nie chcesz jeszcze opowiadać.",
+    "topic": "granice",
+    "explanation": "Nie każdy znajomy musi wiedzieć, co się stało w domu."
+  },
+  {
+    "id": "h229",
+    "text": "Wspólna decyzja ma sens, kiedy każdy może odmówić.",
+    "topic": "granice",
+    "explanation": "Wybierzcie zabawę, na którą osoby w grupie rzeczywiście mają ochotę."
+  },
+  {
+    "id": "h230",
+    "text": "Możesz poprosić, żeby ktoś zapukał, zanim wejdzie.",
+    "topic": "granice",
+    "explanation": "Chwila na odpowiedź daje ci czas dokończyć to, co robisz."
+  },
+  {
+    "id": "h231",
+    "text": "Kiedy coś robicie razem, macie prawo ustalić zasady przed grą.",
+    "topic": "granice",
+    "explanation": "Możecie umówić się, że nie wyrywacie sobie sprzętu z rąk."
+  },
+  {
+    "id": "h232",
+    "text": "Możesz zostawić prywatne sprawy dla siebie.",
+    "topic": "granice",
+    "explanation": "Możesz powiedzieć „wolę o tym nie rozmawiać” i wrócić do innego tematu."
+  },
+  {
+    "id": "h233",
+    "text": "Kontakt z kolegą może poczekać do chwili, gdy będziesz mieć na to ochotę.",
+    "topic": "granice",
+    "explanation": "Wyciszenie czatu na czas odpoczynku pomaga zadbać o spokojny wieczór."
+  },
+  {
+    "id": "h234",
+    "text": "Możesz zaproponować inny sposób wspólnego spędzenia czasu.",
+    "topic": "granice",
+    "explanation": "„Nie mam ochoty grać na komputerze. Chcesz pójść na spacer?”."
+  },
+  {
+    "id": "h235",
+    "text": "Możesz powiedzieć, że zgadzasz się tylko na kawałek planu.",
+    "topic": "granice",
+    "explanation": "Możesz pomóc w rozstawieniu gry i później wrócić do własnych zajęć."
+  },
+  {
+    "id": "h236",
+    "text": "Gdy ktoś naciska po odmowie, możesz powtórzyć ją tymi samymi słowami.",
+    "topic": "granice",
+    "explanation": "„Mówiłem, że nie chcę” pomaga wrócić do tego, co już jasno powiedziałeś."
+  },
+  {
+    "id": "h237",
+    "text": "Twoja przerwa nie potrzebuje zgody wszystkich dookoła.",
+    "topic": "granice",
+    "explanation": "W bezpiecznym miejscu możesz wyjść na chwilę od hałasu."
+  },
+  {
+    "id": "h238",
+    "text": "Możesz szanować czyjąś decyzję, choć wolałbyś inną.",
+    "topic": "granice",
+    "explanation": "Jeśli koleżanka nie chce pożyczyć farb, możesz zaproponować wspólne rysowanie ołówkami."
+  },
+  {
+    "id": "h239",
+    "text": "Jeśli ktoś robi ci coś wbrew twojej woli, warto zawołać po pomoc.",
+    "topic": "granice",
+    "explanation": "Nie trzeba samemu ustalać zasad z kimś, kto nie słucha twojego „stop”."
+  },
+  {
+    "id": "h240",
+    "text": "Jedna osoba może lubić głaskanie psa, a druga obserwowanie go z daleka.",
+    "topic": "granice",
+    "explanation": "Każdy może wybrać swój sposób, a psa też warto zostawić, kiedy się odsuwa."
+  },
+  {
+    "id": "h241",
+    "text": "Pomyłka może wskazać pierwszy kawałek do poprawienia.",
+    "topic": "proby",
+    "explanation": "Jeśli koło modelu się nie kręci, zacznij od sprawdzenia, co je blokuje."
+  },
+  {
+    "id": "h242",
+    "text": "Druga wersja może wykorzystać to, co odkryłeś w pierwszej.",
+    "topic": "proby",
+    "explanation": "Jeśli składany samolot ląduje bokiem, przy kolejnym wyrównaj skrzydła."
+  },
+  {
+    "id": "h243",
+    "text": "Kiedy coś się nie uda, możesz zapytać, co się zmieniło po drodze.",
+    "topic": "proby",
+    "explanation": "Gdy rysunek się rozmazał, sprawdź, czy papier był jeszcze mokry."
+  },
+  {
+    "id": "h244",
+    "text": "Dobry pomysł czasem rodzi się z przesunięcia pierwszego planu.",
+    "topic": "proby",
+    "explanation": "Jeśli zabrakło klocków na wieżę, może wystarczy ich na długi most."
+  },
+  {
+    "id": "h245",
+    "text": "Porażkę można opowiedzieć jednym zdaniem, bez oceniania siebie.",
+    "topic": "proby",
+    "explanation": "„Rozlałem klej, bo kubek stał na krawędzi” pomaga postawić go gdzie indziej."
+  },
+  {
+    "id": "h246",
+    "text": "Zmiana narzędzia to też sposób na spróbowanie od nowa.",
+    "topic": "proby",
+    "explanation": "Jeśli nożyczki gniotą karton, możesz poprosić o mocniejsze albo użyć cieńszego papieru."
+  },
+  {
+    "id": "h247",
+    "text": "Możesz zrobić małą próbę, zanim ruszysz z całością.",
+    "topic": "proby",
+    "explanation": "Sprawdź farbę na skrawku papieru, zanim użyjesz jej na plakacie."
+  },
+  {
+    "id": "h248",
+    "text": "To, że coś działa u kolegi, może dać ci pomysł, jak to zrobić po swojemu.",
+    "topic": "proby",
+    "explanation": "Możesz podpatrzeć zapięcie jego torby i wymyślić coś podobnego do swojego projektu."
+  },
+  {
+    "id": "h249",
+    "text": "Możesz poprawić jedną rzecz, chociaż widzisz ich pięć.",
+    "topic": "proby",
+    "explanation": "Najpierw uporządkuj podpisy na rysunku. Z resztą zdecydujesz później."
+  },
+  {
+    "id": "h250",
+    "text": "Czasem wpadka pomaga zapamiętać dobrą zasadę.",
+    "topic": "proby",
+    "explanation": "Jeśli plan się rozsypał bez zapisanej godziny, dodasz ją przy następnym spotkaniu."
+  },
+  {
+    "id": "h251",
+    "text": "Po nieudanej próbie można sprawdzić, które kawałki nadal pasują.",
+    "topic": "proby",
+    "explanation": "Z krzywej makiety być może warto zachować okna i zrobić od nowa tylko ścianę."
+  },
+  {
+    "id": "h252",
+    "text": "Zadawanie tego samego pytania po chwili jest w porządku.",
+    "topic": "proby",
+    "explanation": "Nowe słowo może umknąć, zanim znajdziesz okazję, żeby go użyć."
+  },
+  {
+    "id": "h253",
+    "text": "Możesz zmienić zdanie, gdy dowiesz się czegoś nowego.",
+    "topic": "proby",
+    "explanation": "Jeśli inna osoba pokaże ci lepszą trasę do parku, możesz docenić jej pomysł."
+  },
+  {
+    "id": "h254",
+    "text": "Czasem jedna próba wystarczy, żeby odkryć, czego dalej próbować nie chcesz.",
+    "topic": "proby",
+    "explanation": "Możesz dowiedzieć się, że wolisz rysować w zeszycie niż na ekranie."
+  },
+  {
+    "id": "h255",
+    "text": "Po błędzie wystarczy czasem jedno właściwe pytanie.",
+    "topic": "proby",
+    "explanation": "Jeśli nie możesz znaleźć zaginionej książki, zapytaj: „gdzie ostatnio ją otwierałem?”."
+  },
+  {
+    "id": "h256",
+    "text": "Nieudany przepis może podpowiedzieć jedną rzecz na przyszłość.",
+    "topic": "proby",
+    "explanation": "Gdy ciasto wyrosło za mało, sprawdź, czy piekarnik był już nagrzany."
+  },
+  {
+    "id": "h257",
+    "text": "Możesz notować także pomysły, których na razie nie użyjesz.",
+    "topic": "proby",
+    "explanation": "Odłożony szkic może się przydać przy innym projekcie."
+  },
+  {
+    "id": "h258",
+    "text": "Kiedy brakuje sił na kolejną próbę, można ją przesunąć.",
+    "topic": "proby",
+    "explanation": "Jutro spróbujesz świeżym ołówkiem i spokojniejszą głową."
+  },
+  {
+    "id": "h259",
+    "text": "Warto zauważyć, z czym dziś poradziłeś sobie inaczej.",
+    "topic": "proby",
+    "explanation": "Może tym razem zapytałeś o drogę wcześniej, zamiast krążyć po osiedlu."
+  },
+  {
+    "id": "h260",
+    "text": "Można spróbować naprawić kłopot, zanim ustali się wszystkie jego przyczyny.",
+    "topic": "proby",
+    "explanation": "Rozlany sok ściera się najpierw, a o ustawieniu kubka można porozmawiać później."
+  },
+  {
+    "id": "h261",
+    "text": "Nie zawsze da się naprawić całe zdarzenie, ale da się zrobić coś po nim.",
+    "topic": "proby",
+    "explanation": "Gdy zgubiłeś pożyczoną rzecz, zacznij od szczerej informacji właścicielowi."
+  },
+  {
+    "id": "h262",
+    "text": "W rozmowie też można powiedzieć coś jeszcze raz, trochę lepiej.",
+    "topic": "proby",
+    "explanation": "Jeśli pierwsze zdanie zabrzmiało ostro, możesz zacząć od „spróbuję to powiedzieć inaczej”."
+  },
+  {
+    "id": "h263",
+    "text": "Ćwiczenie może mieć sens, choć na końcu dalej nie umiesz wszystkiego.",
+    "topic": "proby",
+    "explanation": "Znajomość jednej nowej sztuczki na rolkach wystarczy, żeby ćwiczyć ją następnym razem."
+  },
+  {
+    "id": "h264",
+    "text": "Przy kolejnej próbie możesz sprawdzić tylko jedną zmianę.",
+    "topic": "proby",
+    "explanation": "Jeśli papierowy latawiec opada, przesuń miejsce przywiązania sznurka i zobacz, co się stanie."
+  },
+  {
+    "id": "h265",
+    "text": "To, że widzisz rzecz inaczej, może być początkiem dobrego pomysłu.",
+    "topic": "pomysly",
+    "explanation": "Ktoś widzi zwykłe nakrętki, a ty dostrzegasz w nich pionki do gry."
+  },
+  {
+    "id": "h266",
+    "text": "Pomysł na wspólną rzecz może wyjść od jednej osoby.",
+    "topic": "pomysly",
+    "explanation": "Jeśli masz propozycję zamiany książek w klasie, powiedz o niej komuś na przerwie."
+  },
+  {
+    "id": "h267",
+    "text": "Twój sposób może się zmieścić obok sposobu drugiej osoby.",
+    "topic": "pomysly",
+    "explanation": "Możecie zrobić dwa różne plakaty na ten sam temat."
+  },
+  {
+    "id": "h268",
+    "text": "Nie każdy pomysł musi być od razu gotowy do pokazania.",
+    "topic": "pomysly",
+    "explanation": "Zapisz początek historii, nawet jeśli jeszcze nie wiesz, jak się skończy."
+  },
+  {
+    "id": "h269",
+    "text": "Gdy coś ci nie pasuje, możesz zaproponować małą poprawkę.",
+    "topic": "pomysly",
+    "explanation": "Może spotykacie się w miejscu bez ławki i warto zaproponować inne."
+  },
+  {
+    "id": "h270",
+    "text": "Z rzeczy pod ręką można zrobić własną wersję zabawy.",
+    "topic": "pomysly",
+    "explanation": "Kartka w kratkę i kilka guzików mogą wystarczyć na planszę."
+  },
+  {
+    "id": "h271",
+    "text": "Możesz użyć swojej ulubionej formy, żeby pokazać, co już rozumiesz.",
+    "topic": "pomysly",
+    "explanation": "Jedna osoba pisze opis, a ty możesz narysować schemat."
+  },
+  {
+    "id": "h272",
+    "text": "Ciekawy pomysł nie musi zaczynać się od niezwykłej rzeczy.",
+    "topic": "pomysly",
+    "explanation": "Sposób na ciszę przy stole może polegać na ustaleniu pory, gdy wszyscy są na to gotowi."
+  },
+  {
+    "id": "h273",
+    "text": "Pomysł może urosnąć, kiedy ktoś zada do niego pytanie.",
+    "topic": "pomysly",
+    "explanation": "„A jak ktoś, kto przyjdzie później, pozna zasady?” pomaga je dopracować."
+  },
+  {
+    "id": "h274",
+    "text": "Dobrze czasem nazwać to, czego masz ochotę spróbować.",
+    "topic": "pomysly",
+    "explanation": "„A gdybyśmy dziś wymyślili historię na zmianę po zdaniu?” od razu wiadomo, od czego ruszyć."
+  },
+  {
+    "id": "h275",
+    "text": "Nie potrzebujesz gotowego pudełka, żeby wymyślić grę.",
+    "topic": "pomysly",
+    "explanation": "Możesz zacząć od kartki, dwóch kresek i zasady, jak zdobywa się punkt."
+  },
+  {
+    "id": "h276",
+    "text": "Możesz przerobić rzecz tak, żeby bardziej ci odpowiadała.",
+    "topic": "pomysly",
+    "explanation": "Jeśli kalendarz ma za mało miejsca, dopisz potrzebne pola na osobnej kartce."
+  },
+  {
+    "id": "h277",
+    "text": "Żart i dobry pomysł czasem zaczynają się podobnie.",
+    "topic": "pomysly",
+    "explanation": "Z wymyślonej nazwy fikcyjnej miejscowości może zrobić się cała opowieść."
+  },
+  {
+    "id": "h278",
+    "text": "Możesz pożyczyć punkt wyjścia i stworzyć coś własnego.",
+    "topic": "pomysly",
+    "explanation": "Z tej samej melodii można zacząć dwie zupełnie różne zabawy rytmem."
+  },
+  {
+    "id": "h279",
+    "text": "Jeśli masz pomysł, którego nie umiesz opisać, spróbuj go pokazać.",
+    "topic": "pomysly",
+    "explanation": "Ustaw klocki tak, żeby druga osoba zobaczyła, o jakiej konstrukcji mówisz."
+  },
+  {
+    "id": "h280",
+    "text": "Możesz wybrać tylko tyle instrukcji, ile potrzebujesz do zaczęcia.",
+    "topic": "pomysly",
+    "explanation": "Przy luźnej pracy plastycznej obrazek może wyglądać inaczej niż wzór."
+  },
+  {
+    "id": "h281",
+    "text": "Wspólna decyzja może zacząć się od połączenia dwóch pomysłów.",
+    "topic": "pomysly",
+    "explanation": "Jeśli ty chcesz rysować, a kolega iść do parku, możecie szkicować na ławce."
+  },
+  {
+    "id": "h282",
+    "text": "Pomysł można sprawdzić bez robienia wszystkiego naraz.",
+    "topic": "pomysly",
+    "explanation": "Zamiast od razu urządzać turniej, zagrajcie jedną krótką próbną rundę."
+  },
+  {
+    "id": "h283",
+    "text": "Jeśli twój pomysł podoba się tylko tobie, nadal możesz mieć z niego frajdę.",
+    "topic": "pomysly",
+    "explanation": "Mały papierowy robot może stać na twojej półce i nie potrzebować widowni."
+  },
+  {
+    "id": "h284",
+    "text": "Możesz zapisać jedno zdanie o pomyśle i wrócić do niego później.",
+    "topic": "pomysly",
+    "explanation": "Kartka z napisem „gra z ruchomym środkiem” może wystarczyć, żeby go nie zgubić."
+  },
+  {
+    "id": "h285",
+    "text": "Wymyślanie po swojemu może polegać na zadaniu innego pytania.",
+    "topic": "pomysly",
+    "explanation": "Zamiast „jak narysować drzewo?” spróbuj „jak wyglądałoby drzewo dla mrówki?”."
+  },
+  {
+    "id": "h286",
+    "text": "Własny styl nie pojawia się na komendę.",
+    "topic": "pomysly",
+    "explanation": "Możesz robić kolejne rysunki i z czasem zauważyć, jakie szczegóły lubisz powtarzać."
+  },
+  {
+    "id": "h287",
+    "text": "Możesz pokazać pomysł, choć nie jest jeszcze dopracowany.",
+    "topic": "pomysly",
+    "explanation": "„To szkic” daje innym znać, że jesteś w trakcie pracy."
+  },
+  {
+    "id": "h288",
+    "text": "Ciekawy pomysł można zapisać własnymi słowami, nawet bez idealnej pisowni.",
+    "topic": "pomysly",
+    "explanation": "Na pierwszej kartce ważne jest, żebyś mógł potem rozpoznać swój trop."
+  },
+  {
+    "id": "h289",
+    "text": "Możesz zmienić kawałek miejsca, w którym codziennie bywasz.",
+    "topic": "wplyw",
+    "explanation": "Położenie kubka na kredki przy wspólnym stole może ułatwić innym rysowanie."
+  },
+  {
+    "id": "h290",
+    "text": "Dobre rzeczy czasem zaczynają się od zrobienia miejsca.",
+    "topic": "wplyw",
+    "explanation": "Gdy przestawisz plecak spod drzwi, następna osoba łatwiej przejdzie."
+  },
+  {
+    "id": "h291",
+    "text": "Twoje „zauważyłem” może pomóc komuś poczuć, że jego praca ma znaczenie.",
+    "topic": "wplyw",
+    "explanation": "Powiedz bratu, że widziałeś, jak uporządkował część wspólnych klocków."
+  },
+  {
+    "id": "h292",
+    "text": "Mała zmiana może pomóc więcej niż długie mówienie o zmianach.",
+    "topic": "wplyw",
+    "explanation": "Jeśli ciągle brakuje miejsca na piłkę, możesz zaproponować dla niej jedno stałe miejsce."
+  },
+  {
+    "id": "h293",
+    "text": "Możesz podsunąć komuś sposób, żeby było łatwiej zacząć.",
+    "topic": "wplyw",
+    "explanation": "Nowej osobie w świetlicy możesz pokazać, gdzie są gry i jak można je wypożyczyć."
+  },
+  {
+    "id": "h294",
+    "text": "Jedno pytanie może pomóc grupie zatrzymać się i zauważyć problem.",
+    "topic": "wplyw",
+    "explanation": "„Czy każdy miał już swoją kolej?” daje okazję, by oddać komuś głos."
+  },
+  {
+    "id": "h295",
+    "text": "Możesz urządzić małą zmianę na próbę.",
+    "topic": "wplyw",
+    "explanation": "Jeśli nie możecie się dogadać o hałas, sprawdźcie pięć minut zabawy bez muzyki."
+  },
+  {
+    "id": "h296",
+    "text": "Pomoc może zacząć się od zauważenia, co już robią inni.",
+    "topic": "wplyw",
+    "explanation": "Jeśli ktoś sprząta po zajęciach, sprawdź, czy przyda mu się worek albo para rąk."
+  },
+  {
+    "id": "h297",
+    "text": "Dobra wiadomość może do kogoś dotrzeć dzięki tobie.",
+    "topic": "wplyw",
+    "explanation": "Możesz powiedzieć klasie, że kolega odnalazł zgubiony klucz od szafki."
+  },
+  {
+    "id": "h298",
+    "text": "Masz wpływ na to, jakie słowa podasz dalej.",
+    "topic": "wplyw",
+    "explanation": "Jeśli ktoś opowiada krzywdzącą plotkę, możesz jej nie powtarzać."
+  },
+  {
+    "id": "h299",
+    "text": "Możesz sprawić, że komuś łatwiej będzie coś znaleźć.",
+    "topic": "wplyw",
+    "explanation": "Odłóż wspólne nożyczki w umówione miejsce zamiast zostawiać je pod kartkami."
+  },
+  {
+    "id": "h300",
+    "text": "Czasem warto powiedzieć na głos, że coś poszło wam dobrze razem.",
+    "topic": "wplyw",
+    "explanation": "Wspólne sprzątnięcie boiska może być powodem do krótkiego „udało się”."
+  },
+  {
+    "id": "h301",
+    "text": "Możesz zaprosić do działania tylko jedną osobę, żeby zacząć.",
+    "topic": "wplyw",
+    "explanation": "Dwie osoby mogą zebrać papierki z kawałka bezpiecznej ścieżki."
+  },
+  {
+    "id": "h302",
+    "text": "Jeśli ktoś dopiero poznaje zasady, możesz pokazać mu pierwszy ruch.",
+    "topic": "wplyw",
+    "explanation": "Gdy gra planszowa jest nowa, jedna próbna kolejka może ułatwić dołączenie."
+  },
+  {
+    "id": "h303",
+    "text": "Ktoś może skorzystać z małego znaku, który zostawisz.",
+    "topic": "wplyw",
+    "explanation": "Strzałka na kartce może pomóc znaleźć salę osobom, które są tu pierwszy raz."
+  },
+  {
+    "id": "h304",
+    "text": "Dobrze czasem zapytać, czy wspólne zasady pasują też komuś cichszemu.",
+    "topic": "wplyw",
+    "explanation": "Zaproszenie do rozmowy daje tej osobie szansę na własne zdanie."
+  },
+  {
+    "id": "h305",
+    "text": "Jeśli coś w grupie nie działa, możesz opowiedzieć o tym na jednym przykładzie.",
+    "topic": "wplyw",
+    "explanation": "„Na ostatniej przerwie wszyscy chcieli tej samej piłki” pomaga szukać rozwiązania."
+  },
+  {
+    "id": "h306",
+    "text": "Możesz zrobić coś dobrego dla następnej osoby, której nawet nie spotkasz.",
+    "topic": "wplyw",
+    "explanation": "Odłożenie bibliotecznej gry z kompletem kart to prosty przykład."
+  },
+  {
+    "id": "h307",
+    "text": "Dobre słowo można przekazać dalej bez robienia z tego wielkiej sprawy.",
+    "topic": "wplyw",
+    "explanation": "Powiedz koleżance, że komuś spodobał się jej pomysł na nazwę drużyny."
+  },
+  {
+    "id": "h308",
+    "text": "Kiedy ktoś zostaje z boku, możesz zapytać, czego potrzebuje.",
+    "topic": "wplyw",
+    "explanation": "Czasem będzie chciał miejsca przy stoliku, a czasem spokoju."
+  },
+  {
+    "id": "h309",
+    "text": "Możecie wspólnie wymyślić regułę, która ułatwi kolejną rundę.",
+    "topic": "wplyw",
+    "explanation": "Przy sporze o kolejkę spróbujcie odkładać znaczek przy osobie, która zaczyna."
+  },
+  {
+    "id": "h310",
+    "text": "Możesz zrobić małą rzecz, żeby wspólne miejsce było przyjemniejsze.",
+    "topic": "wplyw",
+    "explanation": "Na parapecie może pojawić się kartka przypominająca, której roślinie potrzebna jest woda."
+  },
+  {
+    "id": "h311",
+    "text": "Jeśli zauważysz coś zepsutego, możesz powiedzieć osobie, która może to naprawić.",
+    "topic": "wplyw",
+    "explanation": "Zgłoszenie obluzowanej ławki dorosłemu pomaga zadbać o innych."
+  },
+  {
+    "id": "h312",
+    "text": "Możesz dodać komuś odwagi, spokojnie czekając na jego próbę.",
+    "topic": "wplyw",
+    "explanation": "Gdy ktoś uczy się złapać piłkę, możesz dać mu czas zanim podasz znowu."
+  },
+  {
+    "id": "h313",
+    "text": "Możesz być jednocześnie zaciekawiony i trochę spięty.",
+    "topic": "emocje",
+    "explanation": "Przed występem możesz chcieć dowiedzieć się, jak będzie, i czuć szybsze bicie serca."
+  },
+  {
+    "id": "h314",
+    "text": "Łzy mogą się pojawić, kiedy sprawa ma dla ciebie znaczenie.",
+    "topic": "emocje",
+    "explanation": "Możesz popłakać się po zgubieniu drobnego przedmiotu, jeśli łączy cię z nim historia."
+  },
+  {
+    "id": "h315",
+    "text": "Spokój czasem wraca po kilku minutach bez mówienia.",
+    "topic": "emocje",
+    "explanation": "Gdy sprzeczka dopiero się skończyła, chwila ciszy może pomóc zebrać myśli."
+  },
+  {
+    "id": "h316",
+    "text": "Możesz nazwać to, czego dziś potrzebujesz, choć jeszcze nie rozumiesz całego dnia.",
+    "topic": "emocje",
+    "explanation": "Możesz powiedzieć „teraz chciałbym usiąść gdzieś sam”, nawet gdy trudno opisać wszystko."
+  },
+  {
+    "id": "h317",
+    "text": "Śmiech może wrócić w dzień, który zaczął się kiepsko.",
+    "topic": "emocje",
+    "explanation": "Zły poranek i zabawna rozmowa po południu mogą się wydarzyć tego samego dnia."
+  },
+  {
+    "id": "h318",
+    "text": "Możesz tęsknić za tym, co się zmieniło.",
+    "topic": "emocje",
+    "explanation": "Po przeprowadzce można lubić nowe miejsce i nadal chętnie wspominać stare."
+  },
+  {
+    "id": "h319",
+    "text": "Pośpiech w głowie nie oznacza, że zaraz trzeba coś robić.",
+    "topic": "emocje",
+    "explanation": "Spróbuj zapisać najgłośniejszą myśl i przez minutę patrzeć za okno."
+  },
+  {
+    "id": "h320",
+    "text": "Możesz być zawiedziony, że plan się zmienił, i poszukać czegoś na teraz.",
+    "topic": "emocje",
+    "explanation": "Odwołany wypad może zaboleć. Z wolnym popołudniem zdecydujesz, gdy trochę ochłoniesz."
+  },
+  {
+    "id": "h321",
+    "text": "Złość często podpowiada, że coś cię ruszyło.",
+    "topic": "emocje",
+    "explanation": "Po chwili możesz sprawdzić, co bardziej ci przeszkodziło: przerwanie czy sam temat."
+  },
+  {
+    "id": "h322",
+    "text": "Możesz potrzebować przerwy od rozmów, nawet po dobrym dniu.",
+    "topic": "emocje",
+    "explanation": "Dużo żartów i hałasu potrafi zmęczyć także wtedy, gdy dobrze się bawiłeś."
+  },
+  {
+    "id": "h323",
+    "text": "Czasem ciało pierwsze mówi, że pora na przerwę.",
+    "topic": "emocje",
+    "explanation": "Napięte ramiona mogą być dobrym znakiem, żeby wstać i trochę się przeciągnąć."
+  },
+  {
+    "id": "h324",
+    "text": "Możesz zwolnić po nieprzyjemnej wiadomości.",
+    "topic": "emocje",
+    "explanation": "Zanim odpiszesz, spróbuj przeczytać ją ponownie po przerwie."
+  },
+  {
+    "id": "h325",
+    "text": "Warto czasem odróżnić, co wiesz, od tego, co sobie dopowiadasz.",
+    "topic": "emocje",
+    "explanation": "Kiedy ktoś nie odpisał, wiesz tylko, że odpowiedzi jeszcze nie ma."
+  },
+  {
+    "id": "h326",
+    "text": "Dobrze czasem zapytać siebie, czego najbardziej brakuje ci teraz.",
+    "topic": "emocje",
+    "explanation": "Może to cisza, jedzenie, ruch albo rozmowa z konkretną osobą."
+  },
+  {
+    "id": "h327",
+    "text": "Gdy jest ci ciężko, możesz poprosić o pomoc jednym zdaniem.",
+    "topic": "emocje",
+    "explanation": "„Dziś trudno mi wysiedzieć w hałasie” to konkretne zdanie, od którego można zacząć."
+  },
+  {
+    "id": "h328",
+    "text": "Możesz się cieszyć z drobiazgu bez porównywania go z wielkimi rzeczami.",
+    "topic": "emocje",
+    "explanation": "Fajnie trafić do kosza pierwszą próbą, nawet jeśli nikt nie liczy punktów."
+  },
+  {
+    "id": "h329",
+    "text": "Po trudnej chwili możesz wrócić do najbliższej zwykłej rzeczy.",
+    "topic": "emocje",
+    "explanation": "Umycie dłoni albo złożenie kartki może dać głowie chwilę wytchnienia."
+  },
+  {
+    "id": "h330",
+    "text": "Emocje mogą się zmieniać, zanim skończy się dzień.",
+    "topic": "emocje",
+    "explanation": "Kiepski humor po śniadaniu może minąć, zanim pójdziesz na obiad."
+  },
+  {
+    "id": "h331",
+    "text": "Twoje zdenerwowanie jest warte uwagi, choć inni są spokojni.",
+    "topic": "emocje",
+    "explanation": "Możesz poprosić o informacje, jeśli nie wiesz, co zaraz będzie się działo."
+  },
+  {
+    "id": "h332",
+    "text": "Możesz się komuś zwierzyć po kawałku.",
+    "topic": "emocje",
+    "explanation": "Powiedz tyle, ile dziś możesz, a do reszty wróć innym razem."
+  },
+  {
+    "id": "h333",
+    "text": "Mały odpoczynek może pomóc ci zauważyć więcej.",
+    "topic": "emocje",
+    "explanation": "Po cichej przerwie łatwiej usłyszeć, czy naprawdę chcesz wrócić do zabawy."
+  },
+  {
+    "id": "h334",
+    "text": "W dobrym dniu też można potrzebować chwili dla siebie.",
+    "topic": "emocje",
+    "explanation": "Nawet po udanej wycieczce możesz chcieć posiedzieć bez rozmów."
+  },
+  {
+    "id": "h335",
+    "text": "Czasem możesz po prostu przyznać, że coś cię rozczarowało.",
+    "topic": "emocje",
+    "explanation": "„Miałem nadzieję, że pójdziemy” pomaga nazwać sprawę bez kłótni."
+  },
+  {
+    "id": "h336",
+    "text": "Gdy jesteś zmęczony, możesz wybierać prostsze rzeczy.",
+    "topic": "emocje",
+    "explanation": "Zamiast kończyć trudny projekt, przygotuj na jutro jedną potrzebną część."
+  },
+  {
+    "id": "h337",
+    "text": "Możesz uczyć się we własnym rytmie.",
+    "topic": "swojetempo",
+    "explanation": "Ktoś lubi cały rozdział naraz, a ty możesz zacząć od jednej strony."
+  },
+  {
+    "id": "h338",
+    "text": "Czasem dobrze wybrać prostszą wersję planu.",
+    "topic": "swojetempo",
+    "explanation": "Gdy brakuje ci czasu, krótki spacer wokół bloku nadal daje chwilę na zewnątrz."
+  },
+  {
+    "id": "h339",
+    "text": "Możesz najpierw patrzeć, a dopiero później dołączyć.",
+    "topic": "swojetempo",
+    "explanation": "Przy grze, której nie znasz, obejrzyj jedną rundę, zanim weźmiesz pionek."
+  },
+  {
+    "id": "h340",
+    "text": "Twój odpoczynek może wyglądać inaczej niż odpoczynek kolegi.",
+    "topic": "swojetempo",
+    "explanation": "Jedno z was może chcieć pobiegać, a drugie posiedzieć z książką."
+  },
+  {
+    "id": "h341",
+    "text": "Przyjemne rzeczy nie zawsze trzeba zamieniać w wynik.",
+    "topic": "swojetempo",
+    "explanation": "Możesz jeździć rowerem bez mierzenia czasu ani odległości."
+  },
+  {
+    "id": "h342",
+    "text": "Kiedy coś trwa dłużej, możesz podzielić pracę na dni.",
+    "topic": "swojetempo",
+    "explanation": "Zostaw materiały w jednym miejscu, żeby łatwiej wrócić do modelu."
+  },
+  {
+    "id": "h343",
+    "text": "Jeśli w hałasie trudno ci czytać, możesz poszukać spokojniejszego kąta.",
+    "topic": "swojetempo",
+    "explanation": "Jeśli dziś trudno czytać w świetlicy, spróbuj znaleźć spokojniejszy kąt."
+  },
+  {
+    "id": "h344",
+    "text": "Możesz pracować po swojemu, jeśli umiesz pokazać gotowy efekt.",
+    "topic": "swojetempo",
+    "explanation": "Kolejność tworzenia plakatu może być twoja, nawet gdy wszyscy korzystają z tych samych materiałów."
+  },
+  {
+    "id": "h345",
+    "text": "Niektóre rzeczy przyjemniej robi się z kimś, inne samemu.",
+    "topic": "swojetempo",
+    "explanation": "Możesz zmienić zdanie zależnie od nastroju i tego, co akurat robisz."
+  },
+  {
+    "id": "h346",
+    "text": "Warto mieć chwilę między końcem jednej sprawy a początkiem drugiej.",
+    "topic": "swojetempo",
+    "explanation": "Po powrocie z treningu możesz się napić i przebrać, zanim zaczniesz porządkować torbę."
+  },
+  {
+    "id": "h347",
+    "text": "Jeden dobry ruch może być dziś wystarczającym początkiem.",
+    "topic": "swojetempo",
+    "explanation": "Jeśli nie masz ochoty planować tygodnia, zapisz tylko pierwszą rzecz na jutro."
+  },
+  {
+    "id": "h348",
+    "text": "Możesz zdecydować, kiedy pokazujesz swoją pracę.",
+    "topic": "swojetempo",
+    "explanation": "Rysunek może zostać w szufladzie, dopóki sam nie zechcesz go pokazać."
+  },
+  {
+    "id": "h349",
+    "text": "Możesz wrócić do drobnego hobby po dłuższej przerwie.",
+    "topic": "swojetempo",
+    "explanation": "Klocki, książka czy deskorolka nie wymagają, by pamiętać wszystko od razu."
+  },
+  {
+    "id": "h350",
+    "text": "Spokojne sprawdzanie to też dobry sposób na dojście do odpowiedzi.",
+    "topic": "swojetempo",
+    "explanation": "Przy puzzlach możesz obracać kawałek po kawałku, aż zobaczysz, które brzegi pasują."
+  },
+  {
+    "id": "h351",
+    "text": "Możesz zmienić miejsce pracy, kiedy stare ci nie służy.",
+    "topic": "swojetempo",
+    "explanation": "Przy kuchennym stole może być jaśniej i łatwiej znaleźć potrzebne rzeczy."
+  },
+  {
+    "id": "h352",
+    "text": "Czasem szybciej zrozumiesz rzecz, jeśli przestaniesz się śpieszyć.",
+    "topic": "swojetempo",
+    "explanation": "Przy sklejaniu modelu chwila na przymierzenie części może zaoszczędzić poprawki."
+  },
+  {
+    "id": "h353",
+    "text": "Możesz umówić się na krótki czas próby i dopiero potem zdecydować.",
+    "topic": "swojetempo",
+    "explanation": "Spróbuj nowej zabawy przez jedną rundę. Później sprawdzisz, czy ci pasuje."
+  },
+  {
+    "id": "h354",
+    "text": "Jeśli dziś trudno połączyć się z grupą, możesz zacząć od jednej osoby.",
+    "topic": "swojetempo",
+    "explanation": "Czasem łatwiej się przywitać z kimś znajomym niż wejść od razu w dużą rozmowę."
+  },
+  {
+    "id": "h355",
+    "text": "Twoje ulubione zajęcie może być małe i zwyczajne.",
+    "topic": "swojetempo",
+    "explanation": "Może sprawia ci przyjemność ustawianie figurek albo słuchanie jednego utworu."
+  },
+  {
+    "id": "h356",
+    "text": "Możesz robić nowe rzeczy obok starych ulubionych.",
+    "topic": "swojetempo",
+    "explanation": "Kilka minut na nowy sport nie odbiera ci czasu na lubianą grę planszową."
+  },
+  {
+    "id": "h357",
+    "text": "Zabawę możesz zostawić w połowie, jeśli przestała cię cieszyć.",
+    "topic": "swojetempo",
+    "explanation": "Jeśli książka cię nie wciąga, możesz wybrać inną."
+  },
+  {
+    "id": "h358",
+    "text": "Możesz wejść w nowe miejsce przez coś znajomego.",
+    "topic": "swojetempo",
+    "explanation": "Na nowym boisku zacznij od podania, które znasz z poprzednich gier."
+  },
+  {
+    "id": "h359",
+    "text": "Wolniejsze tempo czasem pozwala dłużej cieszyć się chwilą.",
+    "topic": "swojetempo",
+    "explanation": "W spacerze można wybrać trasę z postojem przy czymś ciekawym."
+  },
+  {
+    "id": "h360",
+    "text": "Możesz zostać przy małej wersji planu, jeśli daje ci radość.",
+    "topic": "swojetempo",
+    "explanation": "Nie każda domowa gra musi zamienić się w turniej całej rodziny."
+  },
+  {
+    "id": "c001",
+    "text": "Miej serce i patrzaj w serce!",
+    "topic": "emocje",
+    "explanation": "Spróbuj pomyśleć, co czuje druga osoba, zanim ocenisz jej zachowanie.",
+    "source": {
+      "author": "Adam Mickiewicz",
+      "title": "Romantyczność",
+      "url": "https://wolnelektury.pl/katalog/lektura/ballady-i-romanse-romantycznosc/",
+      "biography": "https://pl.wikipedia.org/wiki/Adam_Mickiewicz"
+    }
+  },
+  {
+    "id": "c002",
+    "text": "Prawdziwych przyjaciół poznajemy w biedzie.",
+    "topic": "przyjazn",
+    "explanation": "Czasem dopiero w kłopocie widać, kto chce zostać przy tobie i pomóc.",
+    "source": {
+      "author": "Adam Mickiewicz",
+      "title": "Przyjaciele",
+      "url": "https://pl.wikisource.org/wiki/Przyjaciele_(Mickiewicz)",
+      "biography": "https://pl.wikipedia.org/wiki/Adam_Mickiewicz"
+    }
+  },
+  {
+    "id": "c003",
+    "text": "Czy to bajka, czy nie bajka, Myślcie sobie, jak tam chcecie.",
+    "topic": "pomysly",
+    "explanation": "Autorka zostawia czytelnikowi miejsce na własną wyobraźnię, zanim zacznie się opowieść o krasnoludkach.",
+    "source": {
+      "author": "Maria Konopnicka",
+      "title": "O krasnoludkach i sierotce Marysi",
+      "url": "https://wolnelektury.pl/katalog/lektura/o-krasnoludkach-i-sierotce-marysi/",
+      "biography": "https://pl.wikipedia.org/wiki/Maria_Konopnicka"
+    }
+  },
+  {
+    "id": "c004",
+    "text": "Szacunku dla niepowodzeń i łez.",
+    "topic": "wartosc",
+    "explanation": "Kiedy rozlejesz sok i jest ci przykro, zasługujesz na spokojne potraktowanie.",
+    "source": {
+      "author": "Janusz Korczak",
+      "title": "Prawo dziecka do szacunku",
+      "url": "https://wolnelektury.pl/katalog/lektura/prawo-dziecka-szacunku/",
+      "biography": "https://pl.wikipedia.org/wiki/Janusz_Korczak"
+    }
+  },
+  {
+    "id": "c005",
+    "text": "Szacunku dla bieżącej godziny, dla dnia dzisiejszego.",
+    "topic": "swojetempo",
+    "explanation": "To, co teraz robisz i przeżywasz, ma znaczenie także w zwykły dzień.",
+    "source": {
+      "author": "Janusz Korczak",
+      "title": "Prawo dziecka do szacunku",
+      "url": "https://wolnelektury.pl/katalog/lektura/prawo-dziecka-szacunku/",
+      "biography": "https://pl.wikipedia.org/wiki/Janusz_Korczak"
+    }
   }
 ]

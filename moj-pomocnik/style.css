@@ -55,3 +55,18 @@
   padding: 8px 10px;
 }
 #weather-city-search { margin-block: 12px; }
+
+#quote-author { font-weight: 750; margin: -12px 0 12px; }
+#quote-details { margin-bottom: 12px; }
+#quote-details summary {
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+  padding: 8px 0;
+  color: var(--orange);
+  font-size: .9rem;
+  font-weight: 750;
+}
+#quote-details[open] summary { margin-bottom: 4px; }
+#quote-details p { max-width: 46ch; margin-bottom: 6px; color: var(--text); }
+#quote-links a { display: inline-block; font-size: .85rem; padding-block: 4px; }

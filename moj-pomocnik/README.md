@@ -14,15 +14,22 @@ Na iPhonie otwórz adres HTTPS w Safari. Wybierz **Udostępnij → Do ekranu poc
 
 Notatka i miasto zapisują się w profilu w tej przeglądarce. Prognoza jest pobierana na nowo po otwarciu, zmianie miasta i powrocie po ponad 15 minutach w tle. Dostęp offline obejmuje ostatnią poprawną prognozę dla aktualnego miasta i jego dzisiejszej daty, z godziną zapisu. Dane godzinowe pochodzą z [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), a wyniki wyszukiwania miast z [GeoNames](https://www.geonames.org/) przez geokodowanie Open-Meteo. [Bezpłatny endpoint](https://open-meteo.com/en/terms) jest przeznaczony do użytku niekomercyjnego. Zapytania zawierają wpisaną nazwę miasta przy wyszukiwaniu oraz współrzędne wybranego miasta przy prognozie. Rady są obliczane w przeglądarce dla godzin 06:00–10:59 oraz 12:00–17:59 miejscowego czasu miasta.
 
-## Edycja zdań
+## Edycja zdań dnia
 
-Na GitHubie otwórz `moj-pomocnik/data/hasla.json` i wybierz **Edit**. Dopisz obiekt przed zamykającym nawiasem kwadratowym. Dodaj przecinek między sąsiednimi obiektami.
+Edytuj [moj-pomocnik/data/hasla.json](data/hasla.json). To plik publikowany przez GitHub Pages pod ścieżką `/moj-pomocnik/data/hasla.json`. Dodaj obiekt do tablicy przed nawiasem kwadratowym zamykającym plik. Pamiętaj o przecinku między sąsiednimi obiektami.
 
 ```json
-{ "id": "h121", "text": "Dobre podanie może zacząć się od chwili ciszy." }
+{
+  "id": "h361",
+  "text": "Dobre podanie może zacząć się od chwili ciszy.",
+  "topic": "sport",
+  "explanation": "Zanim podasz, popatrz, gdzie kolega będzie mógł odebrać piłkę."
+}
 ```
 
-Użyj nowego identyfikatora dla nowego zdania i zachowaj dotychczasowe identyfikatory przy poprawianiu literówek. Nie powtarzaj tekstów. Każdy profil pamięta identyfikatory wylosowane w bieżącym obiegu. Nowe pozycje dołączają do tego obiegu. Usunięcie zdania wpływa na następne losowania, a już wyświetlone zdanie pozostaje do północy czasu polskiego lub użycia „Pokaż inne”. Jeśli serwer prześle błędny plik, zainstalowana aplikacja użyje ostatniej poprawnej kopii. Po zmianie wystarczy wejść z internetem i odświeżyć stronę.
+Użyj nowego, unikalnego `id` dla nowego zdania i zachowaj dotychczasowe identyfikatory przy poprawianiu literówek. Wpisz prostą nazwę tematu, np. `przyjazn`, `pomoc`, `granice` lub `ciekawosc`. Zachowaj przynajmniej 365 wpisów, unikalne teksty i wyjaśnienie w każdym wpisie. Do zweryfikowanego cytatu możesz dodać obiekt `source` z polami `author` (autor), `title` (tytuł utworu), `url` (adres HTTPS potwierdzający cytat) i opcjonalnie `biography` (osobny adres HTTPS biografii). Podczas cytowania zachowaj brzmienie źródła i sprawdź prawa do użycia.
+
+Aplikacja sprawdza aktualny plik w tle i zapisuje tylko poprawną pulę. Przed pierwszym udanym pobraniem oraz w razie utraty zapisanej kopii używa puli startowej w `data/hasla-start.json`, buforowanej przez service workera. Do zwykłej edycji wystarczy zmienić `hasla.json`. Zdanie już pokazane tego dnia i jego wyjaśnienie pozostają zapisane. Kolejne losowania korzystają z odświeżonej puli i tej samej historii obejrzanych identyfikatorów.
 
 ## Listy i przypomnienia
 

@@ -1,7 +1,7 @@
-const version = 'moj-pomocnik-v8';
+const version = 'moj-pomocnik-v9';
 const shell = ['./', './index.html', './style.css', './app.js', './core.js', './steps.js', './weather.js', './sportscore.js',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
-const json = ['./data/hasla.json', './data/teams.json', './data/nba.json', './data/plk.json'];
+  './data/hasla-start.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
+const json = ['./data/teams.json', './data/nba.json', './data/plk.json'];
 const assets = new Set(shell.map(path => new URL(path, self.location).pathname));
 const datasets = new Set(json.map(path => new URL(path, self.location).pathname));
 
@@ -20,11 +20,6 @@ self.addEventListener('activate', event => {
 });
 
 function validData(path, data) {
-  if (path.endsWith('/hasla.json')) return Array.isArray(data) && data.length &&
-    data.every(item => typeof item?.id === 'string' && item.id.trim() &&
-      typeof item.text === 'string' && item.text.trim()) &&
-    new Set(data.map(item => item.id)).size === data.length &&
-    new Set(data.map(item => item.text.trim())).size === data.length;
   if (path.endsWith('/teams.json')) return Array.isArray(data) && data.length &&
     data.every(team => team?.id && team.name && Array.isArray(team.links));
   return data && Array.isArray(data.games) && data.name && data.source;
@@ -36,7 +31,7 @@ async function networkData(request, path) {
     const response = await fetch(request, { cache: 'no-cache', signal: AbortSignal.timeout(3500) });
     if (response.ok && validData(path, await response.clone().json())) {
       const previous = await cache.match(request);
-      if (previous && !path.endsWith('/hasla.json') && !path.endsWith('/teams.json')) {
+      if (previous && !path.endsWith('/teams.json')) {
         const [oldData, newData] = await Promise.all([previous.clone().json(), response.clone().json()]);
         if (oldData.updatedAt && (!newData.updatedAt || oldData.updatedAt > newData.updatedAt)) return previous;
       }

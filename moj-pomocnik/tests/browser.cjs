@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PSS_PLAYWRIGHT || 'playwright');
+const quoteCount = require('../data/hasla-start.json').length;
 const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/';
 
 (async () => {
@@ -13,6 +14,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('https://sportscore.com/api/**', route => route.abort());
+    await page.route('**/data/hasla.json', route => route.abort());
     await page.goto(origin);
     await page.locator('#quote').waitFor();
     await page.evaluate(async () => {
@@ -22,10 +24,13 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     });
     const quote = () => page.locator('#quote').textContent();
     const initial = await quote();
+    await page.getByText('Co to znaczy? →', {exact:true}).click();
+    assert.ok(await page.locator('#quote-explanation').isVisible());
+    assert.ok((await page.locator('#quote-explanation').textContent()).trim());
     await page.reload();
     assert.equal(await quote(), initial);
     const seen = new Set([await quote()]);
-    for (let index = 1; index < 120; index++) {
+    for (let index = 1; index < quoteCount; index++) {
       await page.getByRole('button', { name: 'Pokaż inne' }).click();
       const current = await quote();
       assert.ok(!seen.has(current));
@@ -72,6 +77,8 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     await context.setOffline(true);
     await page.reload();
     assert.equal(await quote(), firstProfileQuote);
+    await page.getByText('Co to znaczy? →', {exact:true}).click();
+    assert.ok(await page.locator('#quote-explanation').isVisible());
     assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), true);
     await page.getByLabel('Kanapki', { exact: true }).check();
     const trip = page.locator('.list-block').filter({ hasText: 'Plecak na wycieczkę' });
@@ -125,7 +132,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     await testPage.getByRole('link', { name: 'Chicago Bulls', exact: true }).click();
     await testPage.getByRole('heading', { name: 'Chicago Bulls.' }).waitFor();
     await fixture.close();
-    console.log('OK: profil lokalny, niezależne przeglądarki, checklista, 120 zdań, ulubione, offline i mecz po północy w Chromium.');
+    console.log('OK: profil lokalny, niezależne przeglądarki, checklista, pełny cykl zdań, ulubione, offline i mecz po północy w Chromium.');
   } finally {
     await browser.close();
   }

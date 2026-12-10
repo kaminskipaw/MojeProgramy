@@ -44,12 +44,38 @@ async function loadJSON(file, validate, fallback) {
     return validate(data) ? data : fallback;
   } catch { return fallback; }
 }
-const [quotes, teamList, nba, plk] = await Promise.all([
-  loadJSON('hasla.json', validQuotes, []),
+const quotesKey = 'moj-pomocnik-hasla-v1';
+const savedQuotes = readStorage(quotesKey);
+const [initialQuotes, teamList, nba, plk] = await Promise.all([
+  validQuotes(savedQuotes) ? savedQuotes : loadJSON('hasla-start.json', validQuotes, []),
   loadJSON('teams.json', Array.isArray, []),
   loadJSON('nba.json', data => Array.isArray(data?.games), fallbacks.nba),
   loadJSON('plk.json', data => Array.isArray(data?.games), fallbacks.plk)
 ]);
+let quotes = initialQuotes;
+let checkingQuotes = false;
+
+async function refreshQuotes() {
+  if (!navigator.onLine || checkingQuotes) return;
+  checkingQuotes = true;
+  try {
+    const response = await fetch('./data/hasla.json', {
+      cache: 'no-cache', signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) return;
+    const updated = await response.json();
+    if (!validQuotes(updated)) return;
+    const hadQuotes = quotes.length > 0;
+    quotes = updated;
+    if (JSON.stringify(updated) !== JSON.stringify(savedQuotes)) {
+      try { localStorage.setItem(quotesKey, JSON.stringify(updated)); } catch {}
+    }
+    if (!hadQuotes && $('quote') && !profile().hideQuotes) showQuote(warsawDay());
+  } catch {
+    // The last validated copy remains available.
+  } finally { checkingQuotes = false; }
+}
+
 const leagues = { nba, plk };
 const teams = new Map(teamList.map(team => [team.id, team]));
 const feedKey = 'po-swojej-stronie-sportscore-v1';
@@ -260,6 +286,30 @@ function todayChecklist() {
   $('checklist').innerHTML = rows + '<a class="button subtle" href="#ustawienia/listy">Dodaj listę +</a>';
 }
 
+function showQuote(day, another = false) {
+  const state = profile().quote;
+  const previous = state.current;
+  $('quote').textContent = chooseQuote(state, quotes, day, another);
+  // A sentence shown by the older app has a stable text but no metadata snapshot yet.
+  const current = state.current;
+  if (current && !current.explanation) {
+    const match = quotes.find(item => item.id === current.id && item.text === current.text);
+    if (match) state.current = { ...match, day: current.day };
+  }
+  const { explanation, source } = state.current ?? {};
+  $('quote-author').textContent = source?.author ?? '';
+  $('quote-author').hidden = !source?.author;
+  $('quote-details').hidden = !explanation;
+  if (previous !== state.current) $('quote-details').open = false;
+  $('quote-explanation').textContent = explanation ?? '';
+  $('quote-links').innerHTML = source ? [
+    external(source.url, 'Źródło cytatu: ' + source.title),
+    external(source.biography, 'Kim była ta osoba?')
+  ].filter(Boolean).join('<br>') : '';
+  $('next-quote').disabled = quotes.length < 2;
+  save();
+}
+
 function today() {
   main.append($('today').content.cloneNode(true));
   const day = warsawDay();
@@ -268,11 +318,7 @@ function today() {
   $('tomorrow-note').value = current.tomorrowNote ?? '';
   showWeather();
   $('hero').hidden = current.hideQuotes;
-  if (!current.hideQuotes) {
-    $('quote').textContent = chooseQuote(current.quote, quotes, day);
-    $('next-quote').disabled = quotes.length < 2;
-    save();
-  }
+  if (!current.hideQuotes) showQuote(day);
   $('step').textContent = current.hideStep ? '' : smallStepForDay(day);
   $('step-toggle').textContent = current.hideStep ? 'Pokaż mały krok' : 'Ukryj na razie';
   todayChecklist();
@@ -469,7 +515,7 @@ window.addEventListener('hashchange', () => {
   render();
   void refreshSports();
 });
-window.addEventListener('online', () => { connection(); void refreshSports(); void refreshWeather(); });
+window.addEventListener('online', () => { connection(); void refreshSports(); void refreshWeather(); void refreshQuotes(); });
 window.addEventListener('offline', connection);
 let displayedDay = warsawDay();
 function checkDay() {
@@ -491,7 +537,9 @@ document.addEventListener('visibilitychange', () => {
   checkDay();
   void refreshSports();
 });
-window.addEventListener('pageshow', event => { if (event.persisted) void refreshWeather(); });
+window.addEventListener('pageshow', event => {
+  if (event.persisted) { void refreshWeather(); void refreshQuotes(); }
+});
 setInterval(refreshSports, refreshMs);
 setInterval(checkDay, 30000);
 
@@ -558,7 +606,8 @@ main.addEventListener('click', event => {
     return;
   }
   if (button.id === 'next-quote') {
-    $('quote').textContent = chooseQuote(current.quote, quotes, warsawDay(), true);
+    showQuote(warsawDay(), true);
+    return;
   } else if (button.id === 'step-toggle') {
     current.hideStep = !current.hideStep;
     const day = warsawDay();
@@ -674,6 +723,7 @@ main.addEventListener('submit', async event => {
 
 save();
 render();
+void refreshQuotes();
 void refreshWeather();
 void refreshSports();
 if ('serviceWorker' in navigator) {

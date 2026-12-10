@@ -28,15 +28,19 @@
   color: var(--league-accent);
   font-weight: 800;
 }
-.today-extras {
+.weather-panel { margin-bottom: 16px; }
+.dashboard-plan {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 16px;
+  min-width: 0;
+}
+.dashboard > .match { align-self: start; }
+@media (min-width: 851px) {
+  .dashboard-plan { grid-column: span 2; }
 }
 .weather-panel #weather-text { white-space: pre-line; }
 .weather-panel p { margin: 0 0 6px; }
-.today-extras small { color: var(--muted); }
+.weather-panel small, .note-panel small { color: var(--muted); }
 .note-panel textarea {
   width: 100%;
   resize: vertical;

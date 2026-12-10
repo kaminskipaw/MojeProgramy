@@ -7,3 +7,24 @@
 .profile-link{display:flex;align-items:center;gap:8px;min-height:44px;background:#22262a;border:1px solid #474b50}.profile-link #profile-name{display:block;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
 .list-block{margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:8px}.list-picker{border-bottom:1px solid var(--line);padding:10px 0}.list-picker a{color:var(--orange)}#create-list{margin-top:16px}
 .source-action a{display:inline-flex;align-items:center;min-height:44px;background:var(--orange);color:#201411;padding:8px 13px;border-radius:9px;font-weight:780;text-decoration:none}
+
+.game--nba {
+  --league-accent: #9ac6ff;
+  --league-background: #213552;
+}
+.game--plk {
+  --league-accent: #ff9aab;
+  --league-background: #4a2632;
+}
+.game:is(.game--nba, .game--plk) {
+  border-inline-start: 3px solid var(--league-accent);
+  padding-inline-start: 12px;
+}
+.game .league-tag {
+  display: table;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--league-background);
+  color: var(--league-accent);
+  font-weight: 800;
+}

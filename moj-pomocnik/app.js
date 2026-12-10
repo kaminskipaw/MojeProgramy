@@ -154,8 +154,8 @@ function renderGame(game, label = false) {
   const result = game.status === 'final' && Number.isInteger(game.homeScore) &&
     Number.isInteger(game.awayScore) ? ` · ${game.homeScore}:${game.awayScore}` : '';
   const status = ({ postponed: 'Przełożony', cancelled: 'Odwołany', final: 'Zakończony' })[game.status];
-  return `<article class="game">
-    ${label ? `<span class="tag">${escape(leagues[game.league].name)}</span>` : ''}
+  return `<article class="game${label ? ` game--${escape(game.league)}` : ''}">
+    ${label ? `<span class="tag league-tag">${escape(leagues[game.league].name)}</span>` : ''}
     <time datetime="${escape(game.start || game.day)}">${escape(date)} · ${escape(gameTime(game))}</time>
     <p>${clubLink(game.home)} <span aria-hidden="true">–</span> ${clubLink(game.away)}${result}</p>
     ${status ? `<span class="tag">${status}</span>` : ''}

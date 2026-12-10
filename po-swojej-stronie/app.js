@@ -2,6 +2,7 @@ import {
   addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, newList, restoreProfile,
   reminderPayload, shortcutURL, upcomingGames, validQuotes, warsawDay
 } from './core.js';
+import { fetchTeamGames, mergeGames, refreshMs, sportSlug } from './sportscore.js';
 
 const key = 'po-swojej-stronie-profil-v2';
 const main = document.querySelector('#main');
@@ -57,8 +58,74 @@ const [quotes, teamList, nba, plk] = await Promise.all([
   loadJSON('plk.json', data => Array.isArray(data?.games), fallbacks.plk)
 ]);
 const leagues = { nba, plk };
-const games = [...nba.games, ...plk.games];
 const teams = new Map(teamList.map(team => [team.id, team]));
+const feedKey = 'po-swojej-stronie-sportscore-v1';
+const sportIds = new Map(teamList.map(team => [sportSlug(team), team.id]).filter(([slug]) => slug));
+const savedFeed = readStorage(feedKey);
+const feed = Object.fromEntries(Object.entries(savedFeed || {}).filter(([, value]) =>
+  Array.isArray(value?.games) && Number.isFinite(value?.fetchedAt) &&
+  Number.isFinite(Date.parse(value?.updatedAt))));
+const refreshes = new Map();
+const attempts = new Map();
+function scheduleGames() {
+  const games = new Map();
+  for (const game of [...nba.games, ...plk.games]) games.set(
+    [game.league, game.home, game.away, game.start || game.day].join(':'), game);
+  for (const game of mergeGames(Object.values(feed))) {
+    const previous = games.get(game.id);
+    if (previous?.status === 'final' && !Number.isInteger(game.homeScore)) continue;
+    games.set(game.id, game);
+  }
+  return [...games.values()];
+}
+function feedStatus(league) {
+  const related = teamList.filter(team => team.league === league.league && sportSlug(team));
+  const available = related.map(team => feed[team.id]).filter(Boolean);
+  const updatedAt = available.map(record => record.updatedAt).sort().at(-1) || league.updatedAt;
+  const stale = available.length && available.every(record => Date.now() - record.fetchedAt >= refreshMs);
+  return { available: available.length, total: related.length, updatedAt, stale };
+}
+async function refreshSports() {
+  if (!navigator.onLine || document.hidden) return;
+  const hash = location.hash;
+  const matchesPage = hash === '#mecze';
+  const clubRoute = hash.startsWith('#druzyny/') ? hash.split('/')[1] : '';
+  const onlyTeam = clubRoute ? teams.get(clubRoute) : undefined;
+  const { league: targetLeague, favorites: onlyFavorites } = profile().filters;
+  const ids = matchesPage
+    ? teamList.filter(team => (targetLeague === 'all' || team.league === targetLeague) &&
+        (!onlyFavorites || profile().favorites.includes(team.id))).map(team => team.id)
+    : onlyTeam ? [onlyTeam.id] : (!hash || hash === '#dzisiaj') ? profile().favorites : [];
+  const wanted = [...new Set(ids)].map(id => teams.get(id)).filter(team =>
+    team && sportSlug(team) && Date.now() - (feed[team.id]?.fetchedAt || 0) >= refreshMs &&
+    Date.now() - (attempts.get(team.id) || 0) > refreshMs && !refreshes.has(team.id));
+  if (!wanted.length || refreshes.size) return;
+  const redraw = () => {
+    if (location.hash !== hash) return;
+    const focusID = document.activeElement?.closest('.filters') && document.activeElement.id;
+    render();
+    if (focusID) $(focusID)?.focus({ preventScroll: true });
+  };
+  const drain = async () => {
+    while (wanted.length && location.hash === hash) {
+      const team = wanted.shift();
+      attempts.set(team.id, Date.now());
+      const job = fetchTeamGames(team, sportIds).then(bundle => {
+        feed[team.id] = bundle;
+        try { localStorage.setItem(feedKey, JSON.stringify(feed)); } catch {}
+      }).catch(() => {}).finally(() => refreshes.delete(team.id));
+      refreshes.set(team.id, job);
+      await job;
+      if (wanted.length) await new Promise(resolve => setTimeout(resolve, 250));
+    }
+  };
+  const jobs = Array.from({ length: Math.min(wanted.length, 4) }, drain);
+  redraw();
+  await Promise.all(jobs);
+  redraw();
+  if (location.hash !== hash || (matchesPage && (profile().filters.league !== targetLeague || profile().filters.favorites !== onlyFavorites)))
+    void refreshSports();
+}
 
 function connection() {
   $('connection').textContent = storageOkay
@@ -121,10 +188,10 @@ function today() {
   $('step').textContent = current.hideStep ? '' : steps[Math.floor(Date.parse(day) / 86400000) % steps.length];
   $('step-toggle').textContent = current.hideStep ? 'Pokaż mały krok' : 'Ukryj na razie';
   todayChecklist();
-  const upcoming = filterGames(upcomingGames(games), { onlyFavorites: true, favorites: current.favorites })[0];
+  const upcoming = filterGames(upcomingGames(scheduleGames()), { onlyFavorites: true, favorites: current.favorites })[0];
   const favoriteLeagues = [...new Set(current.favorites.map(id => teams.get(id)?.league).filter(Boolean))];
   $('upcoming').innerHTML = upcoming ? renderGame(upcoming, true) :
-    current.favorites.length ? `<p>${favoriteLeagues.some(id => !leagues[id].updatedAt) ?
+    current.favorites.length ? `<p>${favoriteLeagues.some(id => !feedStatus(leagues[id]).updatedAt) ?
       'Sprawdź oficjalny terminarz swojej drużyny.' : 'Brak nadchodzącego meczu w zapisanych danych.'}</p>
       ${favoriteLeagues.map(id => `<p>${leagueLink(leagues[id])}</p>`).join('')}` :
     `<p>Dodaj drużynę do ulubionych, żeby mieć jej terminarz pod ręką.</p>
@@ -136,15 +203,14 @@ function matches() {
   const current = profile();
   const filters = current.filters;
   const from = warsawDay();
-  const available = Object.values(leagues).filter(league => league.updatedAt);
   const recent = filters.period === 'recent';
   const until = addDays(from, filters.period === 'week' ? 7 : 1);
-  const items = filterGames(games, { from: recent ? addDays(from, -6) : from, until,
+  const items = filterGames(scheduleGames(), { from: recent ? addDays(from, -6) : from, until,
     league: filters.league, favorites: current.favorites, onlyFavorites: filters.favorites })
     .filter(game => !recent || game.status === 'final');
   if (recent) items.reverse();
-  const visible = Object.values(leagues).filter(league => !available.length || filters.league === 'all' || filters.league === league.league);
-  main.innerHTML = title('Mecze', 'Terminarze i wyniki') + (available.length ? `
+  const visible = Object.values(leagues).filter(league => filters.league === 'all' || filters.league === league.league);
+  main.innerHTML = title('Mecze', 'Terminarze i wyniki') + `
     <div class="filters">
       <label>Zakres <select id="period">
         <option value="today" ${selected('today', filters.period)}>Dziś</option>
@@ -157,16 +223,22 @@ function matches() {
     </div>
     ${items.length ? `<section class="panel">${items.map(game => renderGame(game, true)).join('')}</section>` :
       `<p class="notice">${filters.favorites && !current.favorites.length ?
-        'Dodaj ulubioną drużynę na ekranie Drużyny.' : 'Brak meczów spełniających filtry w zapisanych danych.'}</p>`}` :
-    '<p>Wybierz ligę, aby otworzyć jej terminarz i sprawdzić wyniki.</p>') + `
-    <div class="grid settings-grid">${visible.map(league => `<section class="panel">
-      <h2>${escape(league.name)}</h2><p>${escape(league.season ? 'Sezon ' + league.season : '')}</p>
-      <p>${escape(league.updatedAt ? 'Ostatnia udana aktualizacja: ' +
-        new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Warsaw' }).format(new Date(league.updatedAt)) :
-        'Ostatnia udana aktualizacja: brak.')}</p>
-      ${league.providerURL ? `<p>Dane: ${external(league.providerURL, league.provider)}</p>` : ''}
-      <p class="source-action">${leagueLink(league, 'Otwórz terminarz i wyniki')}</p>
-      ${league.league === 'nba' ? `<p>${nbaCalendar()}</p>` : ''}</section>`).join('')}</div>`;
+        'Dodaj ulubioną drużynę na ekranie Drużyny.' : refreshes.size ? 'Pobieram mecze…' :
+        visible.every(league => !feedStatus(league).updatedAt) ? 'Brak zapisanych meczów. Możesz otworzyć oficjalne terminarze poniżej.' :
+        'W pobranych danych brak meczów dla tych filtrów.'}</p>`}
+    <div class="grid settings-grid">${visible.map(league => {
+      const status = feedStatus(league);
+      return `<section class="panel"><h2>${escape(league.name)}</h2>
+      <p>${escape(league.season ? 'Sezon ' + league.season : '')}</p>
+      ${status.updatedAt ? `<p>Ostatnie dane: ${new Intl.DateTimeFormat('pl-PL', {
+        dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Warsaw'
+      }).format(new Date(status.updatedAt))}.
+      ${status.stale || !navigator.onLine ? ' Wyświetlam dane zapisane wcześniej.' : ''}
+      ${status.available && status.available < status.total ? ` Dane dla ${status.available}/${status.total} drużyn.` : ''}</p>` : ''}
+      ${league.providerURL ? `<p>Dane dodatkowe: ${external(league.providerURL, league.provider)}</p>` : ''}
+      <p class="source-action">${leagueLink(league, 'Otwórz oficjalny terminarz')}</p>
+      ${league.league === 'nba' ? `<p>${nbaCalendar()}</p>` : ''}</section>`;
+    }).join('')}</div>`;
 }
 
 function favoriteButton(team) {
@@ -189,7 +261,7 @@ function club(id) {
     return;
   }
   const league = leagues[team.league];
-  const next = filterGames(upcomingGames(games), { team: team.id }).slice(0, 5);
+  const next = filterGames(upcomingGames(scheduleGames()), { team: team.id }).slice(0, 5);
   main.innerHTML = `<a class="text-btn" href="#druzyny">← Wszystkie drużyny</a>` +
     title(team.name, `${league.name} · ${team.city}`) + `<div class="row">${favoriteButton(team)} <span>Ulubiona drużyna</span></div>
     <section class="panel details"><h2>Krótka historia</h2><p>${escape(team.history || 'Brak potwierdzonej historii.')}</p>
@@ -282,8 +354,9 @@ function render() {
 window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
   render();
+  void refreshSports();
 });
-window.addEventListener('online', connection);
+window.addEventListener('online', () => { connection(); void refreshSports(); });
 window.addEventListener('offline', connection);
 let displayedDay = warsawDay();
 function checkDay() {
@@ -292,7 +365,8 @@ function checkDay() {
   displayedDay = day;
   if (!location.hash || location.hash === '#dzisiaj' || location.hash === '#mecze') render();
 }
-document.addEventListener('visibilitychange', checkDay);
+document.addEventListener('visibilitychange', () => { checkDay(); void refreshSports(); });
+setInterval(refreshSports, refreshMs);
 setInterval(checkDay, 30000);
 
 main.addEventListener('change', event => {
@@ -311,6 +385,7 @@ main.addEventListener('change', event => {
   if (['period', 'league', 'only-favorites'].includes(target.id)) {
     matches();
     $(target.id).focus();
+    if (target.id !== 'period') void refreshSports();
   }
 });
 
@@ -413,6 +488,7 @@ main.addEventListener('submit', async event => {
 
 save();
 render();
+void refreshSports();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {
     $('connection').textContent = 'Instalacja offline jest niedostępna.';

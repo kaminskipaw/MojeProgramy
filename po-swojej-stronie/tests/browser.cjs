@@ -12,6 +12,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    await page.route('https://sportscore.com/api/**', route => route.abort());
     await page.goto(origin);
     await page.locator('#quote').waitFor();
     await page.evaluate(async () => {
@@ -79,9 +80,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     assert.equal(await page.getByLabel('Nazwa listy w Przypomnieniach').inputValue(), 'Wycieczki');
     assert.equal(await page.getByText('Tryb offline', { exact: true }).count(), 1);
     await page.getByRole('link', { name: 'Mecze', exact: true }).click();
-    const updates = page.getByText('Ostatnia udana aktualizacja: brak.', { exact: true });
-    await updates.first().waitFor();
-    assert.equal(await updates.count(), 2);
+    await page.getByRole('link', { name: /Otwórz oficjalny terminarz · PGE Basket Liga/ }).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
     assert.deepEqual(errors, []);
     await context.close();
@@ -89,14 +88,18 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     const fixture = await browser.newContext({ serviceWorkers: 'block' });
     const testPage = await fixture.newPage();
     await testPage.clock.setFixedTime(new Date('2026-12-10T22:45:00Z'));
-    const match = {
-      id: 'test', league: 'nba', home: 'nba-bulls', away: 'nba-knicks',
-      day: '2026-12-11', start: '2026-12-10T23:30:00Z', status: 'scheduled'
-    };
-    await testPage.route('**/data/nba.json', route => route.fulfill({ json: {
-      league: 'nba', name: 'NBA', source: 'https://www.nba.com/schedule',
-      season: '2026/27', updatedAt: '2026-12-10T22:00:00Z', games: [match]
-    }}));
+    await testPage.route('https://sportscore.com/api/widget/team/**', route => {
+      const slug = new URL(route.request().url()).searchParams.get('slug');
+      const nba = { competition_slug: 'national-basketball-association',
+        home_slug: 'chicago-bulls', away_slug: 'new-york-knicks',
+        time: '2026-12-10T23:30:00+00:00', status: 'upcoming' };
+      const plk = { competition_slug: 'polska-liga-koszykowk',
+        home_slug: 'wikana-start-sa-lublin', away_slug: 'slask-wroclaw',
+        time: '2026-12-06T11:30:00+00:00', status: 'finished', home_score: '100', away_score: '95' };
+      const matches = [nba, plk].filter(row => [row.home_slug, row.away_slug].includes(slug));
+      return route.fulfill({ json: { team: { slug }, matches, updated: '2026-12-10T22:40:00Z' },
+        headers: { 'Access-Control-Allow-Origin': '*' } });
+    });
     await testPage.goto(origin);
     await testPage.getByLabel('Buty', { exact: true }).waitFor();
     assert.equal(await testPage.locator('#profile-name').textContent(), 'Mój profil');
@@ -107,6 +110,10 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     assert.equal(await testPage.locator('.game').count(), 0);
     await testPage.locator('#period').selectOption('week');
     assert.match(await testPage.locator('.game').textContent(), /piątek, 11 grudnia · 00:30/);
+    await testPage.locator('#period').selectOption('recent');
+    assert.match(await testPage.locator('.game').textContent(), /PGE Start Lublin.*100:95/s);
+    await testPage.locator('#period').selectOption('week');
+    await testPage.getByRole('link', { name: 'Powered by SportScore' }).waitFor();
     await testPage.getByRole('link', { name: 'Chicago Bulls', exact: true }).click();
     await testPage.getByRole('heading', { name: 'Chicago Bulls.' }).waitFor();
     await fixture.close();

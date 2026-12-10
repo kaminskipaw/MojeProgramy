@@ -1,5 +1,5 @@
-const version = 'po-swojej-stronie-v3';
-const shell = ['./', './index.html', './style.css', './app.js', './core.js',
+const version = 'po-swojej-stronie-v4';
+const shell = ['./', './index.html', './style.css', './app.js', './core.js', './sportscore.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
 const json = ['./data/hasla.json', './data/teams.json', './data/nba.json', './data/plk.json'];
 const assets = new Set(shell.map(path => new URL(path, self.location).pathname));

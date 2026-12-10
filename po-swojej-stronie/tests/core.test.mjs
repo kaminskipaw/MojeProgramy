@@ -89,3 +89,30 @@ test('import zapisuje sprawdzone dane, a przy awarii zachowuje ostatni udany pli
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test('SportScore: czas polski, ukończone spotkania, filtr ligi i brak powtórek', async () => {
+  const { convertGames, fetchTeamGames, mergeGames, sportSlug } = await import('../sportscore.js');
+  const ids = new Map([['wikana-start-sa-lublin', 'plk-22'], ['slask-wroclaw', 'plk-110']]);
+  const game = { home_slug:'wikana-start-sa-lublin', away_slug:'slask-wroclaw',
+    time:'2026-12-10T23:30:00+00:00', competition_slug:'polska-liga-koszykowk',
+    home_score:'100', away_score:95, status:'finished' };
+  const games = convertGames([game, { ...game, competition_slug:'friendly' },
+    { ...game, time:'2026-12-10T23:30:00' }], 'plk', ids);
+  assert.equal(games.length, 1);
+  assert.equal(games[0].day, '2026-12-11');
+  assert.equal(games[0].status, 'final');
+  assert.deepEqual([games[0].homeScore, games[0].awayScore], [100, 95]);
+  const earlier = { updatedAt:'2026-12-10T10:00:00Z', games };
+  const later = { updatedAt:'2026-12-10T11:00:00Z', games: [{ ...games[0], status:'scheduled' }] };
+  assert.deepEqual(mergeGames([later, earlier]), games);
+  const team = { league:'plk', id:'plk-22' };
+  assert.equal(sportSlug(team), 'wikana-start-sa-lublin');
+  const result = await fetchTeamGames(team, ids, async (url, opts) => {
+    assert.equal(url.searchParams.get('slug'), 'wikana-start-sa-lublin');
+    assert.equal(opts.credentials, 'omit');
+    return Response.json({ team:{slug:'wikana-start-sa-lublin'},matches:[game] });
+  });
+  assert.deepEqual(result.games, games);
+  await assert.rejects(() => fetchTeamGames(team, ids, async () =>
+    new Response('temporary network failure',{status:503})));
+});

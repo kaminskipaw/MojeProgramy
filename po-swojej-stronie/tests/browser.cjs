@@ -9,6 +9,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
   });
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/Warsaw' });
+    await context.route('https://sportscore.com/**', route => route.abort());
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -35,11 +36,22 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     assert.notEqual(await quote(), last);
     const firstProfileQuote = await quote();
     await page.getByLabel('Buty', { exact: true }).check();
-    await page.getByRole('link', { name: 'Edytuj listę' }).click();
+    await page.getByRole('link', { name: 'Zarządzaj listami' }).click();
     await page.getByLabel('Nowa pozycja').fill('Ręcznik');
     await page.getByRole('button', { name: 'Zapisz listę' }).click();
     await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
     await page.getByLabel('Ręcznik', { exact: true }).waitFor();
+    await page.getByRole('link', { name: 'Zarządzaj listami' }).click();
+    await page.locator('#add-list input').fill('Szkoła');
+    await page.getByRole('button', { name: 'Dodaj listę' }).click();
+    await page.getByLabel('Nowa pozycja').fill('Zgoda');
+    await page.getByRole('button', { name: 'Zapisz listę' }).click();
+    await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
+    await page.getByLabel('Zgoda', { exact: true }).check();
+    await page.reload();
+    assert.equal(await page.getByLabel('Zgoda', { exact: true }).isChecked(), true);
+    await page.locator('#active-list').selectOption({ label: 'Torba na trening' });
+    assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), true);
     await page.getByRole('link', { name: 'Ustawienia profilu' }).click();
     await page.getByLabel('Pseudonim').fill('Orbit');
     await page.getByRole('button', { name: 'Zapisz pseudonim' }).click();
@@ -65,14 +77,14 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), true);
     assert.equal(await page.getByText('Tryb offline', { exact: true }).count(), 1);
     await page.getByRole('link', { name: 'Mecze', exact: true }).click();
-    const updates = page.getByText('Ostatnia udana aktualizacja: brak.', { exact: true });
-    await updates.first().waitFor();
-    assert.equal(await updates.count(), 2);
+    await page.getByText('Nie udało się jeszcze pobrać terminarza.', { exact: false }).waitFor();
+    assert.equal(await page.getByRole('link', { name: 'Powered by SportScore' }).count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
     assert.deepEqual(errors, []);
     await context.close();
 
     const fixture = await browser.newContext({ serviceWorkers: 'block' });
+    await fixture.route('https://sportscore.com/**', route => route.abort());
     const testPage = await fixture.newPage();
     await testPage.clock.setFixedTime(new Date('2026-12-10T22:45:00Z'));
     const match = {

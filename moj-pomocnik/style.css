@@ -34,7 +34,7 @@
   gap: 12px;
   margin-bottom: 16px;
 }
-.weather-panel h2 .tag { margin: 0 0 0 5px; font-size: .85rem; }
+.weather-panel #weather-text { white-space: pre-line; }
 .weather-panel p { margin: 0 0 6px; }
 .today-extras small { color: var(--muted); }
 .note-panel textarea {

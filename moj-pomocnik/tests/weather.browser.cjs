@@ -39,10 +39,10 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     await page.goto(origin);
     await page.getByText('Sprawdzam pogodę…', { exact: true }).waitFor();
     await page.getByRole('link', { name: 'Przypomnij mi' }).waitFor();
-    const note = page.getByRole('textbox', { name: 'Notatka na jutro' });
+    const note = page.getByRole('textbox', { name: 'Moja notatka' });
     await note.fill('Weź strój na WF');
     releaseFirst();
-    await page.getByText(/Rano 3°C.*możliwy deszcz.*silny wiatr/).waitFor();
+    await page.getByText(/Rano: 3°C.*możliwy deszcz.*silny wiatr/s).waitFor();
     assert.equal(requests.length, 1);
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
@@ -51,8 +51,8 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     });
 
     await page.reload();
-    await page.getByText(/Rano 3°C/).waitFor();
-    await page.getByText(/^Aktualizacja:/).waitFor();
+    await page.getByText(/Rano: 3°C/).waitFor();
+    await page.getByText(/^Dane pobrano o/).waitFor();
     assert.equal(await note.inputValue(), 'Weź strój na WF');
     assert.equal(requests.length, 2);
     await page.getByRole('link', { name: 'Ustawienia profilu' }).click();
@@ -61,7 +61,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     await page.getByRole('button', { name: 'Nowa Wieś, Lubelskie, Polska' }).waitFor();
     await page.getByRole('button', { name: 'Nowa Wieś, Mazowieckie, Polska' }).click();
     await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
-    await page.getByText(/Rano 15°C/).waitFor();
+    await page.getByText(/Rano: 15°C/).waitFor();
     assert.equal(requests.length, 3);
     assert.equal(requests[2].latitude, '52');
     assert.ok(requests.every(params => Object.keys(params).length === 5));
@@ -74,11 +74,14 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     await page.clock.setFixedTime(new Date('2026-12-10T10:16:00Z'));
     fail = true;
     await toggleHidden(false);
-    await page.getByText(/^Zapisana prognoza z dziś/).waitFor();
+    await page.getByText(/^Zapisana prognoza na dziś/).waitFor();
     assert.equal(requests.length, 4);
+    await page.clock.setFixedTime(new Date('2026-12-10T22:15:00Z'));
+    assert.equal(await page.locator('#weather-city').textContent(), 'Nowa Wieś · czwartek, 10 grudnia');
+    assert.match(await page.locator('#weather-text').textContent(), /^Rano:.*\nPo południu:/);
     await context.setOffline(true);
     await page.reload();
-    await page.getByText(/^Zapisana prognoza z dziś/).waitFor();
+    await page.getByText(/^Zapisana prognoza na dziś/).waitFor();
     assert.equal(await note.inputValue(), 'Weź strój na WF');
     await page.clock.setFixedTime(new Date('2026-12-11T10:16:00Z'));
     await page.reload();

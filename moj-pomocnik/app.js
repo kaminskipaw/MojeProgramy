@@ -174,7 +174,7 @@ function showWeather() {
   const city = weatherCity();
   const day = weatherDay(city.timezone);
   const forecast = weatherCache?.cityId === city.id && weatherCache.day === day ? weatherCache : null;
-  $('weather-city').textContent = city.name;
+  $('weather-city').textContent = `${city.name} · ${localDateLabel(day)}`;
   text.textContent = forecast?.text ?? (weatherLoading ? 'Sprawdzam pogodę…' : 'Pogoda chwilowo niedostępna');
   const timestamp = $('weather-time');
   timestamp.hidden = !forecast;
@@ -182,7 +182,7 @@ function showWeather() {
     const time = new Intl.DateTimeFormat('pl-PL', {
       hour: '2-digit', minute: '2-digit', timeZone: city.timezone
     }).format(new Date(forecast.updatedAt));
-    timestamp.textContent = weatherFresh ? `Aktualizacja: ${time}` : `Zapisana prognoza z dziś · ${time}`;
+    timestamp.textContent = weatherFresh ? `Dane pobrano o ${time}` : `Zapisana prognoza na dziś · pobrana o ${time}`;
   }
 }
 

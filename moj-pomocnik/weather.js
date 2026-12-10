@@ -64,7 +64,7 @@ export function summarizeWeather(hourly, day) {
   const describe = ({ low, high, precipitation, windy }) => {
     const start = temperature(low);
     const end = temperature(high);
-    return [start === end ? start : start + ' do ' + end, precipitation, windy ? 'silny wiatr' : '']
+    return [start === end ? start : 'od ' + Math.round(low) + ' do ' + end, precipitation, windy ? 'silny wiatr' : '']
       .filter(Boolean).join(', ');
   };
   const warm = Math.min(morning.low, afternoon.low);
@@ -76,7 +76,7 @@ export function summarizeWeather(hourly, day) {
       windy ? 'wiatrówkę' : warm <= 20 ? 'bluzę na rano' : 'lekkie ubranie';
   const extra = snow ? (warm <= 2 ? 'ciepłe, nieprzemakalne buty i rękawiczki' : 'nieprzemakalne buty') :
     wet ? (windy ? 'coś z kapturem' : 'coś z kapturem lub parasol') : '';
-  return `Rano ${describe(morning)}, po południu ${describe(afternoon)}. Załóż ${jacket}${extra ? ' i weź ' + extra : ''}.`;
+  return `Rano: ${describe(morning)}.\nPo południu: ${describe(afternoon)}.\nZałóż ${jacket}${extra ? ' i weź ' + extra : ''}.`;
 }
 
 export async function fetchWeather(city, controller) {

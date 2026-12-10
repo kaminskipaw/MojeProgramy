@@ -1,5 +1,7 @@
 # Po swojej stronie
 
+[▶ Uruchom aplikację](https://programy.kaminskipawel.pl/po-swojej-stronie/)
+
 Polska aplikacja PWA z jednym lokalnym profilem w każdej przeglądarce. Działa na statycznym hostingu HTTPS. Nie potrzebuje kont, API AI, analityki ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profil. Profile w różnych przeglądarkach i na różnych urządzeniach są niezależne. Po aktualizacji z poprzedniej wersji aplikacja przenosi ostatnio używany profil razem z jego historią, listą i ulubionymi. Stary zapis obu profili pozostaje w przeglądarce.
 
 ## Uruchomienie lokalne i iPhone

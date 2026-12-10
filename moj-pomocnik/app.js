@@ -320,7 +320,7 @@ function settings(focusPanel, listId) {
         <label>Treść<input name="title" required maxlength="120" value="${escape(list.reminder.title || list.title)}"></label>
         <label>Termin (czas urządzenia)<input name="due" type="datetime-local" value="${escape(list.reminder.due)}" required></label>
         <label>Nazwa listy w Przypomnieniach<input name="list" maxlength="80" value="${escape(list.reminder.target)}" placeholder="np. Treningi"></label>
-        <label>Nazwa zainstalowanego skrótu<input name="shortcut" maxlength="80" value="${escape(current.shortcut)}" placeholder="np. Moja aplikacja"></label>
+        <label>Nazwa zainstalowanego skrótu<input name="shortcut" maxlength="80" value="${escape(current.shortcut)}" placeholder="np. Mój pomocnik"></label>
         <div class="row"><button name="action" value="open" class="button">Uruchom Skrót</button>
         <button name="action" value="copy" class="button subtle" formnovalidate>Kopiuj treść</button>
         <button name="action" value="save" class="button subtle" formnovalidate>Zapisz ustawienia</button></div>
@@ -328,7 +328,7 @@ function settings(focusPanel, listId) {
         <label id="manual-copy" hidden>Treść do ręcznego skopiowania<input readonly></label>
       </form>
       <details id="shortcut-guide"><summary>Jak ustawić Skrót Apple</summary>
-      <ol><li>Na iPhonie otwórz Skróty i utwórz skrót, np. „Moja aplikacja”.</li>
+      <ol><li>Na iPhonie otwórz Skróty i utwórz skrót, np. „Mój pomocnik”.</li>
       <li>Użyj akcji pobrania słownika z wejścia skrótu. Odczytaj pola <code>title</code>, <code>due</code> i <code>list</code>.</li>
       <li>Zamień <code>due</code> na datę. W akcji dodania przypomnienia ustaw tytuł i termin. Wybierz listę prywatną lub wspólną, lub zapytaj o listę podczas uruchomienia.</li>
       <li>Wpisz dokładną nazwę skrótu powyżej. Jeśli iPhone nie otworzy skrótu, użyj „Kopiuj treść”.</li></ol></details>

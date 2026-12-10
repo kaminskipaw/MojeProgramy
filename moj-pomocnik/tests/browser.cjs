@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.PSS_PLAYWRIGHT || 'playwright');
-const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stronie/';
+const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/';
 
 (async () => {
   const browser = await chromium.launch({

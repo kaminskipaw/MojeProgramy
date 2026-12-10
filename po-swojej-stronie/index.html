@@ -1,37 +1,13 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111315">
-<meta name="description" content="Twój rytm, twój dzień. Polski planer i koszykówka w jednej aplikacji.">
-<title>Moja aplikacja</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-<link rel="icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mój pomocnik</title>
+<link rel="canonical" href="../moj-pomocnik/">
+<script>
+  location.replace('../moj-pomocnik/' + location.search + location.hash);
+</script>
 </head>
-<body>
-<header class="top"><div class="top-inner">
-<a class="brand" href="#dzisiaj"><span class="brand-ball" aria-hidden="true"><img src="./icons/icon-192.png" alt=""></span><span>MOJA<br>APLIKACJA<span class="dot">.</span></span></a>
-<nav aria-label="Główna nawigacja">
-<a href="#dzisiaj" data-page="dzisiaj">Dzisiaj</a><a href="#mecze" data-page="mecze">Mecze</a><a href="#druzyny" data-page="druzyny">Drużyny</a>
-</nav>
-<div class="account"><a class="settings profile-link" href="#ustawienia" aria-label="Ustawienia profilu"><span id="profile-name">Mój profil</span><span aria-hidden="true">⚙︎</span></a></div>
-</div></header>
-<main id="main"></main>
-<footer><span>MOJA APLIKACJA<span class="dot">.</span></span><a href="#ustawienia">Ustawienia i instalacja</a><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a><span id="connection"></span></footer>
-<template id="today">
-<div class="intro"><div class="eyebrow"><span class="live-dot"></span> <span id="today-date"></span></div><h1>Dzisiaj<span class="dot">.</span></h1></div>
-<section class="hero" id="hero" aria-labelledby="quote-label">
-<div class="hero-content"><div class="eyebrow accent" id="quote-label"><span class="quote-mark" aria-hidden="true">“</span> ZDANIE DNIA</div>
-<blockquote id="quote" aria-live="polite"></blockquote>
-<button id="next-quote" class="button subtle">↻ <span>Pokaż inne</span></button></div>
-</section>
-<div class="dashboard">
-<section class="panel step"><span class="tile-icon step-icon" aria-hidden="true"></span><h2>Mały krok</h2><p id="step"></p><button class="text-btn" id="step-toggle"></button></section>
-<section class="panel checklist"><span class="tile-icon" aria-hidden="true">✓</span><div id="checklist"></div></section>
-<section class="panel match"><span class="tile-icon" aria-hidden="true">◷</span><h2>Najbliższy mecz</h2><div id="upcoming"></div></section>
-</div>
-</template>
-</body></html>
+<body><p><a href="../moj-pomocnik/">Otwórz Mój pomocnik</a></p></body>
+</html>

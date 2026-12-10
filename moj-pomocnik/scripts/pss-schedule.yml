@@ -1,4 +1,4 @@
-name: Moja aplikacja - terminarze
+name: Mój pomocnik - terminarze
 
 on:
   workflow_dispatch:
@@ -28,14 +28,14 @@ jobs:
           PSS_NBA_API_KEY: ${{ secrets.PSS_NBA_API_KEY }}
           PSS_NBA_FEED_URL: ${{ vars.PSS_NBA_FEED_URL }}
           PSS_PLK_FEED_URL: ${{ vars.PSS_PLK_FEED_URL }}
-        run: node po-swojej-stronie/scripts/refresh-schedule.mjs
+        run: node moj-pomocnik/scripts/refresh-schedule.mjs
       - name: Zapisz wyłącznie udane aktualizacje
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- po-swojej-stronie/data/nba.json po-swojej-stronie/data/plk.json
+          git add -- moj-pomocnik/data/nba.json moj-pomocnik/data/plk.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Odśwież terminarze Moja aplikacja'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Odśwież terminarze Mój pomocnik'
           git push
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
       - name: Zgłoś błąd pobierania

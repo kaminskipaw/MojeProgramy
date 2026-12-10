@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, mkdtemp, cp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import {
+  addDays, chooseQuote, filterGames, gameDay, gameTime, newProfile,
+  reminderPayload, shortcutURL, validQuotes, warsawDay
+} from '../core.js';
+
+const pool = JSON.parse(await readFile(new URL('../data/hasla.json', import.meta.url), 'utf8'));
+test('120 unikalnych zdań, bez powtórki w puli i na styku cykli', () => {
+  assert.ok(pool.length >= 120 && validQuotes(pool));
+  const state = {};
+  const pick = () => chooseQuote(state, pool, '2026-12-10', true, () => 0.99999);
+  const seen = new Set(Array.from({ length: pool.length }, pick));
+  assert.equal(seen.size, pool.length);
+  assert.notEqual(pick(), [...seen].at(-1));
+});
+
+test('historia osobna, stabilny dzień i zmodyfikowana pula', () => {
+  let profiles = [newProfile(0), newProfile(1)];
+  const day = '2026-12-10';
+  chooseQuote(profiles[0].quote, pool, day, false, () => 0);
+  chooseQuote(profiles[1].quote, pool, day, false, () => .5);
+  profiles[0].shortlist.items[0].done = true;
+  profiles = JSON.parse(JSON.stringify(profiles));
+  const changed = [...pool.slice(1).reverse(), { id: 'later', text: 'Nowe zdanie.' }];
+  assert.equal(chooseQuote(profiles[0].quote, changed, day), pool[0].text);
+  assert.equal(chooseQuote(profiles[1].quote, changed, day), pool[60].text);
+  assert.equal(profiles[1].shortlist.items[0].done, false);
+  assert.equal(chooseQuote(profiles[0].quote, [...pool, ...changed.slice(-1)], addDays(day, 1), false, () => 0), pool[1].text);
+  assert.deepEqual(profiles[1].quote.used, [pool[60].id]);
+});
+
+test('mecz NBA przechodzi na następny dzień w Polsce, latem i zimą', () => {
+  const match = { league: 'nba', home: 'nba-bulls', away: 'nba-knicks', start: '2026-12-10T23:30:00Z' };
+  const unknown = { ...match, start: null, day: '2026-12-11' };
+  assert.equal(gameDay(match), '2026-12-11');
+  assert.equal(gameTime(match), '00:30');
+  assert.equal(gameTime(unknown), 'Godzina do ustalenia');
+  assert.equal(warsawDay('2026-07-12T22:30:00Z'), '2026-07-13');
+  assert.equal(filterGames([match], { from: '2026-12-10', until: '2026-12-11' }).length, 0);
+  assert.deepEqual(filterGames([unknown, match], { from: '2026-12-11', until: '2026-12-12' }), [match, unknown]);
+});
+
+test('Skrót dostaje treść, termin z oznaczeniem strefy i wybraną listę', () => {
+  const payload = reminderPayload('Torba & buty', '2026-12-10T17:00', 'Treningi 🏀');
+  const url = new URL(shortcutURL('Po swojej stronie', payload));
+  assert.equal(url.searchParams.get('name'), 'Po swojej stronie');
+  assert.deepEqual(JSON.parse(url.searchParams.get('text')), payload);
+  assert.equal(payload.list, 'Treningi 🏀');
+  assert.match(payload.due, /Z$/);
+});
+
+test('import zapisuje sprawdzone dane, a przy awarii zachowuje ostatni udany plik', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'pss-refresh-'));
+  try {
+    await cp(new URL('../', import.meta.url), temp, { recursive: true });
+    const data = join(temp, 'data/nba.json');
+    const script = join(temp, 'scripts/refresh-schedule.mjs');
+    const preload = join(temp, 'mock.mjs');
+    const valid = { league: 'nba', season: '2026/27', games: [{
+      id: 'sample', league: 'nba', home: 'nba-bulls', away: 'nba-knicks',
+      day: '2026-12-11', start: '2026-12-10T23:30:00Z', status: 'scheduled'
+    }] };
+    const run = async handler => {
+      await writeFile(preload, handler);
+      return spawnSync(process.execPath, ['--import', preload, script], {
+        env: { ...process.env, PSS_NBA_FEED_URL: 'https://example.test/games.json', PSS_PLK_FEED_URL: '' }
+      });
+    };
+    assert.equal((await run(`globalThis.fetch = async () => Response.json(${JSON.stringify(valid)});`)).status, 0);
+    const good = await readFile(data, 'utf8');
+    assert.ok(JSON.parse(good).updatedAt);
+    for (const mock of [
+      'globalThis.fetch = async () => { throw Error("offline"); };',
+      'globalThis.fetch = async () => new Response("", {status:503});',
+      'globalThis.fetch = async () => Response.json({games: []});'
+    ]) {
+      assert.equal((await run(mock)).status, 1);
+      assert.equal(await readFile(data, 'utf8'), good);
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});

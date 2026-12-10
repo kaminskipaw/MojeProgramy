@@ -1,0 +1,9 @@
+{
+  "league": "nba",
+  "name": "NBA",
+  "season": "2026/27",
+  "source": "https://www.nba.com/schedule",
+  "updatedAt": null,
+  "unavailable": "Oficjalny terminarz jest dostępny na NBA.com. Nie potwierdzono uprawnień do automatycznego udostępniania jego danych w aplikacji.",
+  "games": []
+}

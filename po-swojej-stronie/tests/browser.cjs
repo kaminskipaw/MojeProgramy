@@ -1,0 +1,96 @@
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.PSS_PLAYWRIGHT || 'playwright');
+const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stronie/';
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.PSS_CHROMIUM || undefined,
+    args: ['--no-sandbox']
+  });
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/Warsaw' });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(origin);
+    await page.locator('#quote').waitFor();
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) await new Promise(resolve =>
+        navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+    });
+    const quote = () => page.locator('#quote').textContent();
+    const initial = await quote();
+    await page.reload();
+    assert.equal(await quote(), initial);
+    const seen = new Set([await quote()]);
+    for (let index = 1; index < 120; index++) {
+      await page.getByRole('button', { name: 'Pokaż inne' }).click();
+      const current = await quote();
+      assert.ok(!seen.has(current));
+      seen.add(current);
+    }
+    const last = await quote();
+    await page.getByRole('button', { name: 'Pokaż inne' }).click();
+    assert.notEqual(await quote(), last);
+    const firstProfileQuote = await quote();
+    await page.getByLabel('Buty', { exact: true }).check();
+    await page.getByRole('link', { name: 'Edytuj listę' }).click();
+    await page.getByLabel('Nowa pozycja').fill('Ręcznik');
+    await page.getByRole('button', { name: 'Zapisz listę' }).click();
+    await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
+    await page.getByLabel('Ręcznik', { exact: true }).waitFor();
+    await page.locator('#profile').selectOption('1');
+    assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), false);
+    assert.equal(await page.getByLabel('Ręcznik', { exact: true }).count(), 0);
+    await page.getByRole('link', { name: 'Ustawienia', exact: true }).click();
+    await page.getByLabel('Ukryj zdanie dnia na tym profilu').check();
+    await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
+    await page.locator('#hero').waitFor({ state: 'attached' });
+    assert.equal(await page.locator('#hero').isVisible(), false);
+    await page.locator('#profile').selectOption('0');
+    assert.equal(await quote(), firstProfileQuote);
+    await page.getByRole('link', { name: 'Drużyny', exact: true }).click();
+    await page.locator('.club').first().waitFor();
+    assert.equal(await page.locator('.club').count(), 46);
+    await page.getByRole('link', { name: 'PGE Start Lublin', exact: true }).click();
+    await page.getByRole('button', { name: 'Dodaj do ulubionych: PGE Start Lublin' }).click();
+    await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
+    assert.match(await page.locator('#upcoming').textContent(), /PGE Basket Liga/);
+    await context.setOffline(true);
+    await page.reload();
+    assert.equal(await quote(), firstProfileQuote);
+    assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), true);
+    assert.equal(await page.getByText('Tryb offline', { exact: true }).count(), 1);
+    await page.getByRole('link', { name: 'Mecze', exact: true }).click();
+    const updates = page.getByText('Ostatnia udana aktualizacja: brak.', { exact: true });
+    await updates.first().waitFor();
+    assert.equal(await updates.count(), 2);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    assert.deepEqual(errors, []);
+    await context.close();
+
+    const fixture = await browser.newContext({ serviceWorkers: 'block' });
+    const testPage = await fixture.newPage();
+    await testPage.clock.setFixedTime(new Date('2026-12-10T22:45:00Z'));
+    const match = {
+      id: 'test', league: 'nba', home: 'nba-bulls', away: 'nba-knicks',
+      day: '2026-12-11', start: '2026-12-10T23:30:00Z', status: 'scheduled'
+    };
+    await testPage.route('**/data/nba.json', route => route.fulfill({ json: {
+      league: 'nba', name: 'NBA', source: 'https://www.nba.com/schedule',
+      season: '2026/27', updatedAt: '2026-12-10T22:00:00Z', games: [match]
+    }}));
+    await testPage.goto(origin + '#mecze');
+    await testPage.locator('#period').waitFor();
+    assert.equal(await testPage.locator('.game').count(), 0);
+    await testPage.locator('#period').selectOption('week');
+    assert.match(await testPage.locator('.game').textContent(), /piątek, 11 grudnia · 00:30/);
+    await testPage.getByRole('link', { name: 'Chicago Bulls', exact: true }).click();
+    await testPage.getByRole('heading', { name: 'Chicago Bulls.' }).waitFor();
+    await fixture.close();
+    console.log('OK: profile, checklista, 120 zdań, ulubione, offline i mecz po północy w Chromium.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,0 +1,600 @@
+[
+  {
+    "id": "nba-celtics",
+    "league": "nba",
+    "name": "Boston Celtics",
+    "city": "Boston",
+    "history": "Klub gra od pierwszego sezonu ligi BAA, poprzedniczki NBA.",
+    "honors": "Dynastia Billa Russella i mistrzostwo NBA w 2024 roku.",
+    "fact": "W barwach zespołu od początku jest zieleń.",
+    "links": [
+      "https://www.nba.com/team/1610612738/celtics",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-nets",
+    "league": "nba",
+    "name": "Brooklyn Nets",
+    "city": "Nowy Jork (Brooklyn)",
+    "history": "Klub zaczynał w ABA, a po latach w New Jersey przeniósł się na Brooklyn.",
+    "honors": "Dwa mistrzostwa ABA i dwa kolejne finały NBA w latach 2002–2003.",
+    "fact": "Drużyna przed przeprowadzką przez dwa sezony grała w Newark.",
+    "links": [
+      "https://www.nba.com/team/1610612751/nets",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-knicks",
+    "league": "nba",
+    "name": "New York Knicks",
+    "city": "Nowy Jork (Manhattan)",
+    "history": "Knicks należą do klubów założycielskich BAA i od początku reprezentują Nowy Jork.",
+    "honors": "Mistrzostwa NBA w 1970 i 1973 roku.",
+    "fact": "Knicks to skrót od Knickerbockers, dawnego określenia nowojorczyków.",
+    "links": [
+      "https://www.nba.com/team/1610612752/knicks",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-sixers",
+    "league": "nba",
+    "name": "Philadelphia 76ers",
+    "city": "Filadelfia",
+    "history": "Zespół wywodzi się z Syracuse Nationals i przeniósł się do Filadelfii w 1963 roku.",
+    "honors": "Trzy mistrzostwa NBA, pierwsze jeszcze w Syracuse.",
+    "fact": "Liczba 76 w nazwie odsyła do amerykańskiej Deklaracji Niepodległości z 1776 roku.",
+    "links": [
+      "https://www.nba.com/team/1610612755/sixers",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-raptors",
+    "league": "nba",
+    "name": "Toronto Raptors",
+    "city": "Toronto",
+    "history": "Raptors dołączyli do NBA w 1995 roku.",
+    "honors": "Mistrzostwo NBA w 2019 roku.",
+    "fact": "W 2019 roku zostali pierwszym klubem spoza Stanów Zjednoczonych, który wygrał NBA.",
+    "links": [
+      "https://www.nba.com/team/1610612761/raptors",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-bulls",
+    "league": "nba",
+    "name": "Chicago Bulls",
+    "city": "Chicago",
+    "history": "Bulls dołączyli do NBA w 1966 roku, a ich najsłynniejszy okres przypadł na lata 90.",
+    "honors": "Sześć mistrzostw NBA w dwóch seriach po trzy w latach 90.",
+    "fact": "W obu mistrzowskich seriach trenerem był Phil Jackson.",
+    "links": [
+      "https://www.nba.com/team/1610612741/bulls",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-cavaliers",
+    "league": "nba",
+    "name": "Cleveland Cavaliers",
+    "city": "Cleveland",
+    "history": "Klub zadebiutował w NBA w 1970 roku.",
+    "honors": "Mistrzostwo w 2016 roku po odrobieniu wyniku 1:3 w finale.",
+    "fact": "Decydujące siódme spotkanie finału w 2016 roku rozegrano na wyjeździe.",
+    "links": [
+      "https://www.nba.com/team/1610612739/cavaliers",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-pistons",
+    "league": "nba",
+    "name": "Detroit Pistons",
+    "city": "Detroit",
+    "history": "Pistons zaczynali w Fort Wayne i przenieśli się do Detroit w 1957 roku.",
+    "honors": "Mistrzostwa NBA w 1989, 1990 i 2004 roku.",
+    "fact": "Mistrzowską ekipę z przełomu lat 80. i 90. nazywano Bad Boys.",
+    "links": [
+      "https://www.nba.com/team/1610612765/pistons",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-pacers",
+    "league": "nba",
+    "name": "Indiana Pacers",
+    "city": "Indianapolis",
+    "history": "Pacers zaczynali w ABA i weszli do NBA po połączeniu lig w 1976 roku.",
+    "honors": "Trzy mistrzostwa ABA i finał NBA w 2000 roku.",
+    "fact": "Nazwa nawiązuje do wyścigowych samochodów prowadzących i wyścigów konnych.",
+    "links": [
+      "https://www.nba.com/team/1610612754/pacers",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-bucks",
+    "league": "nba",
+    "name": "Milwaukee Bucks",
+    "city": "Milwaukee",
+    "history": "Klub powstał w 1968 roku i na pierwszy tytuł czekał trzy sezony.",
+    "honors": "Mistrzostwa NBA w 1971 i 2021 roku.",
+    "fact": "W decydującym meczu finału 2021 Giannis Antetokounmpo zdobył 50 punktów.",
+    "links": [
+      "https://www.nba.com/team/1610612749/bucks",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-hawks",
+    "league": "nba",
+    "name": "Atlanta Hawks",
+    "city": "Atlanta",
+    "history": "Zespół grał m.in. w Milwaukee i St. Louis, zanim trafił do Atlanty w 1968 roku.",
+    "honors": "Mistrzostwo NBA w 1958 roku, jeszcze jako St. Louis Hawks.",
+    "fact": "Bob Pettit zdobył 50 punktów w meczu rozstrzygającym finał w 1958 roku.",
+    "links": [
+      "https://www.nba.com/team/1610612737/hawks",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-hornets",
+    "league": "nba",
+    "name": "Charlotte Hornets",
+    "city": "Charlotte",
+    "history": "Koszykówka NBA wróciła do Charlotte w 2004 roku wraz z Bobcats, nazwę Hornets przywrócono w 2014 roku.",
+    "honors": "Awanse do play-offów pod obiema nazwami.",
+    "fact": "Klub ponownie używa turkusu kojarzonego z pierwotną drużyną Charlotte.",
+    "links": [
+      "https://www.nba.com/team/1610612766/hornets",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-heat",
+    "league": "nba",
+    "name": "Miami Heat",
+    "city": "Miami",
+    "history": "Heat dołączyli do NBA w 1988 roku.",
+    "honors": "Mistrzostwa NBA w 2006, 2012 i 2013 roku.",
+    "fact": "W 2023 roku klub dostał się do finału z ósmego miejsca w konferencji.",
+    "links": [
+      "https://www.nba.com/team/1610612748/heat",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-magic",
+    "league": "nba",
+    "name": "Orlando Magic",
+    "city": "Orlando",
+    "history": "Magic dołączyli do ligi w 1989 roku.",
+    "honors": "Finały NBA w 1995 i 2009 roku.",
+    "fact": "W drodze do pierwszego finału klub wyeliminował Chicago Bulls.",
+    "links": [
+      "https://www.nba.com/team/1610612753/magic",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-wizards",
+    "league": "nba",
+    "name": "Washington Wizards",
+    "city": "Waszyngton",
+    "history": "Klub rozpoczął grę w Chicago i przez lata używał nazwy Bullets.",
+    "honors": "Mistrzostwo NBA w 1978 roku, jako Washington Bullets.",
+    "fact": "Nazwa Wizards pojawiła się w 1997 roku.",
+    "links": [
+      "https://www.nba.com/team/1610612764/wizards",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-nuggets",
+    "league": "nba",
+    "name": "Denver Nuggets",
+    "city": "Denver",
+    "history": "Zespół grał w ABA i dołączył do NBA w 1976 roku.",
+    "honors": "Pierwsze mistrzostwo NBA w 2023 roku.",
+    "fact": "Denver leży mniej więcej milę nad poziomem morza.",
+    "links": [
+      "https://www.nba.com/team/1610612743/nuggets",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-timberwolves",
+    "league": "nba",
+    "name": "Minnesota Timberwolves",
+    "city": "Minneapolis",
+    "history": "Timberwolves zaczęli grać w NBA w 1989 roku.",
+    "honors": "Finały Konferencji Zachodniej m.in. w 2004 i 2024 roku.",
+    "fact": "Nazwa upamiętnia wilki żyjące w tym regionie.",
+    "links": [
+      "https://www.nba.com/team/1610612750/timberwolves",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-thunder",
+    "league": "nba",
+    "name": "Oklahoma City Thunder",
+    "city": "Oklahoma City",
+    "history": "Drużyna gra w Oklahoma City od przeprowadzki z Seattle w 2008 roku.",
+    "honors": "Mistrzostwo NBA w 2025 roku i finał w 2012 roku.",
+    "fact": "W pierwszym sezonie w nowym mieście drużyna wygrała 23 mecze.",
+    "links": [
+      "https://www.nba.com/team/1610612760/thunder",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-blazers",
+    "league": "nba",
+    "name": "Portland Trail Blazers",
+    "city": "Portland",
+    "history": "Trail Blazers występują w NBA od 1970 roku.",
+    "honors": "Mistrzostwo NBA w 1977 roku i dwa kolejne występy w finałach.",
+    "fact": "Na pierwszy tytuł klub trafił w swoim debiutanckim występie w play-offach.",
+    "links": [
+      "https://www.nba.com/team/1610612757/blazers",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-jazz",
+    "league": "nba",
+    "name": "Utah Jazz",
+    "city": "Salt Lake City",
+    "history": "Historia zespołu zaczęła się w Nowym Orleanie, a w 1979 roku klub przeniósł się do Utah.",
+    "honors": "Dwa kolejne finały NBA w 1997 i 1998 roku.",
+    "fact": "Muzyczna nazwa pozostała po latach gry w Nowym Orleanie.",
+    "links": [
+      "https://www.nba.com/team/1610612762/jazz",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-warriors",
+    "league": "nba",
+    "name": "Golden State Warriors",
+    "city": "San Francisco",
+    "history": "Warriors zaczynali w Filadelfii, a w 1962 roku przenieśli się do Kalifornii.",
+    "honors": "Cztery mistrzostwa w latach 2015–2022, oprócz wcześniejszych tytułów.",
+    "fact": "W sezonie zasadniczym 2015/16 wygrali 73 mecze.",
+    "links": [
+      "https://www.nba.com/team/1610612744/warriors",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-clippers",
+    "league": "nba",
+    "name": "LA Clippers",
+    "city": "Inglewood",
+    "history": "Klub zaczynał jako Buffalo Braves, później grał w San Diego i Los Angeles.",
+    "honors": "Pierwszy finał Konferencji Zachodniej w 2021 roku.",
+    "fact": "Nazwa Clippers nawiązuje do żaglowców i pochodzi z czasów gry w San Diego.",
+    "links": [
+      "https://www.nba.com/team/1610612746/clippers",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-lakers",
+    "league": "nba",
+    "name": "Los Angeles Lakers",
+    "city": "Los Angeles",
+    "history": "Lakers zdobywali tytuły jeszcze jako klub z Minneapolis, zanim przenieśli się do Los Angeles.",
+    "honors": "Siedemnaście mistrzostw NBA do końca sezonu 2023/24.",
+    "fact": "Nazwa przypomina o jeziorach Minnesoty.",
+    "links": [
+      "https://www.nba.com/team/1610612747/lakers",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-suns",
+    "league": "nba",
+    "name": "Phoenix Suns",
+    "city": "Phoenix",
+    "history": "Suns dołączyli do NBA w 1968 roku jako pierwszy klub ligi w Arizonie.",
+    "honors": "Finały NBA w 1976, 1993 i 2021 roku.",
+    "fact": "Piąty mecz finału 1976 miał trzy dogrywki.",
+    "links": [
+      "https://www.nba.com/team/1610612756/suns",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-kings",
+    "league": "nba",
+    "name": "Sacramento Kings",
+    "city": "Sacramento",
+    "history": "Klub występował kiedyś jako Rochester Royals i gra w Sacramento od 1985 roku.",
+    "honors": "Mistrzostwo NBA w 1951 roku, zdobyte w Rochester.",
+    "fact": "Zespół grał również w Cincinnati, Kansas City i Omaha.",
+    "links": [
+      "https://www.nba.com/team/1610612758/kings",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-mavericks",
+    "league": "nba",
+    "name": "Dallas Mavericks",
+    "city": "Dallas",
+    "history": "Mavericks dołączyli do NBA w 1980 roku.",
+    "honors": "Mistrzostwo NBA w 2011 roku oraz finały w 2006 i 2024 roku.",
+    "fact": "Dirk Nowitzki spędził w klubie całą swoją karierę w NBA.",
+    "links": [
+      "https://www.nba.com/team/1610612742/mavericks",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-rockets",
+    "league": "nba",
+    "name": "Houston Rockets",
+    "city": "Houston",
+    "history": "Rockets powstali w San Diego i przenieśli się do Houston w 1971 roku.",
+    "honors": "Mistrzostwa NBA w 1994 i 1995 roku.",
+    "fact": "Nazwa pasuje do Houston, choć powstała jeszcze przed przeprowadzką.",
+    "links": [
+      "https://www.nba.com/team/1610612745/rockets",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-grizzlies",
+    "league": "nba",
+    "name": "Memphis Grizzlies",
+    "city": "Memphis",
+    "history": "Grizzlies zadebiutowali w Vancouver w 1995 roku i przenieśli się do Memphis w 2001 roku.",
+    "honors": "Finał Konferencji Zachodniej w 2013 roku.",
+    "fact": "Nazwę z Vancouver zachowano po przenosinach do Tennessee.",
+    "links": [
+      "https://www.nba.com/team/1610612763/grizzlies",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-pelicans",
+    "league": "nba",
+    "name": "New Orleans Pelicans",
+    "city": "Nowy Orlean",
+    "history": "Zespół przeniósł się z Charlotte do Nowego Orleanu w 2002 roku i w 2013 roku przyjął nazwę Pelicans.",
+    "honors": "Wygrane serie pierwszej rundy play-offów m.in. w 2008 i 2018 roku.",
+    "fact": "Pelikan brunatny jest stanowym ptakiem Luizjany.",
+    "links": [
+      "https://www.nba.com/team/1610612740/pelicans",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "nba-spurs",
+    "league": "nba",
+    "name": "San Antonio Spurs",
+    "city": "San Antonio",
+    "history": "Klub wywodzi się z Dallas Chaparrals z ABA, a w San Antonio gra od 1973 roku.",
+    "honors": "Pięć mistrzostw NBA w latach 1999–2014.",
+    "fact": "Nazwa oznacza ostrogi jeździeckie.",
+    "links": [
+      "https://www.nba.com/team/1610612759/spurs",
+      "https://www.nba.com/teams"
+    ]
+  },
+  {
+    "id": "plk-121",
+    "league": "plk",
+    "name": "AMW Arka Gdynia",
+    "city": "Gdynia",
+    "history": "Dzisiejsza Arka wywodzi się z klubu, który jako Prokom grał wcześniej w Sopocie.",
+    "honors": "Dziewięć kolejnych mistrzostw w latach 2004–2012 w historii tej drużyny.",
+    "fact": "Drużyna dwa razy dotarła do najlepszej ósemki Euroligi.",
+    "links": [
+      "https://plk.pl/druzyny/121/amw-arka-gdynia",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-33",
+    "league": "plk",
+    "name": "Anwil Włocławek",
+    "city": "Włocławek",
+    "history": "Włocławianie awansowali do elity w 1992 roku i przez lata grali pod nazwami związanymi z lokalnym przemysłem.",
+    "honors": "Mistrzostwa Polski w 2003, 2018 i 2019 roku, FIBA Europe Cup w 2023 roku.",
+    "fact": "Domowa hala nosi nazwę Hala Mistrzów.",
+    "links": [
+      "https://plk.pl/druzyny/33/anwil-wloclawek",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-101",
+    "league": "plk",
+    "name": "Arriva LOTTO Twarde Pierniki Toruń",
+    "city": "Toruń",
+    "history": "Twarde Pierniki weszły do ekstraklasy w 2014 roku.",
+    "honors": "Wicemistrzostwo Polski w 2017 i 2019 roku, Puchar Polski w 2018 roku.",
+    "fact": "Nazwa klubu nawiązuje do pierników, z których słynie Toruń.",
+    "links": [
+      "https://plk.pl/druzyny/101/arriva-lotto-twarde-pierniki-torun",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-11257",
+    "league": "plk",
+    "name": "Dziki Warszawa",
+    "city": "Warszawa",
+    "history": "Dziki powstały w 2017 roku i przeszły przez niższe ligi do ekstraklasy.",
+    "honors": "Awans do najwyższej ligi wywalczony w 2023 roku.",
+    "fact": "Domową halą klubu jest hala Koło na Woli.",
+    "links": [
+      "https://plk.pl/druzyny/11257/dziki-warszawa",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-4162",
+    "league": "plk",
+    "name": "Enea Łaciate Astoria Bydgoszcz",
+    "city": "Bydgoszcz",
+    "history": "Bydgoski klub ma długie tradycje i wracał do najwyższej klasy z zaplecza.",
+    "honors": "Mistrzostwo I ligi oraz awans w 2019 roku.",
+    "fact": "Kibice mówią na drużynę krótko „Asta”.",
+    "links": [
+      "https://plk.pl/druzyny/4162/enea-laciate-astoria-bydgoszcz",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-8607",
+    "league": "plk",
+    "name": "Energa Czarni Słupsk",
+    "city": "Słupsk",
+    "history": "Słupsk wrócił do ekstraklasy w 2021 roku, po kilku sezonach przerwy.",
+    "honors": "Brązowe medale w historii Czarnych, m.in. w 2006 i 2011 roku.",
+    "fact": "Drużyna gra w hali Gryfia.",
+    "links": [
+      "https://plk.pl/druzyny/8607/energa-czarni-slupsk",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-112",
+    "league": "plk",
+    "name": "Energa Trefl Sopot",
+    "city": "Sopot",
+    "history": "Obecna drużyna Trefla rozpoczęła grę w ekstraklasie w 2009 roku.",
+    "honors": "Mistrzostwo Polski w 2024 roku oraz Puchar Polski w 2023 roku.",
+    "fact": "W 2024 roku Trefl odwrócił wynik finału z 1:3.",
+    "links": [
+      "https://plk.pl/druzyny/112/energa-trefl-sopot",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-2310",
+    "league": "plk",
+    "name": "Euvic GTK Gliwice",
+    "city": "Gliwice",
+    "history": "Gliwicki klub doszedł do ekstraklasy w 2017 roku.",
+    "honors": "Awans do ekstraklasy w 2017 roku. Brak potwierdzonego medalu PLK w tym zestawieniu.",
+    "fact": "Skrót GTK oznacza Gliwickie Towarzystwo Koszykówki.",
+    "links": [
+      "https://plk.pl/druzyny/2310/euvic-gtk-gliwice",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-11296",
+    "league": "plk",
+    "name": "Górnik Zamek Książ Wałbrzych",
+    "city": "Wałbrzych",
+    "history": "Górnik zdobywał medale w latach 80. i wrócił do ekstraklasy w 2024 roku.",
+    "honors": "Mistrzostwa Polski w 1982 i 1988 roku.",
+    "fact": "Nazwa drużyny przypomina o zamku Książ w Wałbrzychu.",
+    "links": [
+      "https://plk.pl/druzyny/11296/gornik-zamek-ksiaz-walbrzych",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-943",
+    "league": "plk",
+    "name": "King Szczecin",
+    "city": "Szczecin",
+    "history": "Szczeciński King występuje w ekstraklasie od 2014 roku.",
+    "honors": "Mistrzostwo Polski w 2023 roku oraz wicemistrzostwo w 2024 roku.",
+    "fact": "Zespół występował wcześniej pod nazwą Wilki Morskie.",
+    "links": [
+      "https://plk.pl/druzyny/943/king-szczecin",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-11",
+    "league": "plk",
+    "name": "Legia Warszawa",
+    "city": "Warszawa",
+    "history": "Sekcja koszykówki Legii istnieje od 1929 roku. Do ekstraklasy wróciła w 2017 roku.",
+    "honors": "Wielokrotny mistrz Polski, także w 2025 roku.",
+    "fact": "Tytuł z 2025 roku był pierwszym dla Legii od 1969 roku.",
+    "links": [
+      "https://plk.pl/druzyny/11/legia-warszawa",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-1490",
+    "league": "plk",
+    "name": "MKS Dąbrowa Górnicza",
+    "city": "Dąbrowa Górnicza",
+    "history": "Dąbrowianie weszli do ekstraklasy w 2014 roku.",
+    "honors": "Zwycięstwo w Alpe Adria Cup w 2023 roku.",
+    "fact": "Drużyna gra w hali Centrum.",
+    "links": [
+      "https://plk.pl/druzyny/1490/mks-dabrowa-gornicza",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-22",
+    "league": "plk",
+    "name": "PGE Start Lublin",
+    "city": "Lublin",
+    "history": "Start przez lata reprezentował Lublin w krajowej elicie. Wrócił do niej w 2014 roku.",
+    "honors": "Wicemistrzostwo Polski w 2020 i 2025 roku oraz brązy w historii klubu.",
+    "fact": "Domowe mecze rozgrywa w hali Globus.",
+    "links": [
+      "https://plk.pl/druzyny/22/pge-start-lublin",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-11309",
+    "league": "plk",
+    "name": "Tasomix Rosiek Stal Ostrów Wielkopolski",
+    "city": "Ostrów Wielkopolski",
+    "history": "Stal wróciła do ekstraklasy w 2015 roku, a kilka lat później sięgnęła po tytuł.",
+    "honors": "Mistrzostwo Polski w 2021 roku i Puchar Polski w 2019 roku.",
+    "fact": "Mistrzowską serię 2021 rozegrano w bańce w Ostrowie.",
+    "links": [
+      "https://plk.pl/druzyny/11309/tasomix-rosiek-stal-ostrow-wielkopolski",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-110",
+    "league": "plk",
+    "name": "WKS Śląsk Wrocław",
+    "city": "Wrocław",
+    "history": "Klub przez wiele lat należał do czołówki polskiej koszykówki i odzyskał miejsce w elicie w 2019 roku.",
+    "honors": "Wielokrotny mistrz Polski, w tym w 2022 roku.",
+    "fact": "Klub wygrał pięć kolejnych mistrzostw od 1999 do 2003 roku.",
+    "links": [
+      "https://plk.pl/druzyny/110/wks-slask-wroclaw",
+      "https://plk.pl/druzyny"
+    ]
+  },
+  {
+    "id": "plk-769",
+    "league": "plk",
+    "name": "Zastal Zielona Góra",
+    "city": "Zielona Góra",
+    "history": "Zastal wrócił do ekstraklasy w 2010 roku, a w następnej dekadzie regularnie grał o medale.",
+    "honors": "Pięć mistrzostw Polski w latach 2013–2020.",
+    "fact": "Drużyna gra w hali CRS.",
+    "links": [
+      "https://plk.pl/druzyny/769/zastal-zielona-gora",
+      "https://plk.pl/druzyny"
+    ]
+  }
+]

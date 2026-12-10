@@ -1,0 +1,39 @@
+name: Po swojej stronie - terminarze
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5,13,21 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: po-swojej-stronie-schedule
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: ${{ vars.PSS_NBA_FEED_URL != '' || vars.PSS_PLK_FEED_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pobierz uzgodnione terminarze
+        id: refresh
+        continue-on-error: true
+        env:
+          PSS_NBA_FEED_URL: ${{ vars.PSS_NBA_FEED_URL }}
+          PSS_PLK_FEED_URL: ${{ vars.PSS_PLK_FEED_URL }}
+        run: node po-swojej-stronie/scripts/refresh-schedule.mjs
+      - name: Zapisz wyłącznie udane aktualizacje
+        run: |
+          git add -- po-swojej-stronie/data/nba.json po-swojej-stronie/data/plk.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Odśwież terminarze Po swojej stronie'
+          git push
+      - name: Zgłoś błąd pobierania
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

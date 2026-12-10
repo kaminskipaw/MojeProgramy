@@ -1,3 +1,4 @@
+import { smallStepForDay } from './steps.js';
 import {
   addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, newList, restoreProfile,
   reminderPayload, shortcutURL, upcomingGames, validQuotes, warsawDay
@@ -6,15 +7,6 @@ import { fetchTeamGames, mergeGames, refreshMs, sportSlug } from './sportscore.j
 
 const key = 'po-swojej-stronie-profil-v2';
 const main = document.querySelector('#main');
-const steps = [
-  'Jeśli masz chwilę, nalej sobie wody.',
-  'Wybierz jedną rzecz, którą chcesz mieć jutro pod ręką.',
-  'Przez chwilę sprawdź, co słychać za oknem.',
-  'Jeśli chcesz, przygotuj z listy jedną rzecz do torby.',
-  'Pomyśl o podaniu, które dobrze byłoby powtórzyć.',
-  'Zostaw sobie kartkę z jedną rzeczą na później.',
-  'Przeciągnij się, jeśli masz na to ochotę.'
-];
 function readStorage(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
 }
@@ -184,7 +176,7 @@ function today() {
     $('next-quote').disabled = quotes.length < 2;
     save();
   }
-  $('step').textContent = current.hideStep ? '' : steps[Math.floor(Date.parse(day) / 86400000) % steps.length];
+  $('step').textContent = current.hideStep ? '' : smallStepForDay(day);
   $('step-toggle').textContent = current.hideStep ? 'Pokaż mały krok' : 'Ukryj na razie';
   todayChecklist();
   const upcoming = filterGames(upcomingGames(scheduleGames()), { onlyFavorites: true, favorites: current.favorites })[0];
@@ -406,7 +398,7 @@ main.addEventListener('click', event => {
   } else if (button.id === 'step-toggle') {
     current.hideStep = !current.hideStep;
     const day = warsawDay();
-    $('step').textContent = current.hideStep ? '' : steps[Math.floor(Date.parse(day) / 86400000) % steps.length];
+    $('step').textContent = current.hideStep ? '' : smallStepForDay(day);
     button.textContent = current.hideStep ? 'Pokaż mały krok' : 'Ukryj na razie';
   } else if (button.dataset.favorite) {
     const id = button.dataset.favorite;

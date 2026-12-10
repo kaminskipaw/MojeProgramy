@@ -27,6 +27,10 @@
   <h2 id="weather-heading">Pogoda na dziś</h2>
   <p id="weather-city" class="tag"></p>
   <p id="weather-text" role="status">Sprawdzam pogodę…</p>
+  <div class="row weather-days" role="group" aria-label="Dzień prognozy">
+    <button type="button" class="button subtle" data-weather-day="0" aria-pressed="true">Dziś</button>
+    <button type="button" class="button subtle" data-weather-day="1" aria-pressed="false">Jutro</button>
+  </div>
   <div class="row"><small id="weather-time" hidden></small><a class="tag" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dane: Open-Meteo</a><a class="tag" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
 </section>
 

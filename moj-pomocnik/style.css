@@ -28,7 +28,9 @@
   color: var(--league-accent);
   font-weight: 800;
 }
-.weather-panel { margin-bottom: 16px; }
+.weather-panel { margin-bottom: 16px; touch-action: pan-y pinch-zoom; }
+.weather-days { margin-block: 10px 6px; }
+.weather-days button[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); }
 .dashboard-plan {
   display: grid;
   gap: 16px;

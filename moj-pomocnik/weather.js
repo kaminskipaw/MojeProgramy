@@ -1,3 +1,5 @@
+import { addDays } from './core.js';
+
 export const defaultWeatherCity = {
   id: 765876, name: 'Lublin', region: 'województwo lubelskie', country: 'Polska',
   latitude: 51.25, longitude: 22.57, timezone: 'Europe/Warsaw'
@@ -82,11 +84,15 @@ export function summarizeWeather(hourly, day) {
 export async function fetchWeather(city, controller) {
   const data = await weatherJSON('https://api.open-meteo.com/v1/forecast', {
     latitude: city.latitude, longitude: city.longitude, timezone: city.timezone,
-    hourly: fields.join(','), forecast_days: '1'
+    hourly: fields.join(','), forecast_days: '2'
   }, controller);
   const now = new Date();
   const day = weatherDay(city.timezone, now);
-  const text = summarizeWeather(data.hourly, day);
-  if (!text) throw Error('Brak prognozy na dziś');
-  return { cityId: city.id, day, text, updatedAt: now.toISOString() };
+  const updatedAt = now.toISOString();
+  const forecasts = [day, addDays(day, 1)].flatMap(date => {
+    const text = summarizeWeather(data.hourly, date);
+    return text ? [{ day: date, text, updatedAt }] : [];
+  });
+  if (!forecasts.length) throw Error('Brak prognozy');
+  return { cityId: city.id, forecasts };
 }

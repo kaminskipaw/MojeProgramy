@@ -164,16 +164,33 @@ const weatherCity = () => profile().weatherCity ?? defaultWeatherCity;
 let weatherCache = readStorage(weatherCacheKey);
 let weatherRequest;
 let weatherLoading = true;
-let weatherFresh = false;
+let weatherUpdatedAt;
+let weatherOffset = 0;
 let weatherDate = weatherDay(weatherCity().timezone);
 let citySearch;
+
+function cachedForecasts(city) {
+  if (weatherCache?.cityId !== city.id) return [];
+  return weatherCache.forecasts ?? [weatherCache];
+}
+
+function selectWeatherDay(offset) {
+  weatherOffset = offset;
+  showWeather();
+}
 
 function showWeather() {
   const text = $('weather-text');
   if (!text) return;
   const city = weatherCity();
-  const day = weatherDay(city.timezone);
-  const forecast = weatherCache?.cityId === city.id && weatherCache.day === day ? weatherCache : null;
+  const today = weatherDay(city.timezone);
+  const day = addDays(today, weatherOffset);
+  const dayLabel = weatherOffset ? 'na jutro' : 'na dziś';
+  const forecast = cachedForecasts(city).find(item => item.day === day);
+  $('weather-heading').textContent = 'Pogoda ' + dayLabel;
+  main.querySelectorAll('[data-weather-day]').forEach(button => {
+    button.setAttribute('aria-pressed', Number(button.dataset.weatherDay) === weatherOffset);
+  });
   $('weather-city').textContent = `${city.name} · ${localDateLabel(day)}`;
   text.textContent = forecast?.text ?? (weatherLoading ? 'Sprawdzam pogodę…' : 'Pogoda chwilowo niedostępna');
   const timestamp = $('weather-time');
@@ -182,26 +199,36 @@ function showWeather() {
     const time = new Intl.DateTimeFormat('pl-PL', {
       hour: '2-digit', minute: '2-digit', timeZone: city.timezone
     }).format(new Date(forecast.updatedAt));
-    timestamp.textContent = weatherFresh ? `Dane pobrano o ${time}` : `Zapisana prognoza na dziś · pobrana o ${time}`;
+    const fetchedDay = weatherDay(city.timezone, new Date(forecast.updatedAt));
+    const fetchedDate = new Intl.DateTimeFormat('pl-PL', {
+      day: 'numeric', month: 'long', timeZone: city.timezone
+    }).format(new Date(forecast.updatedAt));
+    const when = fetchedDay === today ? `o ${time}` : `${fetchedDate} o ${time}`;
+    timestamp.textContent = forecast.updatedAt === weatherUpdatedAt ?
+      `Dane pobrano ${when}` : `Zapisana prognoza ${dayLabel} · pobrana ${when}`;
   }
 }
 
 async function refreshWeather() {
   const city = weatherCity();
   weatherDate = weatherDay(city.timezone);
-  if (weatherRequest?.cityId === city.id) return;
+  if (weatherRequest?.cityId === city.id && weatherRequest.day === weatherDate) return;
   weatherRequest?.controller.abort();
-  const request = { cityId: city.id, controller: new AbortController() };
+  const request = { cityId: city.id, day: weatherDate, controller: new AbortController() };
   weatherRequest = request;
-  weatherFresh = false;
+  weatherUpdatedAt = undefined;
   weatherLoading = navigator.onLine;
   showWeather();
   try {
     if (!weatherLoading) return;
     const forecast = await fetchWeather(city, request.controller);
     if (weatherRequest !== request) return;
-    weatherCache = forecast;
-    weatherFresh = true;
+    const recent = new Map(cachedForecasts(city).map(item => [item.day, item]));
+    for (const item of forecast.forecasts) recent.set(item.day, item);
+    const day = weatherDay(city.timezone);
+    weatherCache = { cityId: city.id, forecasts: [day, addDays(day, 1)].map(date =>
+      recent.get(date)).filter(Boolean) };
+    weatherUpdatedAt = forecast.forecasts[0].updatedAt;
     try { localStorage.setItem(weatherCacheKey, JSON.stringify(forecast)); } catch {}
   } catch {
     // The last valid forecast for this city and day remains available.
@@ -468,6 +495,22 @@ window.addEventListener('pageshow', event => { if (event.persisted) void refresh
 setInterval(refreshSports, refreshMs);
 setInterval(checkDay, 30000);
 
+let weatherSwipe;
+main.addEventListener('pointerdown', event => {
+  weatherSwipe = null;
+  if (event.pointerType !== 'touch' || !event.isPrimary ||
+      !event.target.closest('.weather-panel') || event.target.closest('button, a')) return;
+  weatherSwipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
+main.addEventListener('pointerup', event => {
+  if (weatherSwipe?.id !== event.pointerId) return;
+  const dx = event.clientX - weatherSwipe.x;
+  const dy = event.clientY - weatherSwipe.y;
+  weatherSwipe = null;
+  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) selectWeatherDay(dx < 0 ? 1 : 0);
+});
+main.addEventListener('pointercancel', () => { weatherSwipe = null; });
+
 main.addEventListener('input', event => {
   if (event.target.id !== 'tomorrow-note') return;
   profile().tomorrowNote = event.target.value;
@@ -497,6 +540,10 @@ main.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const current = profile();
+  if (button.dataset.weatherDay !== undefined) {
+    selectWeatherDay(Number(button.dataset.weatherDay));
+    return;
+  }
   if (button.dataset.weatherCity !== undefined) {
     const city = citySearch?.results?.[Number(button.dataset.weatherCity)];
     if (!city) return;

@@ -30,9 +30,9 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
       if (fail) return route.fulfill({ status: 503, headers: { 'Access-Control-Allow-Origin': '*' } });
       const value = Number(params.get('latitude')) === 52 ? 15 : 3;
       return route.fulfill({ json: { hourly: {
-        time: ['2026-12-10T08:00', '2026-12-10T14:00'],
-        temperature_2m: [value, value + 1], precipitation_probability: [0, 60],
-        rain: [0, 2], snowfall: [0, 0], wind_speed_10m: [12, 35], wind_gusts_10m: [20, 51]
+        time: ['2026-12-10T08:00', '2026-12-10T14:00', '2026-12-11T08:00', '2026-12-11T14:00'],
+        temperature_2m: [value, value + 1, value + 4, value + 5], precipitation_probability: [0, 60, 0, 0],
+        rain: [0, 2, 0, 0], snowfall: [0, 0, 0, 0], wind_speed_10m: [12, 35, 10, 10], wind_gusts_10m: [20, 51, 15, 15]
       } }, headers: { 'Access-Control-Allow-Origin': '*' } });
     });
 
@@ -44,6 +44,28 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     releaseFirst();
     await page.getByText(/Rano: 3°C.*możliwy deszcz.*silny wiatr/s).waitFor();
     assert.equal(requests.length, 1);
+    assert.equal(requests[0].forecast_days, '2');
+    const transport = await context.newCDPSession(page);
+    async function swipe(from, to) {
+      const area = page.locator('#weather-text');
+      await area.scrollIntoViewIfNeeded();
+      const box = await area.boundingBox();
+      const y = Math.round(box.y + 12);
+      const touch = (type, x) => transport.send('Input.dispatchTouchEvent', {
+        type, touchPoints: x === undefined ? [] : [{ x, y }]
+      });
+      await touch('touchStart', from);
+      await touch('touchMove', Math.round((from + to) / 2));
+      await touch('touchMove', to);
+      await touch('touchEnd');
+    }
+    await swipe(250, 90);
+    await page.getByRole('heading', { name: 'Pogoda na jutro' }).waitFor();
+    assert.match(await page.locator('#weather-city').textContent(), /piątek, 11 grudnia/);
+    await page.getByText(/^Rano: 7°C/).waitFor();
+    await swipe(90, 250);
+    await page.getByRole('heading', { name: 'Pogoda na dziś' }).waitFor();
+
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
       if (!navigator.serviceWorker.controller) await new Promise(resolve =>
@@ -83,8 +105,14 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/moj-pomocnik/'
     await page.reload();
     await page.getByText(/^Zapisana prognoza na dziś/).waitFor();
     assert.equal(await note.inputValue(), 'Weź strój na WF');
+    await page.getByRole('button', { name: 'Jutro', exact: true }).click();
+    await page.getByText(/^Rano: 19°C/).waitFor();
+    await page.getByText(/^Zapisana prognoza na jutro/).waitFor();
     await page.clock.setFixedTime(new Date('2026-12-11T10:16:00Z'));
     await page.reload();
+    await page.getByText(/^Rano: 19°C/).waitFor();
+    assert.match(await page.locator('#weather-time').textContent(), /pobrana 10 grudnia/);
+    await page.getByRole('button', { name: 'Jutro', exact: true }).click();
     await page.getByText('Pogoda chwilowo niedostępna', { exact: true }).waitFor();
     assert.equal(await note.inputValue(), 'Weź strój na WF');
     await note.fill('');

@@ -43,19 +43,32 @@ export function chooseQuote(state, pool, day, another = false, random = Math.ran
   return picked.text;
 }
 
+export function newList(id, title, items = []) {
+  return { id, title, items, reminder: { title: '', due: '', target: '' } };
+}
+
 export function newProfile() {
+  const items = ['Buty', 'Strój', 'Bidon'].map((text, id) => ({ id: String(id), text, done: false }));
   return {
-    name: 'Mój profil', hideQuotes: false, hideStep: false,
-    favorites: [], quote: {}, shortlist: { title: 'Torba na trening', items:
-      ['Buty', 'Strój', 'Bidon'].map((text, id) => ({ id: String(id), text, done: false })) },
-    shortcut: '', reminderList: '', filters: { period: 'today', league: 'all', favorites: false }
+    name: 'Mój profil', hideQuotes: false, hideStep: false, favorites: [], quote: {},
+    lists: [newList('trening', 'Torba na trening', items)],
+    shortcut: '', filters: { period: 'today', league: 'all', favorites: false }
   };
 }
 
 export function restoreProfile(current, legacy) {
-  if (current?.shortlist && current?.quote && current?.filters && Array.isArray(current.favorites)) return current;
-  const previous = legacy?.profiles?.[legacy.active] ?? legacy?.profiles?.[0];
-  return { ...newProfile(), ...previous };
+  if (Array.isArray(current?.lists) && current?.quote && current?.filters && Array.isArray(current.favorites)) return current;
+  const previous = current ?? legacy?.profiles?.[legacy.active] ?? legacy?.profiles?.[0];
+  const profile = { ...newProfile(), ...previous };
+  if (previous?.shortlist) {
+    const { title, items } = previous.shortlist;
+    const list = newList('trening', title, items);
+    list.reminder.target = previous.reminderList ?? '';
+    profile.lists = [list];
+  }
+  delete profile.shortlist;
+  delete profile.reminderList;
+  return profile;
 }
 
 export const gameDay = game => game.start ? warsawDay(game.start) : game.day;

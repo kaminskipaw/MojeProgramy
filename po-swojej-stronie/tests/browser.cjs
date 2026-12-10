@@ -44,6 +44,15 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     await page.getByLabel('Pseudonim').fill('Orbit');
     await page.getByRole('button', { name: 'Zapisz pseudonim' }).click();
     assert.equal(await page.locator('#profile-name').textContent(), 'Orbit');
+    await page.getByLabel('Nazwa nowej listy').fill('Plecak na wycieczkę');
+    await page.getByRole('button', { name: 'Dodaj listę' }).click();
+    await page.getByRole('heading', { name: 'Edytuj · Plecak na wycieczkę' }).waitFor();
+    await page.getByLabel('Nowa pozycja').fill('Kanapki');
+    await page.getByRole('button', { name: 'Zapisz listę' }).click();
+    await page.locator('#reminder [name=due]').fill('2026-12-12T08:15');
+    await page.getByLabel('Nazwa listy w Przypomnieniach').fill('Wycieczki');
+    await page.getByRole('button', { name: 'Zapisz ustawienia' }).click();
+
     await page.getByLabel('Ukryj zdanie dnia').check();
     await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
     await page.locator('#hero').waitFor({ state: 'attached' });
@@ -63,6 +72,11 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     await page.reload();
     assert.equal(await quote(), firstProfileQuote);
     assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), true);
+    await page.getByLabel('Kanapki', { exact: true }).check();
+    const trip = page.locator('.list-block').filter({ hasText: 'Plecak na wycieczkę' });
+    await trip.getByRole('link', { name: 'Przypomnij mi' }).click();
+    assert.equal(await page.locator('#reminder [name=due]').inputValue(), '2026-12-12T08:15');
+    assert.equal(await page.getByLabel('Nazwa listy w Przypomnieniach').inputValue(), 'Wycieczki');
     assert.equal(await page.getByText('Tryb offline', { exact: true }).count(), 1);
     await page.getByRole('link', { name: 'Mecze', exact: true }).click();
     const updates = page.getByText('Ostatnia udana aktualizacja: brak.', { exact: true });

@@ -5,3 +5,5 @@
 .brand-ball{overflow:hidden}.brand-ball img{width:63px;height:63px;max-width:none;transform:translate(-11.5px,-11.5px)}.step p:empty{display:none}
 .step-icon::before{content:"";width:13px;height:13px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translate(1px,-1px)}.step-icon::after{content:"";position:absolute;width:18px;height:2px;background:currentColor;transform:rotate(-45deg)}
 .profile-link{display:flex;align-items:center;gap:8px;min-height:44px;background:#22262a;border:1px solid #474b50}.profile-link #profile-name{display:block;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
+.list-block{margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:8px}.list-picker{border-bottom:1px solid var(--line);padding:10px 0}.list-picker a{color:var(--orange)}#create-list{margin-top:16px}
+.source-action a{display:inline-flex;align-items:center;min-height:44px;background:var(--orange);color:#201411;padding:8px 13px;border-radius:9px;font-weight:780;text-decoration:none}

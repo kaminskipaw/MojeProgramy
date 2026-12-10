@@ -24,17 +24,21 @@ test('migracja aktywnego profilu, stabilny dzień i zmodyfikowana pula', () => {
   const day = '2026-12-10';
   chooseQuote(profiles[0].quote, pool, day, false, () => 0);
   chooseQuote(profiles[1].quote, pool, day, false, () => .5);
-  profiles[0].shortlist.items[0].done = true;
+  profiles[0].lists[0].items[0].done = true;
   const migrated = restoreProfile(null, JSON.parse(JSON.stringify({ active: 0, profiles })));
   const second = restoreProfile(null, { active: 1, profiles });
   const changed = [...pool.slice(1).reverse(), { id: 'later', text: 'Nowe zdanie.' }];
   assert.equal(chooseQuote(migrated.quote, changed, day), pool[0].text);
   assert.equal(chooseQuote(second.quote, changed, day), pool[60].text);
-  assert.equal(migrated.shortlist.items[0].done, true);
-  assert.equal(second.shortlist.items[0].done, false);
+  assert.equal(migrated.lists[0].items[0].done, true);
+  assert.equal(second.lists[0].items[0].done, false);
   assert.equal(chooseQuote(migrated.quote, [...pool, ...changed.slice(-1)], addDays(day, 1), false, () => 0), pool[1].text);
   assert.equal(restoreProfile(migrated, { active: 1, profiles }), migrated);
   assert.deepEqual(second.quote.used, [pool[60].id]);
+  const { lists, ...older } = migrated;
+  const legacyList = restoreProfile({ ...older, shortlist: lists[0], reminderList: 'Treningi' });
+  assert.equal(legacyList.lists[0].reminder.target, 'Treningi');
+  assert.equal(legacyList.lists[0].items[0].done, true);
 });
 
 test('mecz NBA przechodzi na następny dzień w Polsce, latem i zimą', () => {
@@ -68,10 +72,10 @@ test('import zapisuje sprawdzone dane, a przy awarii zachowuje ostatni udany pli
       id: 'sample', league: 'nba', home: 'nba-bulls', away: 'nba-knicks',
       day: '2026-12-11', start: '2026-12-10T23:30:00Z', status: 'scheduled'
     }] };
-    const run = async handler => {
+    const run = async (handler, extra = {}) => {
       await writeFile(preload, handler);
       return spawnSync(process.execPath, ['--import', preload, script], {
-        env: { ...process.env, PSS_NBA_FEED_URL: 'https://example.test/games.json', PSS_PLK_FEED_URL: '' }
+        env: { ...process.env, PSS_NBA_FEED_URL: 'https://example.test/games.json', PSS_PLK_FEED_URL: '', PSS_NBA_API_KEY: '', ...extra }
       });
     };
     assert.equal((await run(`globalThis.fetch = async () => Response.json(${JSON.stringify(valid)});`)).status, 0);
@@ -85,6 +89,20 @@ test('import zapisuje sprawdzone dane, a przy awarii zachowuje ostatni udany pli
       assert.equal((await run(mock)).status, 1);
       assert.equal(await readFile(data, 'utf8'), good);
     }
+    const providerGame = { id: 445, datetime: '2026-12-10T23:30:00Z', date: '2026-12-10',
+      status: 'Final', postponed: false, home_team: { abbreviation: 'CHI' },
+      visitor_team: { abbreviation: 'NYK' }, home_team_score: 97, visitor_team_score: 90 };
+    const mockProvider = `globalThis.fetch = async (url, opts) => {
+      if (url.hostname !== 'api.balldontlie.io' || opts.headers.Authorization !== 'simulated-key') throw Error('Bad config');
+      return Response.json({data: [${JSON.stringify(providerGame)}], meta: {per_page: 100}});
+    };`;
+    assert.equal((await run(mockProvider, { PSS_NBA_API_KEY: 'simulated-key' })).status, 0);
+    const provider = JSON.parse(await readFile(data, 'utf8'));
+    assert.equal(provider.provider, 'BALLDONTLIE');
+    assert.equal(provider.games[0].day, '2026-12-11');
+    assert.equal(provider.games[0].status, 'final');
+    assert.equal(provider.games[0].homeScore, 97);
+
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

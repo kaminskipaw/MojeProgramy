@@ -1,5 +1,5 @@
 import {
-  addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, restoreProfile,
+  addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, newList, restoreProfile,
   reminderPayload, shortcutURL, upcomingGames, validQuotes, warsawDay
 } from './core.js';
 
@@ -96,12 +96,15 @@ function renderGame(game, label = false) {
   </article>`;
 }
 
+const listRoute = (panel, id) => `#ustawienia/${panel}/${encodeURIComponent(id)}`;
+const findList = id => profile().lists.find(list => list.id === id);
+
 function todayChecklist() {
-  const list = profile().shortlist;
-  $('checklist').innerHTML = `<h2>${escape(list.title)}</h2>
-    <ul class="bare">${list.items.map(item => `<li><label class="check-row"><input type="checkbox" data-item="${escape(item.id)}" ${checked(item.done)}> ${escape(item.text)}</label></li>`).join('')}</ul>
-    ${list.items.length ? '' : '<p>Możesz dopisać pierwszą rzecz.</p>'}
-    <a class="text-btn" href="#ustawienia/lista">Edytuj listę →</a> <a class="text-btn" href="#ustawienia/przypomnienie">Przypomnij mi</a>`;
+  const rows = profile().lists.map(list => `<section class="list-block"><h2>${escape(list.title)}</h2>
+    <ul class="bare">${list.items.map(item => `<li><label class="check-row"><input type="checkbox" data-list="${escape(list.id)}" data-item="${escape(item.id)}" ${checked(item.done)}> ${escape(item.text)}</label></li>`).join('')}</ul>
+    <div class="row"><a class="text-btn" href="${listRoute('lista', list.id)}">Edytuj listę →</a>
+    <a class="text-btn" href="${listRoute('przypomnienie', list.id)}">Przypomnij mi</a></div></section>`).join('');
+  $('checklist').innerHTML = rows + '<a class="button subtle" href="#ustawienia/listy">Dodaj listę +</a>';
 }
 
 function today() {
@@ -133,27 +136,36 @@ function matches() {
   const current = profile();
   const filters = current.filters;
   const from = warsawDay();
-  const until = addDays(from, filters.period === 'today' ? 1 : 7);
-  const items = filterGames(games, { from, until, league: filters.league,
-    favorites: current.favorites, onlyFavorites: filters.favorites });
-  const visible = Object.values(leagues).filter(league => filters.league === 'all' || filters.league === league.league);
-  main.innerHTML = title('Mecze', 'Terminarz · czas polski') + `
+  const available = Object.values(leagues).filter(league => league.updatedAt);
+  const recent = filters.period === 'recent';
+  const until = addDays(from, filters.period === 'week' ? 7 : 1);
+  const items = filterGames(games, { from: recent ? addDays(from, -6) : from, until,
+    league: filters.league, favorites: current.favorites, onlyFavorites: filters.favorites })
+    .filter(game => !recent || game.status === 'final');
+  if (recent) items.reverse();
+  const visible = Object.values(leagues).filter(league => !available.length || filters.league === 'all' || filters.league === league.league);
+  main.innerHTML = title('Mecze', 'Terminarze i wyniki') + (available.length ? `
     <div class="filters">
-      <label>Zakres <select id="period"><option value="today" ${selected('today', filters.period)}>Dziś</option><option value="week" ${selected('week', filters.period)}>Najbliższe 7 dni</option></select></label>
+      <label>Zakres <select id="period">
+        <option value="today" ${selected('today', filters.period)}>Dziś</option>
+        <option value="week" ${selected('week', filters.period)}>Najbliższe 7 dni</option>
+        <option value="recent" ${selected('recent', filters.period)}>Wyniki · ostatnie 7 dni</option>
+      </select></label>
       <label>Liga <select id="league"><option value="all">Obie ligi</option>${Object.values(leagues).map(league =>
         `<option value="${league.league}" ${selected(league.league, filters.league)}>${escape(league.name)}</option>`).join('')}</select></label>
       <label class="check-row"><input id="only-favorites" type="checkbox" ${checked(filters.favorites)}> Tylko ulubione</label>
     </div>
     ${items.length ? `<section class="panel">${items.map(game => renderGame(game, true)).join('')}</section>` :
       `<p class="notice">${filters.favorites && !current.favorites.length ?
-        'Dodaj ulubioną drużynę na ekranie Drużyny.' : 'Brak meczów spełniających filtry w zapisanych danych.'}</p>`}
+        'Dodaj ulubioną drużynę na ekranie Drużyny.' : 'Brak meczów spełniających filtry w zapisanych danych.'}</p>`}` :
+    '<p>Wybierz ligę, aby otworzyć jej terminarz i sprawdzić wyniki.</p>') + `
     <div class="grid settings-grid">${visible.map(league => `<section class="panel">
       <h2>${escape(league.name)}</h2><p>${escape(league.season ? 'Sezon ' + league.season : '')}</p>
       <p>${escape(league.updatedAt ? 'Ostatnia udana aktualizacja: ' +
         new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Warsaw' }).format(new Date(league.updatedAt)) :
         'Ostatnia udana aktualizacja: brak.')}</p>
-      ${league.updatedAt ? '' : `<p>${escape(league.unavailable ?? 'Zapis terminarza jest niedostępny.')}</p>`}
-      <p>${leagueLink(league)}</p>
+      ${league.providerURL ? `<p>Dane: ${external(league.providerURL, league.provider)}</p>` : ''}
+      <p class="source-action">${leagueLink(league, 'Otwórz terminarz i wyniki')}</p>
       ${league.league === 'nba' ? `<p>${nbaCalendar()}</p>` : ''}</section>`).join('')}</div>`;
 }
 
@@ -192,9 +204,9 @@ function club(id) {
       `<li>${external(link, index ? 'Oficjalna lista klubów' : 'Oficjalna karta klubu')}</li>`).join('')}</ul></section>`;
 }
 
-function settings(focusPanel) {
+function settings(focusPanel, listId) {
   const current = profile();
-  const list = current.shortlist;
+  const list = findList(listId) ?? current.lists[0];
   main.innerHTML = title('Ustawienia', 'Na tym urządzeniu') + `
     <div class="grid settings-grid">
     <section class="panel"><h2>Mój profil</h2><p>Każda przeglądarka ma własny profil. Pseudonim i ustawienia zapisują się na tym urządzeniu.</p>
@@ -204,8 +216,14 @@ function settings(focusPanel) {
     </form>
     <label class="check-row"><input id="hide-quotes" type="checkbox" ${checked(current.hideQuotes)}> Ukryj zdanie dnia</label>
     </section>
-    <section class="panel" id="list-settings" tabindex="-1"><h2>Edytuj listę · ${escape(current.name)}</h2>
-      <form id="edit-list">
+    <section class="panel" id="lists-settings" tabindex="-1"><h2>Moje listy</h2>
+      <ul class="bare stack">${current.lists.map(entry => `<li class="list-picker"><strong>${escape(entry.title)}</strong>
+        <div class="row"><a href="${listRoute('lista', entry.id)}">Edytuj</a><a href="${listRoute('przypomnienie', entry.id)}">Przypomnij mi</a></div></li>`).join('')}</ul>
+      <form id="create-list"><label>Nazwa nowej listy<input name="title" maxlength="60" required></label>
+        <div><button class="button">Dodaj listę</button></div></form>
+    </section>
+    ${list ? `<section class="panel" id="list-settings" tabindex="-1"><h2>Edytuj · ${escape(list.title)}</h2>
+      <form id="edit-list" data-list="${escape(list.id)}">
         <label>Tytuł listy<input name="title" value="${escape(list.title)}" maxlength="60" required></label>
         ${list.items.map(item => `<div class="edit-row"><input name="item-${escape(item.id)}" value="${escape(item.text)}"
           aria-label="Pozycja listy: ${escape(item.text)}" maxlength="80" required><button type="submit" class="button subtle"
@@ -213,36 +231,41 @@ function settings(focusPanel) {
         <label>Nowa pozycja<input name="newItem" maxlength="80" placeholder="np. ręcznik"></label>
         <div><button class="button">Zapisz listę</button></div>
       </form><p id="list-status" role="status"></p>
+      <details><summary>Usuń tę listę</summary><form id="delete-list" data-list="${escape(list.id)}">
+        <p>Usuniesz pozycje i ustawienia przypomnienia tej listy z aplikacji.</p>
+        <div><button class="button subtle">Usuń listę</button></div></form></details>
     </section>
-    <section class="panel" id="reminder-settings" tabindex="-1"><h2>Przypomnij mi</h2><p>Opcjonalnie przekaż treść i termin do Skrótów Apple. Powiadomienia i stan wykonania są w aplikacji Przypomnienia.</p>
-      <form id="reminder">
-        <label>Treść<input name="title" required maxlength="120" value="${escape(list.title)}"></label>
-        <label>Termin (czas urządzenia)<input name="due" type="datetime-local" required></label>
-        <label>Nazwa listy w Przypomnieniach<input name="list" maxlength="80" value="${escape(current.reminderList)}" placeholder="np. Treningi"></label>
-        <label>Nazwa zainstalowanego skrótu<input name="shortcut" maxlength="80" value="${escape(current.shortcut)}" placeholder="np. Po swojej stronie"></label>
+    <section class="panel" id="reminder-settings" tabindex="-1"><h2>Przypomnij mi · ${escape(list.title)}</h2><p>Opcjonalnie przekaż treść i termin do Skrótów Apple. Powiadomienia i stan wykonania są w aplikacji Przypomnienia.</p>
+      <form id="reminder" data-list="${escape(list.id)}">
+        <label>Treść<input name="title" required maxlength="120" value="${escape(list.reminder.title || list.title)}"></label>
+        <label>Termin (czas urządzenia)<input name="due" type="datetime-local" value="${escape(list.reminder.due)}" required></label>
+        <label>Nazwa listy w Przypomnieniach<input name="list" maxlength="80" value="${escape(list.reminder.target)}" placeholder="np. Treningi"></label>
+        <label>Nazwa zainstalowanego skrótu<input name="shortcut" maxlength="80" value="${escape(current.shortcut)}" placeholder="np. Moja aplikacja"></label>
         <div class="row"><button name="action" value="open" class="button">Uruchom Skrót</button>
-        <button name="action" value="copy" class="button subtle" formnovalidate>Kopiuj treść</button></div>
+        <button name="action" value="copy" class="button subtle" formnovalidate>Kopiuj treść</button>
+        <button name="action" value="save" class="button subtle" formnovalidate>Zapisz ustawienia</button></div>
         <output id="reminder-status" role="status"></output>
         <label id="manual-copy" hidden>Treść do ręcznego skopiowania<input readonly></label>
       </form>
       <details id="shortcut-guide"><summary>Jak ustawić Skrót Apple</summary>
-      <ol><li>Na iPhonie otwórz Skróty i utwórz skrót, np. „Po swojej stronie”.</li>
+      <ol><li>Na iPhonie otwórz Skróty i utwórz skrót, np. „Moja aplikacja”.</li>
       <li>Użyj akcji pobrania słownika z wejścia skrótu. Odczytaj pola <code>title</code>, <code>due</code> i <code>list</code>.</li>
       <li>Zamień <code>due</code> na datę. W akcji dodania przypomnienia ustaw tytuł i termin. Wybierz listę prywatną lub wspólną, lub zapytaj o listę podczas uruchomienia.</li>
       <li>Wpisz dokładną nazwę skrótu powyżej. Jeśli iPhone nie otworzy skrótu, użyj „Kopiuj treść”.</li></ol></details>
-    </section>
+    </section>` : ''}
     <section class="panel"><h2>Dodaj na ekran iPhone’a</h2><ol>
       <li>Otwórz adres aplikacji w Safari.</li><li>Stuknij Udostępnij, a potem „Do ekranu początkowego”.</li>
       <li>Jeśli zobaczysz „Otwórz jako aplikację internetową”, włącz tę opcję. Stuknij „Dodaj”.</li></ol>
       <p>Otwórz aplikację raz z internetem. Potem planer, profile i ostatnio zapisane dane działają offline.</p>
     </section></div>`;
-  if (focusPanel === 'lista') $('list-settings').focus();
-  if (focusPanel === 'przypomnienie') $('reminder-settings').focus();
+  if (focusPanel === 'listy') $('lists-settings').focus();
+  if (focusPanel === 'lista') $('list-settings')?.focus();
+  if (focusPanel === 'przypomnienie') $('reminder-settings')?.focus();
 }
 
 function render() {
   $('profile-name').textContent = profile().name;
-  const [page, sub] = location.hash.slice(1).split('/');
+  const [page, sub, listId] = location.hash.slice(1).split('/');
   document.querySelectorAll('nav a').forEach(link => {
     if (link.dataset.page === (page || 'dzisiaj')) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -251,7 +274,7 @@ function render() {
   if (page === 'mecze') matches();
   else if (page === 'druzyny' && sub) club(sub);
   else if (page === 'druzyny') clubs();
-  else if (page === 'ustawienia') settings(sub);
+  else if (page === 'ustawienia') settings(sub, listId);
   else today();
   connection();
 }
@@ -276,7 +299,9 @@ main.addEventListener('change', event => {
   const target = event.target;
   const current = profile();
   if (target.dataset.item !== undefined) {
-    current.shortlist.items.find(item => item.id === target.dataset.item).done = target.checked;
+    const item = findList(target.dataset.list)?.items.find(item => item.id === target.dataset.item);
+    if (!item) return;
+    item.done = target.checked;
   } else if (target.id === 'hide-quotes') current.hideQuotes = target.checked;
   else if (target.id === 'period') current.filters.period = target.value;
   else if (target.id === 'league') current.filters.league = target.value;
@@ -324,9 +349,21 @@ main.addEventListener('submit', async event => {
     save();
     render();
     $('names-status').textContent = 'Zapisano pseudonim.';
+  } else if (form.id === 'create-list') {
+    const title = data.get('title').trim();
+    if (!title) return;
+    const list = newList(crypto.randomUUID(), title);
+    current.lists.push(list);
+    save();
+    location.hash = listRoute('lista', list.id);
+  } else if (form.id === 'delete-list') {
+    current.lists = current.lists.filter(list => list.id !== form.dataset.list);
+    save();
+    location.hash = '#ustawienia/listy';
   } else if (form.id === 'edit-list') {
     const remove = event.submitter?.name === 'remove' ? event.submitter.value : null;
-    const list = current.shortlist;
+    const list = findList(form.dataset.list);
+    if (!list) return;
     list.title = data.get('title').trim() || list.title;
     list.items = list.items.filter(item => item.id !== remove).map(item =>
       ({ ...item, text: data.get('item-' + item.id).trim() || item.text }));
@@ -334,20 +371,24 @@ main.addEventListener('submit', async event => {
       list.items.push({ id: crypto.randomUUID(), text: data.get('newItem').trim(), done: false });
     }
     save();
-    settings('lista');
+    settings('lista', list.id);
     $('list-status').textContent = 'Zapisano listę.';
   } else if (form.id === 'reminder') {
     current.shortcut = data.get('shortcut').trim();
-    current.reminderList = data.get('list').trim();
+    const list = findList(form.dataset.list);
+    if (!list) return;
+    list.reminder = { title: data.get('title').trim(), due: data.get('due'), target: data.get('list').trim() };
     save();
     const status = $('reminder-status');
     const manual = $('manual-copy');
     manual.hidden = true;
-    const payload = reminderPayload(data.get('title'), data.get('due'), current.reminderList);
-    if (event.submitter?.value === 'copy') {
-      const text = [data.get('title').trim() || current.shortlist.title,
+    const payload = reminderPayload(list.reminder.title, list.reminder.due, list.reminder.target);
+    if (event.submitter?.value === 'save') {
+      status.textContent = 'Zapisano ustawienia przypomnienia dla tej listy.';
+    } else if (event.submitter?.value === 'copy') {
+      const text = [list.reminder.title || list.title,
         payload ? 'Termin: ' + new Date(payload.due).toLocaleString('pl-PL') : '',
-        current.reminderList ? 'Lista: ' + current.reminderList : ''].filter(Boolean).join(' · ');
+        list.reminder.target ? 'Lista: ' + list.reminder.target : ''].filter(Boolean).join(' · ');
       try {
         await navigator.clipboard.writeText(text);
         status.textContent = 'Skopiowano treść.';

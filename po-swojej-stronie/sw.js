@@ -1,4 +1,4 @@
-const version = 'po-swojej-stronie-v2';
+const version = 'po-swojej-stronie-v3';
 const shell = ['./', './index.html', './style.css', './app.js', './core.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
 const json = ['./data/hasla.json', './data/teams.json', './data/nba.json', './data/plk.json'];

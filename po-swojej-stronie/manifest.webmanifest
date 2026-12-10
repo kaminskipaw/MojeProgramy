@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Po swojej stronie",
-  "short_name": "Po swojej stronie",
+  "name": "Moja aplikacja",
+  "short_name": "Moja aplikacja",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",

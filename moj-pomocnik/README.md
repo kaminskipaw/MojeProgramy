@@ -10,6 +10,10 @@ W katalogu nadrzędnym uruchom `python3 -m http.server 3000` i otwórz `http://l
 
 Na iPhonie otwórz adres HTTPS w Safari. Wybierz **Udostępnij → Do ekranu początkowego**. Jeśli widzisz przełącznik **Otwórz jako aplikację internetową**, włącz go. Stuknij **Dodaj**, otwórz ikonę i zaczekaj na załadowanie aplikacji przy połączeniu z internetem. Potem ekran dnia, profile, drużyny i zapisany terminarz można otwierać offline. Oficjalne linki wymagają połączenia. iOS może usunąć dane witryny, np. przy niedoborze miejsca.
 
+## Notatka i pogoda
+
+Notatka i miasto zapisują się w profilu w tej przeglądarce. Prognoza jest pobierana na nowo po otwarciu, zmianie miasta i powrocie po ponad 15 minutach w tle. Dostęp offline obejmuje ostatnią poprawną prognozę dla aktualnego miasta i jego dzisiejszej daty, z godziną zapisu. Dane godzinowe pochodzą z [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), a wyniki wyszukiwania miast z [GeoNames](https://www.geonames.org/) przez geokodowanie Open-Meteo. [Bezpłatny endpoint](https://open-meteo.com/en/terms) jest przeznaczony do użytku niekomercyjnego. Zapytania zawierają wpisaną nazwę miasta przy wyszukiwaniu oraz współrzędne wybranego miasta przy prognozie. Rady są obliczane w przeglądarce dla godzin 06:00–10:59 oraz 12:00–17:59 miejscowego czasu miasta.
+
 ## Edycja zdań
 
 Na GitHubie otwórz `moj-pomocnik/data/hasla.json` i wybierz **Edit**. Dopisz obiekt przed zamykającym nawiasem kwadratowym. Dodaj przecinek między sąsiednimi obiektami.

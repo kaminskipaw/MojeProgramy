@@ -1,4 +1,5 @@
 import { smallStepForDay } from './steps.js';
+import { cityLabel, defaultWeatherCity, fetchWeather, searchWeatherCities, weatherDay } from './weather.js';
 import {
   addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, newList, restoreProfile,
   reminderPayload, shortcutURL, upcomingGames, validQuotes, warsawDay
@@ -95,6 +96,7 @@ async function refreshSports() {
   const redraw = () => {
     if (location.hash !== hash) return;
     if (matchesPage) renderMatchResults();
+    else if (!hash || hash === '#dzisiaj') showUpcoming();
     else render();
   };
   const drain = async () => {
@@ -157,9 +159,75 @@ function renderGame(game, label = false) {
 const listRoute = (panel, id) => `#ustawienia/${panel}/${encodeURIComponent(id)}`;
 const findList = id => profile().lists.find(list => list.id === id);
 
+const weatherCacheKey = 'moj-pomocnik-weather-v1';
+const weatherCity = () => profile().weatherCity ?? defaultWeatherCity;
+let weatherCache = readStorage(weatherCacheKey);
+let weatherRequest;
+let weatherLoading = true;
+let weatherFresh = false;
+let weatherDate = weatherDay(weatherCity().timezone);
+let citySearch;
+
+function showWeather() {
+  const text = $('weather-text');
+  if (!text) return;
+  const city = weatherCity();
+  const day = weatherDay(city.timezone);
+  const forecast = weatherCache?.cityId === city.id && weatherCache.day === day ? weatherCache : null;
+  $('weather-city').textContent = city.name;
+  text.textContent = forecast?.text ?? (weatherLoading ? 'Sprawdzam pogodę…' : 'Pogoda chwilowo niedostępna');
+  const timestamp = $('weather-time');
+  timestamp.hidden = !forecast;
+  if (forecast) {
+    const time = new Intl.DateTimeFormat('pl-PL', {
+      hour: '2-digit', minute: '2-digit', timeZone: city.timezone
+    }).format(new Date(forecast.updatedAt));
+    timestamp.textContent = weatherFresh ? `Aktualizacja: ${time}` : `Zapisana prognoza z dziś · ${time}`;
+  }
+}
+
+async function refreshWeather() {
+  const city = weatherCity();
+  weatherDate = weatherDay(city.timezone);
+  if (weatherRequest?.cityId === city.id) return;
+  weatherRequest?.controller.abort();
+  const request = { cityId: city.id, controller: new AbortController() };
+  weatherRequest = request;
+  weatherFresh = false;
+  weatherLoading = navigator.onLine;
+  showWeather();
+  try {
+    if (!weatherLoading) return;
+    const forecast = await fetchWeather(city, request.controller);
+    if (weatherRequest !== request) return;
+    weatherCache = forecast;
+    weatherFresh = true;
+    try { localStorage.setItem(weatherCacheKey, JSON.stringify(forecast)); } catch {}
+  } catch {
+    // The last valid forecast for this city and day remains available.
+  } finally {
+    if (weatherRequest === request) {
+      weatherRequest = null;
+      weatherLoading = false;
+      showWeather();
+    }
+  }
+}
+
+function reminderPreview(list) {
+  const reminder = list.reminder;
+  if (!reminder?.due && !reminder?.title) return '';
+  const due = reminder.due && new Date(reminder.due);
+  const time = due && Number.isFinite(+due) ? new Intl.DateTimeFormat('pl-PL', {
+    dateStyle: 'medium', timeStyle: 'short'
+  }).format(due) : '';
+  return `<p class="tag">${escape([reminder.title || list.title, time].filter(Boolean).join(' · '))}</p>`;
+}
+
 function todayChecklist() {
   const rows = profile().lists.map(list => `<section class="list-block"><h2>${escape(list.title)}</h2>
     <ul class="bare">${list.items.map(item => `<li><label class="check-row"><input type="checkbox" data-list="${escape(list.id)}" data-item="${escape(item.id)}" ${checked(item.done)}> ${escape(item.text)}</label></li>`).join('')}</ul>
+    ${reminderPreview(list)}
     <div class="row"><a class="text-btn" href="${listRoute('lista', list.id)}">Edytuj listę →</a>
     <a class="text-btn" href="${listRoute('przypomnienie', list.id)}">Przypomnij mi</a></div></section>`).join('');
   $('checklist').innerHTML = rows + '<a class="button subtle" href="#ustawienia/listy">Dodaj listę +</a>';
@@ -170,6 +238,8 @@ function today() {
   const day = warsawDay();
   const current = profile();
   $('today-date').textContent = localDateLabel(day);
+  $('tomorrow-note').value = current.tomorrowNote ?? '';
+  showWeather();
   $('hero').hidden = current.hideQuotes;
   if (!current.hideQuotes) {
     $('quote').textContent = chooseQuote(current.quote, quotes, day);
@@ -179,6 +249,12 @@ function today() {
   $('step').textContent = current.hideStep ? '' : smallStepForDay(day);
   $('step-toggle').textContent = current.hideStep ? 'Pokaż mały krok' : 'Ukryj na razie';
   todayChecklist();
+  showUpcoming();
+}
+
+function showUpcoming() {
+  if (!$('upcoming')) return;
+  const current = profile();
   const upcoming = filterGames(upcomingGames(scheduleGames()), { onlyFavorites: true, favorites: current.favorites })[0];
   const favoriteLeagues = [...new Set(current.favorites.map(id => teams.get(id)?.league).filter(Boolean))];
   $('upcoming').innerHTML = upcoming ? renderGame(upcoming, true) :
@@ -286,6 +362,16 @@ function settings(focusPanel, listId) {
       <label>Pseudonim<input name="name" value="${escape(current.name)}" maxlength="24" required></label>
       <div><button class="button">Zapisz pseudonim</button></div><output id="names-status" role="status"></output>
     </form>
+    <form id="weather-city-search">
+      <label>Miasto dla pogody
+        <span id="weather-city-current" class="muted">${escape(cityLabel(weatherCity()))}</span>
+        <input type="search" name="city" minlength="2" maxlength="80" required placeholder="Wpisz nazwę miasta">
+      </label>
+      <div><button class="button subtle">Szukaj miasta</button></div>
+      <output id="weather-city-status" role="status"></output>
+      <ul id="weather-city-results" class="bare stack"></ul>
+      <small>Wyszukiwanie: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> przez <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a></small>
+    </form>
     <label class="check-row"><input id="hide-quotes" type="checkbox" ${checked(current.hideQuotes)}> Ukryj zdanie dnia</label>
     </section>
     <section class="panel" id="lists-settings" tabindex="-1"><h2>Moje listy</h2>
@@ -356,19 +442,37 @@ window.addEventListener('hashchange', () => {
   render();
   void refreshSports();
 });
-window.addEventListener('online', () => { connection(); void refreshSports(); });
+window.addEventListener('online', () => { connection(); void refreshSports(); void refreshWeather(); });
 window.addEventListener('offline', connection);
 let displayedDay = warsawDay();
 function checkDay() {
+  if (weatherDay(weatherCity().timezone) !== weatherDate) void refreshWeather();
   const day = warsawDay();
   if (displayedDay === day) return;
   displayedDay = day;
   if (location.hash === '#mecze') renderMatchResults();
   else if (!location.hash || location.hash === '#dzisiaj') render();
 }
-document.addEventListener('visibilitychange', () => { checkDay(); void refreshSports(); });
+let weatherHiddenAt = document.hidden ? Date.now() : null;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    weatherHiddenAt = Date.now();
+    return;
+  }
+  if (weatherHiddenAt !== null && Date.now() - weatherHiddenAt > 15 * 60_000) void refreshWeather();
+  weatherHiddenAt = null;
+  checkDay();
+  void refreshSports();
+});
+window.addEventListener('pageshow', event => { if (event.persisted) void refreshWeather(); });
 setInterval(refreshSports, refreshMs);
 setInterval(checkDay, 30000);
+
+main.addEventListener('input', event => {
+  if (event.target.id !== 'tomorrow-note') return;
+  profile().tomorrowNote = event.target.value;
+  save();
+});
 
 main.addEventListener('change', event => {
   const target = event.target;
@@ -393,6 +497,19 @@ main.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const current = profile();
+  if (button.dataset.weatherCity !== undefined) {
+    const city = citySearch?.results?.[Number(button.dataset.weatherCity)];
+    if (!city) return;
+    current.weatherCity = city;
+    save();
+    $('weather-city-current').textContent = cityLabel(city);
+    $('weather-city-search').reset();
+    $('weather-city-results').replaceChildren();
+    $('weather-city-status').textContent = 'Zapisano miasto dla pogody.';
+    citySearch = null;
+    void refreshWeather();
+    return;
+  }
   if (button.id === 'next-quote') {
     $('quote').textContent = chooseQuote(current.quote, quotes, warsawDay(), true);
   } else if (button.id === 'step-toggle') {
@@ -419,6 +536,28 @@ main.addEventListener('submit', async event => {
   const form = event.target;
   const data = new FormData(form);
   const current = profile();
+  if (form.id === 'weather-city-search') {
+    const query = data.get('city').trim();
+    if (query.length < 2) return;
+    citySearch?.controller.abort();
+    const search = { controller: new AbortController() };
+    citySearch = search;
+    const status = $('weather-city-status');
+    const list = $('weather-city-results');
+    list.replaceChildren();
+    status.textContent = 'Szukam miasta…';
+    try {
+      const results = await searchWeatherCities(query, search.controller);
+      if (citySearch !== search || !list.isConnected) return;
+      search.results = results;
+      list.innerHTML = results.map((city, index) => `<li><button type="button" class="button subtle"
+        data-weather-city="${index}">${escape(cityLabel(city))}</button></li>`).join('');
+      status.textContent = results.length ? 'Wybierz miasto z listy.' : 'Nie znaleziono miasta.';
+    } catch {
+      if (citySearch === search && list.isConnected) status.textContent = 'Nie udało się wyszukać miasta. Spróbuj przy połączeniu z internetem.';
+    }
+    return;
+  }
   if (form.id === 'names') {
     current.name = data.get('name').trim() || current.name;
     save();
@@ -488,6 +627,7 @@ main.addEventListener('submit', async event => {
 
 save();
 render();
+void refreshWeather();
 void refreshSports();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {

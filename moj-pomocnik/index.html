@@ -23,6 +23,18 @@
 <footer><span>MÓJ POMOCNIK<span class="dot">.</span></span><a href="#ustawienia">Ustawienia i instalacja</a><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a><span id="connection"></span></footer>
 <template id="today">
 <div class="intro"><div class="eyebrow"><span class="live-dot"></span> <span id="today-date"></span></div><h1>Dzisiaj<span class="dot">.</span></h1></div>
+<div class="today-extras">
+<section class="panel weather-panel" aria-labelledby="weather-heading">
+  <h2 id="weather-heading">Pogoda i ubiór <span id="weather-city" class="tag"></span></h2>
+  <p id="weather-text" role="status">Sprawdzam pogodę…</p>
+  <div class="row"><small id="weather-time" hidden></small><a class="tag" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Dane: Open-Meteo</a><a class="tag" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
+</section>
+<section class="panel note-panel">
+  <h2><label for="tomorrow-note">Notatka na jutro</label></h2>
+  <textarea id="tomorrow-note" rows="2" placeholder="Co chcesz jutro zabrać albo zapamiętać?" aria-describedby="note-example"></textarea>
+  <small id="note-example">Np. „Weź strój na WF”. Zapisuje się na tym urządzeniu.</small>
+</section>
+</div>
 <section class="hero" id="hero" aria-labelledby="quote-label">
 <div class="hero-content"><div class="eyebrow accent" id="quote-label"><span class="quote-mark" aria-hidden="true">“</span> ZDANIE DNIA</div>
 <blockquote id="quote" aria-live="polite"></blockquote>

@@ -1,5 +1,5 @@
-const version = 'moj-pomocnik-v3';
-const shell = ['./', './index.html', './style.css', './app.js', './core.js', './steps.js', './sportscore.js',
+const version = 'moj-pomocnik-v4';
+const shell = ['./', './index.html', './style.css', './app.js', './core.js', './steps.js', './weather.js', './sportscore.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
 const json = ['./data/hasla.json', './data/teams.json', './data/nba.json', './data/plk.json'];
 const assets = new Set(shell.map(path => new URL(path, self.location).pathname));
@@ -7,7 +7,8 @@ const datasets = new Set(json.map(path => new URL(path, self.location).pathname)
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache =>
-    cache.addAll([...shell, ...json].map(path => new Request(path, { cache: 'reload' })))));
+    cache.addAll([...shell, ...json].map(path => new Request(path, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

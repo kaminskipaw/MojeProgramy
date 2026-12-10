@@ -1,4 +1,4 @@
-const version = 'moj-pomocnik-v9';
+const version = 'moj-pomocnik-v10';
 const shell = ['./', './index.html', './style.css', './app.js', './core.js', './steps.js', './weather.js', './sportscore.js',
   './data/hasla-start.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
 const json = ['./data/teams.json', './data/nba.json', './data/plk.json'];

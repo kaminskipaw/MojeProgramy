@@ -37,6 +37,7 @@
   min-width: 0;
 }
 .dashboard > .match { align-self: start; }
+.dashboard > .step { grid-column: 1 / -1; }
 @media (min-width: 851px) {
   .dashboard-plan { grid-column: span 2; }
 }

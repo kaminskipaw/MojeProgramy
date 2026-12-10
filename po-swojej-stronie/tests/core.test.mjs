@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   addDays, chooseQuote, filterGames, gameDay, gameTime, newProfile,
-  reminderPayload, shortcutURL, validQuotes, warsawDay
+  reminderPayload, restoreProfile, shortcutURL, validQuotes, warsawDay
 } from '../core.js';
 
 const pool = JSON.parse(await readFile(new URL('../data/hasla.json', import.meta.url), 'utf8'));
@@ -19,19 +19,22 @@ test('120 unikalnych zdań, bez powtórki w puli i na styku cykli', () => {
   assert.notEqual(pick(), [...seen].at(-1));
 });
 
-test('historia osobna, stabilny dzień i zmodyfikowana pula', () => {
-  let profiles = [newProfile(0), newProfile(1)];
+test('migracja aktywnego profilu, stabilny dzień i zmodyfikowana pula', () => {
+  const profiles = [newProfile(), newProfile()];
   const day = '2026-12-10';
   chooseQuote(profiles[0].quote, pool, day, false, () => 0);
   chooseQuote(profiles[1].quote, pool, day, false, () => .5);
   profiles[0].shortlist.items[0].done = true;
-  profiles = JSON.parse(JSON.stringify(profiles));
+  const migrated = restoreProfile(null, JSON.parse(JSON.stringify({ active: 0, profiles })));
+  const second = restoreProfile(null, { active: 1, profiles });
   const changed = [...pool.slice(1).reverse(), { id: 'later', text: 'Nowe zdanie.' }];
-  assert.equal(chooseQuote(profiles[0].quote, changed, day), pool[0].text);
-  assert.equal(chooseQuote(profiles[1].quote, changed, day), pool[60].text);
-  assert.equal(profiles[1].shortlist.items[0].done, false);
-  assert.equal(chooseQuote(profiles[0].quote, [...pool, ...changed.slice(-1)], addDays(day, 1), false, () => 0), pool[1].text);
-  assert.deepEqual(profiles[1].quote.used, [pool[60].id]);
+  assert.equal(chooseQuote(migrated.quote, changed, day), pool[0].text);
+  assert.equal(chooseQuote(second.quote, changed, day), pool[60].text);
+  assert.equal(migrated.shortlist.items[0].done, true);
+  assert.equal(second.shortlist.items[0].done, false);
+  assert.equal(chooseQuote(migrated.quote, [...pool, ...changed.slice(-1)], addDays(day, 1), false, () => 0), pool[1].text);
+  assert.equal(restoreProfile(migrated, { active: 1, profiles }), migrated);
+  assert.deepEqual(second.quote.used, [pool[60].id]);
 });
 
 test('mecz NBA przechodzi na następny dzień w Polsce, latem i zimą', () => {

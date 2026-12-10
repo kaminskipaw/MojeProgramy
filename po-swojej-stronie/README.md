@@ -1,6 +1,6 @@
 # Po swojej stronie
 
-Polska aplikacja PWA na dwa lokalne profile. Działa na statycznym hostingu HTTPS. Nie potrzebuje kont, API AI, analityki ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profile. Profile na różnych urządzeniach są niezależne.
+Polska aplikacja PWA z jednym lokalnym profilem w każdej przeglądarce. Działa na statycznym hostingu HTTPS. Nie potrzebuje kont, API AI, analityki ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profil. Profile w różnych przeglądarkach i na różnych urządzeniach są niezależne. Po aktualizacji z poprzedniej wersji aplikacja przenosi ostatnio używany profil razem z jego historią, listą i ulubionymi. Stary zapis obu profili pozostaje w przeglądarce.
 
 ## Uruchomienie lokalne i iPhone
 
@@ -35,6 +35,8 @@ Dostęp do oficjalnych stron sprawdzono 10 grudnia 2026 r. Chromium potwierdził
 | NBA | [Terminarz](https://www.nba.com/schedule), [kluby](https://www.nba.com/teams), [warunki](https://www.nba.com/termsofuse) | Strony zwróciły HTTP 200. Terminarz bez nagłówka CORS dla testowego zewnętrznego originu. Warunki ograniczają dalsze używanie treści, statystyk i wyników. Brak potwierdzonego źródła do dystrybucji terminarza. |
 | PLK | [Terminarz](https://plk.pl/terminarz), [kluby](https://plk.pl/druzyny), [warunki](https://plk.pl/polityka-prywatnosci) | Strony zwróciły HTTP 200. Terminarz bez nagłówka CORS dla testowego zewnętrznego originu. Warunki wymagają uprzedniej pisemnej zgody na pobieranie i przetwarzanie do użycia w aplikacji. Oficjalne strony potwierdzają nazwę PGE Basket Liga i listę sezonu 2026/27. |
 
+NBA udostępnia także [oficjalną subskrypcję kalendarza](https://www.nba.com/calendar), która przekierowuje do ECAL. Można jej użyć we własnym kalendarzu. Nie udało się potwierdzić licencji dla publikowania zawartości subskrypcji w tej aplikacji.
+
 Zapisane pliki terminarzy startują puste i mają `updatedAt: null`. Aplikacja podaje linki do oficjalnych terminarzy i pokazuje datę ostatniej udanej aktualizacji po udanym imporcie. Daty z godziną są obliczane dla strefy `Europe/Warsaw`; dzień przy meczu bez godziny również ma znaczenie polskiej daty. Wyświetlane są wyłącznie wyniki i statusy dostarczone w pliku. Filtr „Najbliższe 7 dni” obejmuje dziś i sześć kolejnych polskich dni kalendarzowych.
 
 Po uzyskaniu zgody lub dostępu do licencjonowanego źródła można włączyć przygotowany import:
@@ -68,6 +70,6 @@ Użyj `start: null`, jeśli źródło podało dzień, ale bez godziny. Dozwolone
 
 ## Testy
 
-Uruchom `npm test` w katalogu aplikacji. Sprawdzane są cykl zdań, aktualizacja puli, rozdzielenie profili, strefa Warszawy, dane przekazywane do Skrótów oraz udany zapis i zachowanie danych przy błędzie źródła.
+Uruchom `npm test` w katalogu aplikacji. Sprawdzane są cykl zdań, aktualizacja puli, migracja starszego zapisu, strefa Warszawy, dane przekazywane do Skrótów oraz udany zapis i zachowanie danych przy błędzie źródła.
 
 Test przeglądarkowy `node tests/browser.cjs` wymaga Playwrighta i działającego podglądu. Możesz wskazać moduł przez `PSS_PLAYWRIGHT`, plik Chromium przez `PSS_CHROMIUM` i adres przez `PSS_TEST_URL`. Testuje zapis profili, odhaczenia, edycję, Start Lublin, odświeżenie offline i filtrowanie przykładowego meczu NBA po północy. Instalacja PWA w Safari i tworzenie przypomnienia w iOS wymagają sprawdzenia na iPhonie.

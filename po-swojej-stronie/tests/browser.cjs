@@ -40,15 +40,17 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     await page.getByRole('button', { name: 'Zapisz listę' }).click();
     await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
     await page.getByLabel('Ręcznik', { exact: true }).waitFor();
-    await page.locator('#profile').selectOption('1');
-    assert.equal(await page.getByLabel('Buty', { exact: true }).isChecked(), false);
-    assert.equal(await page.getByLabel('Ręcznik', { exact: true }).count(), 0);
-    await page.getByRole('link', { name: 'Ustawienia', exact: true }).click();
-    await page.getByLabel('Ukryj zdanie dnia na tym profilu').check();
+    await page.getByRole('link', { name: 'Ustawienia profilu' }).click();
+    await page.getByLabel('Pseudonim').fill('Orbit');
+    await page.getByRole('button', { name: 'Zapisz pseudonim' }).click();
+    assert.equal(await page.locator('#profile-name').textContent(), 'Orbit');
+    await page.getByLabel('Ukryj zdanie dnia').check();
     await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
     await page.locator('#hero').waitFor({ state: 'attached' });
     assert.equal(await page.locator('#hero').isVisible(), false);
-    await page.locator('#profile').selectOption('0');
+    await page.getByRole('link', { name: 'Ustawienia profilu' }).click();
+    await page.getByLabel('Ukryj zdanie dnia').uncheck();
+    await page.getByRole('link', { name: 'Dzisiaj', exact: true }).click();
     assert.equal(await quote(), firstProfileQuote);
     await page.getByRole('link', { name: 'Drużyny', exact: true }).click();
     await page.locator('.club').first().waitFor();
@@ -81,7 +83,12 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
       league: 'nba', name: 'NBA', source: 'https://www.nba.com/schedule',
       season: '2026/27', updatedAt: '2026-12-10T22:00:00Z', games: [match]
     }}));
-    await testPage.goto(origin + '#mecze');
+    await testPage.goto(origin);
+    await testPage.getByLabel('Buty', { exact: true }).waitFor();
+    assert.equal(await testPage.locator('#profile-name').textContent(), 'Mój profil');
+    assert.equal(await testPage.getByLabel('Buty', { exact: true }).isChecked(), false);
+    await testPage.getByRole('link', { name: 'Mecze', exact: true }).click();
+    await testPage.getByRole('link', { name: 'Subskrybuj oficjalny kalendarz NBA' }).waitFor();
     await testPage.locator('#period').waitFor();
     assert.equal(await testPage.locator('.game').count(), 0);
     await testPage.locator('#period').selectOption('week');
@@ -89,7 +96,7 @@ const origin = process.env.PSS_TEST_URL || 'http://localhost:3000/po-swojej-stro
     await testPage.getByRole('link', { name: 'Chicago Bulls', exact: true }).click();
     await testPage.getByRole('heading', { name: 'Chicago Bulls.' }).waitFor();
     await fixture.close();
-    console.log('OK: profile, checklista, 120 zdań, ulubione, offline i mecz po północy w Chromium.');
+    console.log('OK: profil lokalny, niezależne przeglądarki, checklista, 120 zdań, ulubione, offline i mecz po północy w Chromium.');
   } finally {
     await browser.close();
   }

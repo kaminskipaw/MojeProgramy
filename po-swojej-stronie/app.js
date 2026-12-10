@@ -1,11 +1,10 @@
 import {
-  addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, newProfile,
+  addDays, chooseQuote, filterGames, gameDay, gameTime, localDateLabel, restoreProfile,
   reminderPayload, shortcutURL, upcomingGames, validQuotes, warsawDay
 } from './core.js';
 
-const key = 'po-swojej-stronie-v1';
+const key = 'po-swojej-stronie-profil-v2';
 const main = document.querySelector('#main');
-const selector = document.querySelector('#profile');
 const steps = [
   'Jeśli masz chwilę, nalej sobie wody.',
   'Wybierz jedną rzecz, którą chcesz mieć jutro pod ręką.',
@@ -15,11 +14,12 @@ const steps = [
   'Zostaw sobie kartkę z jedną rzeczą na później.',
   'Przeciągnij się, jeśli masz na to ochotę.'
 ];
-let saved;
-try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
-const state = saved ?? { active: 0, profiles: [newProfile(0), newProfile(1)] };
+function readStorage(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+}
+const state = restoreProfile(readStorage(key), readStorage('po-swojej-stronie-v1'));
 let storageOkay = true;
-const profile = () => state.profiles[state.active];
+const profile = () => state;
 const save = () => {
   try { localStorage.setItem(key, JSON.stringify(state)); }
   catch { storageOkay = false; connection(); }
@@ -79,6 +79,10 @@ function leagueLink(league, prefix = 'Oficjalny terminarz') {
   return external(league.source, `${prefix} · ${league.name}`);
 }
 
+function nbaCalendar() {
+  return external('https://www.nba.com/calendar', 'Subskrybuj oficjalny kalendarz NBA');
+}
+
 function renderGame(game, label = false) {
   const date = localDateLabel(gameDay(game));
   const result = game.status === 'final' && Number.isInteger(game.homeScore) &&
@@ -120,7 +124,9 @@ function today() {
     current.favorites.length ? `<p>${favoriteLeagues.some(id => !leagues[id].updatedAt) ?
       'Sprawdź oficjalny terminarz swojej drużyny.' : 'Brak nadchodzącego meczu w zapisanych danych.'}</p>
       ${favoriteLeagues.map(id => `<p>${leagueLink(leagues[id])}</p>`).join('')}` :
-    '<p>Dodaj drużynę do ulubionych, żeby mieć jej terminarz pod ręką.</p><a class="text-btn" href="#druzyny">Wybierz drużynę →</a>';
+    `<p>Dodaj drużynę do ulubionych, żeby mieć jej terminarz pod ręką.</p>
+      <a class="text-btn" href="#druzyny">Wybierz drużynę →</a>
+      <div class="stack">${Object.values(leagues).map(league => leagueLink(league)).join('')}</div>`;
 }
 
 function matches() {
@@ -147,7 +153,8 @@ function matches() {
         new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Warsaw' }).format(new Date(league.updatedAt)) :
         'Ostatnia udana aktualizacja: brak.')}</p>
       ${league.updatedAt ? '' : `<p>${escape(league.unavailable ?? 'Zapis terminarza jest niedostępny.')}</p>`}
-      <p>${leagueLink(league)}</p></section>`).join('')}</div>`;
+      <p>${leagueLink(league)}</p>
+      ${league.league === 'nba' ? `<p>${nbaCalendar()}</p>` : ''}</section>`).join('')}</div>`;
 }
 
 function favoriteButton(team) {
@@ -179,7 +186,8 @@ function club(id) {
     <section class="panel details"><h2>Najbliższe mecze</h2>
     ${next.length ? next.map(game => renderGame(game)).join('') :
       '<p>Brak nadchodzących meczów tej drużyny w zapisanych danych.</p>'}
-    <p>${leagueLink(league)}</p></section>
+    <p>${leagueLink(league)}</p>
+    ${league.league === 'nba' ? `<p>${nbaCalendar()}</p>` : ''}</section>
     <section class="panel details"><h2>Źródła</h2><ul>${team.links.map((link, index) =>
       `<li>${external(link, index ? 'Oficjalna lista klubów' : 'Oficjalna karta klubu')}</li>`).join('')}</ul></section>`;
 }
@@ -189,12 +197,12 @@ function settings(focusPanel) {
   const list = current.shortlist;
   main.innerHTML = title('Ustawienia', 'Na tym urządzeniu') + `
     <div class="grid settings-grid">
-    <section class="panel"><h2>Dwa profile</h2><p>Pseudonimy i ustawienia zostają w tej przeglądarce.</p>
-    <form id="names">${state.profiles.map((entry, index) =>
-      `<label>Pseudonim profilu ${index + 1}<input name="name${index}" value="${escape(entry.name)}" maxlength="24" required></label>`).join('')}
-      <div><button class="button">Zapisz pseudonimy</button></div><output id="names-status" role="status"></output>
+    <section class="panel"><h2>Mój profil</h2><p>Każda przeglądarka ma własny profil. Pseudonim i ustawienia zapisują się na tym urządzeniu.</p>
+    <form id="names">
+      <label>Pseudonim<input name="name" value="${escape(current.name)}" maxlength="24" required></label>
+      <div><button class="button">Zapisz pseudonim</button></div><output id="names-status" role="status"></output>
     </form>
-    <label class="check-row"><input id="hide-quotes" type="checkbox" ${checked(current.hideQuotes)}> Ukryj zdanie dnia na tym profilu</label>
+    <label class="check-row"><input id="hide-quotes" type="checkbox" ${checked(current.hideQuotes)}> Ukryj zdanie dnia</label>
     </section>
     <section class="panel" id="list-settings" tabindex="-1"><h2>Edytuj listę · ${escape(current.name)}</h2>
       <form id="edit-list">
@@ -233,8 +241,7 @@ function settings(focusPanel) {
 }
 
 function render() {
-  selector.innerHTML = state.profiles.map((entry, index) =>
-    `<option value="${index}" ${selected(index, state.active)}>${escape(entry.name)}</option>`).join('');
+  $('profile-name').textContent = profile().name;
   const [page, sub] = location.hash.slice(1).split('/');
   document.querySelectorAll('nav a').forEach(link => {
     if (link.dataset.page === (page || 'dzisiaj')) link.setAttribute('aria-current', 'page');
@@ -249,11 +256,6 @@ function render() {
   connection();
 }
 
-selector.addEventListener('change', () => {
-  state.active = Number(selector.value);
-  save();
-  render();
-});
 window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
   render();
@@ -318,12 +320,10 @@ main.addEventListener('submit', async event => {
   const data = new FormData(form);
   const current = profile();
   if (form.id === 'names') {
-    state.profiles.forEach((entry, index) => {
-      entry.name = data.get('name' + index).trim() || entry.name;
-    });
+    current.name = data.get('name').trim() || current.name;
     save();
     render();
-    $('names-status').textContent = 'Zapisano pseudonimy.';
+    $('names-status').textContent = 'Zapisano pseudonim.';
   } else if (form.id === 'edit-list') {
     const remove = event.submitter?.name === 'remove' ? event.submitter.value : null;
     const list = current.shortlist;
@@ -370,6 +370,7 @@ main.addEventListener('submit', async event => {
   }
 });
 
+save();
 render();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {

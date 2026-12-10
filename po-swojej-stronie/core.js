@@ -43,13 +43,19 @@ export function chooseQuote(state, pool, day, another = false, random = Math.ran
   return picked.text;
 }
 
-export function newProfile(index) {
+export function newProfile() {
   return {
-    name: ['Orzeł', 'Sokół'][index], hideQuotes: false, hideStep: false,
+    name: 'Mój profil', hideQuotes: false, hideStep: false,
     favorites: [], quote: {}, shortlist: { title: 'Torba na trening', items:
       ['Buty', 'Strój', 'Bidon'].map((text, id) => ({ id: String(id), text, done: false })) },
     shortcut: '', reminderList: '', filters: { period: 'today', league: 'all', favorites: false }
   };
+}
+
+export function restoreProfile(current, legacy) {
+  if (current?.shortlist && current?.quote && current?.filters && Array.isArray(current.favorites)) return current;
+  const previous = legacy?.profiles?.[legacy.active] ?? legacy?.profiles?.[0];
+  return { ...newProfile(), ...previous };
 }
 
 export const gameDay = game => game.start ? warsawDay(game.start) : game.day;

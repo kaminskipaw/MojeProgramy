@@ -43,6 +43,12 @@ Na ekranie **Dzisiaj** wybierz **Dodaj listę +**. Podaj nazwę, dodaj pozycje i
 4. Dodaj akcję **Dodaj nowe przypomnienie**. Jako tytuł użyj `title`, w opcjach alertu ustaw datę z `due`, a jako listę wybierz konkretną listę z Przypomnień. Gdy używasz kilku list, dodaj w Skrótach menu lub warunek według pola `list` z osobną akcją dodania dla każdej listy. Pole tekstowe w PWA jest przekazywaną wskazówką i samo nie zmienia listy w Skrótach.
 5. W aplikacji wybierz **Przypomnij mi**, wpisz dokładną nazwę skrótu, treść i termin, potem **Uruchom Skrót**. Przy pierwszym uruchomieniu zaakceptuj dostęp do Przypomnień, a wynik sprawdź w wybranej liście. Bez skrótu możesz użyć przycisku **Kopiuj treść**.
 
+## Mapa NBA
+
+Mapa obejmuje 48 kontynentalnych stanów USA i południową Kanadę. Kropki oznaczają okolice hal domowych. Kolory odpowiadają dywizjom, które sprawdzono 11 grudnia 2026 r. na [oficjalnej liście NBA](https://www.nba.com/teams) dla sezonu 2026/27. Mapa podaje istniejące identyfikatory w `data/nba-map.json`, a nazwy i miasta pobiera z kart klubów. Współrzędne punktów w pliku podano w układzie SVG. Kontury państw, granice administracyjne i jeziora opracowano na podstawie [Natural Earth 1:50 mln, domena publiczna](https://www.naturalearthdata.com/about/terms-of-use/). Kolory punktów nie oznaczają granic terytorialnych.
+
+Na małym ekranie sąsiadujące punkty łączą się w znacznik z liczbą drużyn. Dotknięcie go pokazuje listę klubów pod mapą. Przyciski + i − pozwalają zmienić skalę, a powiększoną mapę można przesuwać w jej obrębie. Aplikacja przechowuje pliki mapy offline.
+
 ## Terminarze i odświeżanie
 
 Mecze i wyniki obu lig aplikacja pobiera z [udokumentowanego API SportScore](https://sportscore.com/developers/) bez klucza. Łączy odpowiedzi drużyn, usuwa powtórki i wyświetla zakończone spotkania z wynikiem podanym przez dostawcę. Wskazuje ostatnią aktualizację i korzysta z ostatniej kopii offline lub przy awarii. Dane mogą być niekompletne lub opóźnione. Widok zawiera wymagany link „Powered by SportScore”.

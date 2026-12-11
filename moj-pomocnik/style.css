@@ -71,3 +71,83 @@
 #quote-details[open] summary { margin-bottom: 4px; }
 #quote-details p { max-width: 46ch; margin-bottom: 6px; color: var(--text); }
 #quote-links a { display: inline-block; font-size: .85rem; padding-block: 4px; }
+
+.nba-map-filters, .nba-map-toolbar, .nba-map-list, .nba-map-selection { margin-block: 12px; }
+.map-controls .button, .nba-map-toolbar .button, .map-team-button { justify-content: center; }
+.map-controls + .map-controls { margin-top: 8px; }
+.nba-map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 0; }
+.nba-map-toolbar p { margin: 0; }
+.nba-map-toolbar .row { flex-wrap: nowrap; gap: 6px; }
+.map-zoom { min-width: 44px; padding-inline: 8px; font-size: 1.15rem; }
+.map-controls button[aria-pressed="true"], .map-team-button[aria-pressed="true"] {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.nba-map-window {
+  overflow: auto;
+  max-height: min(60vh, 590px);
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.nba-map-plot { position: relative; width: 100%; aspect-ratio: 900 / 520; }
+.nba-map-plot img { display: block; width: 100%; height: auto; user-select: none; }
+.nba-map-markers { position: absolute; inset: 0; pointer-events: none; }
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.map-pin .division-dot { width: 16px; height: 16px; box-shadow: 0 0 0 2px #12181e; }
+.map-pin[aria-pressed="true"] { z-index: 1; background: #10141980; box-shadow: inset 0 0 0 2px var(--orange); }
+.map-cluster {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: var(--map-cluster-colors);
+  font-size: .75rem;
+  font-weight: 850;
+  line-height: 1;
+}
+.map-cluster span { display: grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; background: #22303e; }
+#nba-map {
+  --division-atlantic: #72bcff;
+  --division-central: #f7d15a;
+  --division-southeast: #fe8eaf;
+  --division-northwest: #7adea0;
+  --division-pacific: #bd9cff;
+  --division-southwest: #ff9a60;
+}
+.division-dot { display: inline-block; flex: none; width: 10px; height: 10px; vertical-align: middle; border-radius: 50%; }
+.division-atlantic { background: var(--division-atlantic); }
+.division-central { background: var(--division-central); }
+.division-southeast { background: var(--division-southeast); }
+.division-northwest { background: var(--division-northwest); }
+.division-pacific { background: var(--division-pacific); }
+.division-southwest { background: var(--division-southwest); }
+.nba-map-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; color: var(--muted); font-size: .83rem; }
+.nba-map-legend .division-dot { margin-inline-end: 3px; }
+.nba-map-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+.map-team-button { justify-content: flex-start; text-align: left; width: 100%; }
+.nba-map-sources { font-size: .83rem; }
+@media (max-width: 680px) {
+  .top-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-top: 10px; }
+  .top nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  .top nav a { display: grid; place-items: center; min-height: 44px; padding: 6px 2px; margin-bottom: 5px; font-size: clamp(.74rem, 3.4vw, .95rem); white-space: nowrap; }
+  .account { grid-column: 2; grid-row: 1; }
+  .nba-map-panel { padding: 11px; }
+  .map-controls .button { padding-inline: 10px; }
+}

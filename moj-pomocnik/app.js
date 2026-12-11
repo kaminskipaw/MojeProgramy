@@ -1,3 +1,4 @@
+import { mountNbaMap } from './nba-map.js';
 import { smallStepForDay } from './steps.js';
 import { cityLabel, defaultWeatherCity, fetchWeather, searchWeatherCities, weatherDay } from './weather.js';
 import {
@@ -403,7 +404,7 @@ function clubs() {
         `<article class="panel club"><div>${clubLink(team.id)}<span class="tag">${escape(team.city)}</span></div>${favoriteButton(team)}</article>`).join('')}</div></section>`).join('');
 }
 
-function club(id) {
+function club(id, fromMap) {
   const team = teams.get(id);
   if (!team) {
     main.innerHTML = title('Drużyny') + '<p>Nie znaleziono klubu. <a href="#druzyny">Wróć do listy drużyn</a>.</p>';
@@ -411,7 +412,8 @@ function club(id) {
   }
   const league = leagues[team.league];
   const next = filterGames(upcomingGames(scheduleGames()), { team: team.id }).slice(0, 5);
-  main.innerHTML = `<a class="text-btn" href="#druzyny">← Wszystkie drużyny</a>` +
+  main.innerHTML = (fromMap ? '<a class="text-btn" href="#mapa-nba">← Wróć do mapy NBA</a>' :
+    '<a class="text-btn" href="#druzyny">← Wszystkie drużyny</a>') +
     title(team.name, `${league.name} · ${team.city}`) + `<div class="row">${favoriteButton(team)} <span>Ulubiona drużyna</span></div>
     <section class="panel details"><h2>Krótka historia</h2><p>${escape(team.history || 'Brak potwierdzonej historii.')}</p>
     <h2>Najważniejsze sukcesy</h2><p>${escape(team.honors || 'Brak potwierdzonych danych.')}</p>
@@ -494,6 +496,19 @@ function settings(focusPanel, listId) {
   if (focusPanel === 'przypomnienie') $('reminder-settings')?.focus();
 }
 
+let disposeNbaMap;
+let nbaMapData;
+
+async function showNbaMap() {
+  main.innerHTML = title('Mapa NBA') + '<div id="nba-map"><p>Wczytuję mapę…</p></div>';
+  const root = $('nba-map');
+  nbaMapData ??= await loadJSON('nba-map.json', value =>
+    Array.isArray(value?.teams) && value.teams.length === 30, null);
+  if (!root.isConnected) return;
+  if (nbaMapData) disposeNbaMap = mountNbaMap(root, nbaMapData, teams, escape, external);
+  else root.textContent = 'Mapa NBA jest chwilowo niedostępna.';
+}
+
 function render() {
   $('profile-name').textContent = profile().name;
   const [page, sub, listId] = location.hash.slice(1).split('/');
@@ -501,10 +516,13 @@ function render() {
     if (link.dataset.page === (page || 'dzisiaj')) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  disposeNbaMap?.();
+  disposeNbaMap = null;
   main.replaceChildren();
   if (page === 'mecze') matches();
-  else if (page === 'druzyny' && sub) club(sub);
+  else if (page === 'druzyny' && sub) club(sub, listId === 'mapa-nba');
   else if (page === 'druzyny') clubs();
+  else if (page === 'mapa-nba') void showNbaMap();
   else if (page === 'ustawienia') settings(sub, listId);
   else today();
   connection();

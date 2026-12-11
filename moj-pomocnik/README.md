@@ -2,7 +2,9 @@
 
 [▶ Uruchom aplikację](https://programy.kaminskipawel.pl/moj-pomocnik/)
 
-Polska aplikacja PWA z jednym lokalnym profilem w każdej przeglądarce. Działa na statycznym hostingu HTTPS. Nie potrzebuje kont, API AI, analityki ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profil. Profile w różnych przeglądarkach i na różnych urządzeniach są niezależne. Po aktualizacji z poprzedniej wersji aplikacja przenosi ostatnio używany profil razem z jego historią, listą i ulubionymi. Stary zapis obu profili pozostaje w przeglądarce.
+Polska aplikacja PWA z jednym lokalnym profilem w każdej przeglądarce. Działa na statycznym hostingu HTTPS. Nie potrzebuje kont, API AI ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profil. Profile w różnych przeglądarkach i na różnych urządzeniach są niezależne. Po aktualizacji z poprzedniej wersji aplikacja przenosi ostatnio używany profil razem z jego historią, listą i ulubionymi. Stary zapis obu profili pozostaje w przeglądarce.
+
+Otwarcia aplikacji online są zliczane w [panelu GoatCounter](https://skrzydlaty.goatcounter.com/) pod ścieżką `/moj-pomocnik/`. Przejścia między zakładkami nie są osobnymi odsłonami. Licznik nie dostaje treści notatek, pseudonimów ani parametrów adresu.
 
 ## Uruchomienie lokalne i iPhone
 

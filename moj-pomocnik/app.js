@@ -12,10 +12,18 @@ const main = document.querySelector('#main');
 function readStorage(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
 }
-const state = restoreProfile(readStorage(key), readStorage('po-swojej-stronie-v1'));
+let state = restoreProfile(readStorage(key), readStorage('po-swojej-stronie-v1'));
 let storageOkay = true;
+let account = null;
+let cloudBeta = false;
+try {
+  const query = new URLSearchParams(location.search);
+  if (query.get('konto') === 'test') sessionStorage.setItem('moj-pomocnik-google-beta','1');
+  cloudBeta = sessionStorage.getItem('moj-pomocnik-google-beta') === '1';
+} catch {}
 const profile = () => state;
 const save = () => {
+  if (account?.signedIn) { account.persist(state); return; }
   try { localStorage.setItem(key, JSON.stringify(state)); }
   catch { storageOkay = false; connection(); }
 };
@@ -317,6 +325,7 @@ function today() {
   const current = profile();
   $('today-date').textContent = localDateLabel(day);
   $('tomorrow-note').value = current.tomorrowNote ?? '';
+  if (account?.signedIn) $('note-example').textContent = 'Zapisuje się na Twoim koncie. Wersja testowa: używaj przykładowych danych.';
   showWeather();
   $('hero').hidden = current.hideQuotes;
   if (!current.hideQuotes) showQuote(day);
@@ -430,9 +439,9 @@ function club(id, fromMap) {
 function settings(focusPanel, listId) {
   const current = profile();
   const list = findList(listId) ?? current.lists[0];
-  main.innerHTML = title('Ustawienia', 'Na tym urządzeniu') + `
+  main.innerHTML = title('Ustawienia', account?.signedIn ? 'Twoje konto' : 'Na tym urządzeniu') + `
     <div class="grid settings-grid">
-    <section class="panel"><h2>Mój profil</h2><p>Każda przeglądarka ma własny profil. Pseudonim i ustawienia zapisują się na tym urządzeniu.</p>
+    <section class="panel"><h2>Mój profil</h2><p>${cloudBeta ? 'Bez logowania profil zapisuje się na tym urządzeniu. Po zalogowaniu ustawienia są synchronizowane z kontem.' : 'Każda przeglądarka ma własny profil. Pseudonim i ustawienia zapisują się na tym urządzeniu.'}</p>
     <form id="names">
       <label>Pseudonim<input name="name" value="${escape(current.name)}" maxlength="24" required></label>
       <div><button class="button">Zapisz pseudonim</button></div><output id="names-status" role="status"></output>
@@ -741,6 +750,27 @@ main.addEventListener('submit', async event => {
 
 save();
 render();
+if (cloudBeta) {
+  document.querySelector('.cloud-bar').hidden = false;
+  import('./account.js').then(({setupAccount}) => {
+  account = setupAccount({
+    getGuest: () => restoreProfile(readStorage(key), readStorage('po-swojej-stronie-v1')),
+    onProfile: value => { state = restoreProfile(value, null); render(); void refreshWeather(); void refreshSports(); },
+    onLoading: value => { main.inert = value; main.setAttribute('aria-busy',String(value)); },
+    onStatus: text => { $('cloud-sync').textContent = text; }
+  });
+}).catch(() => {
+  $('cloud-account').disabled = true;
+  $('cloud-sync').textContent = 'Konto chwilowo niedostępne. Zapis lokalny działa.';
+});
+}
+// Keep the existing page counter without third-party executable JavaScript.
+if (location.hostname === 'programy.kaminskipawel.pl' &&
+    navigator.doNotTrack !== '1' && document.visibilityState === 'visible' && !location.search && !cloudBeta) {
+  const count = new Image(1,1);
+  count.referrerPolicy = 'no-referrer';
+  count.src = 'https://skrzydlaty.goatcounter.com/count?p=%2Fmoj-pomocnik%2F';
+}
 void refreshQuotes();
 void refreshWeather();
 void refreshSports();

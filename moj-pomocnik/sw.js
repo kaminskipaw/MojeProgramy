@@ -1,5 +1,5 @@
-const version = 'moj-pomocnik-v16';
-const shell = ['./', './index.html', './style.css', './app.js', './core.js', './account.js', './account-config.js', './vendor/supabase.js', './steps.js', './weather.js', './sportscore.js', './nba-map.js', './data/nba-map.json', './icons/nba-map.svg',
+const version = 'moj-pomocnik-v17';
+const shell = ['./', './index.html', './style.css?v=17', './app.js?v=17', './core.js', './account.js?v=17', './account-config.js', './vendor/supabase.js', './steps.js', './weather.js', './sportscore.js', './nba-map.js', './data/nba-map.json', './icons/nba-map.svg',
   './data/hasla-start.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/court.webp'];
 const json = ['./data/teams.json', './data/nba.json', './data/plk.json'];
 const assets = new Set(shell.map(path => new URL(path, self.location).pathname));
@@ -49,8 +49,14 @@ self.addEventListener('fetch', event => {
   if (datasets.has(url.pathname)) {
     event.respondWith(networkData(event.request, url.pathname));
   } else if (event.request.mode === 'navigate' && assets.has(url.pathname)) {
-    event.respondWith(caches.open(version).then(cache => cache.match('./index.html'))
-      .then(response => response ?? fetch(event.request)));
+    event.respondWith((async () => {
+      const cache = await caches.open(version);
+      try {
+        const response = await fetch(event.request, { cache: 'no-cache', signal: AbortSignal.timeout(3500) });
+        if (response.ok) return response;
+      } catch {}
+      return await cache.match('./index.html') ?? Response.error();
+    })());
   } else if (assets.has(url.pathname)) {
     event.respondWith(caches.open(version).then(cache => cache.match(event.request))
       .then(response => response ?? fetch(event.request)));

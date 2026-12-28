@@ -5,6 +5,7 @@ import { url, publishableKey } from './account-config.js';
 const clone = value => JSON.parse(JSON.stringify(value));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const redirectTo = location.origin + location.pathname;
+const oauthError = new URLSearchParams(location.search).has('error') || new URLSearchParams(location.hash.slice(1)).has('error');
 // The session is tab-specific. Only the PKCE verifier needs to survive
 // returning from the Google OAuth flow.
 const authStorage = {
@@ -36,12 +37,11 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
   let user = null, ready = false, revision = null, base = null, current = null, conflict = null;
   let timer, loading = false, inFlight = null, generation = 0, canImport = false;
   const cacheKey = id => 'moj-pomocnik-account-draft-v1:' + id;
-  const authError = new URLSearchParams(location.search).has('error') || new URLSearchParams(location.hash.slice(1)).has('error');
-  let lastStatus = authError ? 'Logowanie nie zostało zakończone. Spróbuj ponownie.' : '';
+  let lastStatus = oauthError ? 'Logowanie nie zostało zakończone. Spróbuj ponownie.' : '';
   function notify(text) {
     lastStatus = text;
     status.textContent = text;
-    onStatus(user ? text : '');
+    onStatus(user || oauthError ? text : '');
   }
   function cache() {
     if (!user || !current || !ready) return;
@@ -230,5 +230,6 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
     if(user&&ready&&!same(current,base)){event.preventDefault();event.returnValue='';}
   });
   draw();
+  if (oauthError) { onStatus(lastStatus); if (!dialog.open) dialog.showModal(); }
   return { get signedIn(){return !!user;}, get loading(){return loading;}, persist, status:()=>lastStatus };
 }

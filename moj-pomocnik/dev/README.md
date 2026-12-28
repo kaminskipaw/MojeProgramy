@@ -7,4 +7,4 @@
 - Sesja konta i oczekujące zmiany są przechowywane w pamięci danego okna; nie zamykaj okna podczas synchronizacji. Na wspólnym urządzeniu wyloguj się. Dla długiej sesji PWA rozważ odrębną domenę aplikacji, aby odseparować tokeny od innych programów.
 - Przed publicznym uruchomieniem potrzebna informacja o prywatności i ścieżka usuwania konta/danych.
 
-- Test na wersji hostowanej: dodaj ?konto=test do adresu aplikacji. Flaga działa w danej karcie i przechodzi przez powrót z Google. Zwykła strona zachowuje tryb lokalny.
+- Test na wersji hostowanej: logowanie Google jest dostępne również pod zwykłym adresem. Tryb lokalny pozostaje niezależny; przed wpisywaniem rzeczywistych danych potwierdź pełne logowanie i synchronizację.

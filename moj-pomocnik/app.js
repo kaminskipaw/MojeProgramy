@@ -15,12 +15,7 @@ function readStorage(key) {
 let state = restoreProfile(readStorage(key), readStorage('po-swojej-stronie-v1'));
 let storageOkay = true;
 let account = null;
-let cloudBeta = false;
-try {
-  const query = new URLSearchParams(location.search);
-  if (query.get('konto') === 'test') sessionStorage.setItem('moj-pomocnik-google-beta','1');
-  cloudBeta = sessionStorage.getItem('moj-pomocnik-google-beta') === '1';
-} catch {}
+const cloudBeta = true;
 const profile = () => state;
 const save = () => {
   if (account?.signedIn) { account.persist(state); return; }
@@ -752,7 +747,7 @@ save();
 render();
 if (cloudBeta) {
   document.querySelector('.cloud-bar').hidden = false;
-  import('./account.js').then(({setupAccount}) => {
+  import('./account.js?v=17').then(({setupAccount}) => {
   account = setupAccount({
     getGuest: () => restoreProfile(readStorage(key), readStorage('po-swojej-stronie-v1')),
     onProfile: value => { state = restoreProfile(value, null); render(); void refreshWeather(); void refreshSports(); },
@@ -766,7 +761,7 @@ if (cloudBeta) {
 }
 // Keep the existing page counter without third-party executable JavaScript.
 if (location.hostname === 'programy.kaminskipawel.pl' &&
-    navigator.doNotTrack !== '1' && document.visibilityState === 'visible' && !location.search && !cloudBeta) {
+    navigator.doNotTrack !== '1' && document.visibilityState === 'visible' && !location.search && !location.hash.includes('access_token')) {
   const count = new Image(1,1);
   count.referrerPolicy = 'no-referrer';
   count.src = 'https://skrzydlaty.goatcounter.com/count?p=%2Fmoj-pomocnik%2F';
@@ -775,7 +770,7 @@ void refreshQuotes();
 void refreshWeather();
 void refreshSports();
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(() => {
     $('connection').textContent = 'Instalacja offline jest niedostępna.';
   });
 }

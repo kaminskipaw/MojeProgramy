@@ -2,9 +2,15 @@
 
 [▶ Uruchom aplikację](https://programy.kaminskipawel.pl/moj-pomocnik/)
 
-Polska aplikacja PWA z jednym lokalnym profilem w każdej przeglądarce. Działa na statycznym hostingu HTTPS. Nie potrzebuje kont, API AI ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profil. Profile w różnych przeglądarkach i na różnych urządzeniach są niezależne. Po aktualizacji z poprzedniej wersji aplikacja przenosi ostatnio używany profil razem z jego historią, listą i ulubionymi. Stary zapis obu profili pozostaje w przeglądarce.
+Polska aplikacja PWA z trybem gościa i opcjonalnym kontem Google. Działa na statycznym hostingu HTTPS. Tryb lokalny nie wymaga konta, API AI ani serwera aplikacji. Pseudonimy, ulubione, opcje i odhaczenia zapisuje w przeglądarce. Wyczyszczenie danych witryny usuwa profil. Profile gościa na różnych urządzeniach są niezależne; konto Google pozwala synchronizować własny profil. Po aktualizacji z poprzedniej wersji aplikacja przenosi ostatnio używany profil razem z jego historią, listą i ulubionymi. Stary zapis obu profili pozostaje w przeglądarce.
 
 Otwarcia aplikacji online są zliczane w [panelu GoatCounter](https://skrzydlaty.goatcounter.com/) pod ścieżką `/moj-pomocnik/`. Przejścia między zakładkami nie są osobnymi odsłonami. Licznik nie dostaje treści notatek, pseudonimów ani parametrów adresu.
+
+## Konto Google (test)
+
+Przycisk korzysta z oficjalnej biblioteki Google Identity Services, ładowanej dopiero po otwarciu okna logowania. Google wydaje token ID; Supabase sprawdza jego podpis, odbiorcę, ważność i jednorazową wartość nonce (SHA-256). Nie następuje wymiana kodu OAuth przez callback Supabase. Publiczny identyfikator klienta Google i klucz publishable są w account-config.js; żaden sekret nie trafia do repozytorium. W Google Cloud dopuszczona musi być domena https://programy.kaminskipawel.pl jako Authorized JavaScript origin. W Supabase dostawca Google musi być aktywny z tym samym Client ID. Nie należy wyłączać kontroli nonce.
+
+Dane konta są oddzielone od profilu lokalnego przez polityki RLS. Sesja jest przechowywana w obrębie karty, dlatego zamknięcie karty może wymagać ponownego logowania. Profil gościa można przenieść wyłącznie na wyraźne polecenie. Wersja kont jest testowa; przed użyciem prawdziwych danych sprawdź logowanie i synchronizację na dwóch urządzeniach.
 
 ## Uruchomienie lokalne i iPhone
 

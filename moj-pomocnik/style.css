@@ -151,3 +151,13 @@
   .nba-map-panel { padding: 11px; }
   .map-controls .button { padding-inline: 10px; }
 }
+
+.cloud-bar{max-width:1120px;margin:12px auto 0;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.cloud-bar #cloud-sync{font-size:.82rem;color:var(--muted);max-width:52ch}
+#account-dialog{position:fixed;max-width:min(96vw,540px);width:100%;max-height:90dvh;overflow:auto;background:var(--panel,#1c2228);color:var(--text);border:1px solid var(--line,#39414b);border-radius:16px;padding:22px;box-shadow:0 20px 70px #0008}
+#account-dialog::backdrop{background:#000a}
+#account-dialog .account-title{justify-content:space-between;align-items:center}
+#account-dialog form{display:grid;gap:12px;margin:12px 0}
+#account-status{overflow-wrap:anywhere;min-height:1.6em;color:var(--muted)}
+#main[aria-busy="true"]{opacity:.55}
+@media(max-width:680px){.cloud-bar{justify-content:flex-start}.cloud-bar #cloud-sync{max-width:100%}}

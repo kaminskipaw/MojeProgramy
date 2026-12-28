@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="theme-color" content="#111315">
 <meta name="description" content="Twój rytm, twój dzień. Polski planer i koszykówka w jednej aplikacji.">
 <title>Mój pomocnik</title>
@@ -16,10 +18,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
-<script async src="https://gc.zgo.at/count.js" referrerpolicy="no-referrer"
-  data-goatcounter="https://skrzydlaty.goatcounter.com/count"
-  data-goatcounter-settings='{"no_onload":true,"no_events":true,"path":"/moj-pomocnik/","referrer":""}'
-  onload="import('/goatcounter-pageview.js').then(module => module.countPageview()).catch(() => {})"></script>
+
 <style id="kp-support-style">
 .kp-support{box-sizing:border-box;flex:0 0 100%;min-width:0;max-width:100%;margin-top:16px;padding:14px 12px;border-top:1px solid var(--line,var(--edge,#94a3b8));color:var(--muted,inherit);text-align:center;font-size:.85rem;line-height:1.55;overflow-wrap:anywhere}
 .kp-support p{margin:0 0 6px;font-size:inherit;color:inherit;line-height:inherit}
@@ -36,7 +35,9 @@
 </nav>
 <div class="account"><a class="settings profile-link" href="#ustawienia" aria-label="Ustawienia profilu"><span id="profile-name">Mój profil</span><span aria-hidden="true">⚙︎</span></a></div>
 </div></header>
+<div class="cloud-bar"><button type="button" class="button subtle" id="cloud-account">Zaloguj / załóż konto</button><span id="cloud-sync" role="status"></span></div>
 <main id="main"></main>
+<dialog id="account-dialog" aria-labelledby="account-heading"><div class="row account-title"><h2 id="account-heading">Moje konto</h2><button class="button subtle" type="button" id="account-close" aria-label="Zamknij">×</button></div><div id="account-content"></div><p id="account-status" role="status"></p></dialog>
 <footer><span>MÓJ POMOCNIK<span class="dot">.</span></span><a href="#ustawienia">Ustawienia i instalacja</a><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a><span id="connection"></span><div class="kp-support no-print" aria-label="Wsparcie autora i kontakt">
   <p>Jeśli ten program Ci się podoba i doceniasz moją pracę, możesz <a href="https://buycoffee.to/kaminskipawel" target="_blank" rel="noopener noreferrer">☕ postawić mi wirtualną kawę</a>.</p>
   <p>Opinie, sugestie i uwagi: <a href="mailto:opinia@kaminskipawel.pl?subject=M%C3%B3j%20pomocnik">opinia@kaminskipawel.pl</a></p>
@@ -71,7 +72,7 @@
 <section class="panel note-panel">
   <h2><label for="tomorrow-note">Moja notatka</label></h2>
   <textarea id="tomorrow-note" rows="2" placeholder="Co chcesz zapamiętać?" aria-describedby="note-example"></textarea>
-  <small id="note-example">Np. „Weź strój na WF”. Zapisuje się na tym urządzeniu.</small>
+  <small id="note-example">Np. „Weź strój na WF”. Zapis lokalny, a po zalogowaniu synchronizacja z kontem.</small>
 </section>
 <section class="panel checklist"><span class="tile-icon" aria-hidden="true">✓</span><div id="checklist"></div></section>
 </div>

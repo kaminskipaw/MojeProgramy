@@ -6,7 +6,7 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const redirectTo = location.origin + location.pathname;
 // The session is tab-specific. Only the PKCE verifier needs to survive
-// opening a confirmation/recovery link from an email in a different tab.
+// returning from the Google OAuth flow.
 const authStorage = {
   getItem(key) { return (key.endsWith('-code-verifier') ? localStorage : sessionStorage).getItem(key); },
   setItem(key, value) { (key.endsWith('-code-verifier') ? localStorage : sessionStorage).setItem(key,value); },
@@ -28,21 +28,13 @@ const safe = data => {
   if (!validProfile(data)) throw Error('Nieprawidłowy format danych.');
   return restoreProfile(clone(data), null);
 };
-const message = error => {
-  if (error?.code === 'invalid_credentials') return 'Nieprawidłowy e-mail lub hasło.';
-  if (error?.code === 'email_not_confirmed') return 'Najpierw potwierdź adres e-mail.';
-  if (error?.code === 'over_email_send_rate_limit') return 'Za dużo prób wysłania wiadomości. Spróbuj później.';
-  if (error?.code === 'weak_password') return 'Użyj silniejszego hasła.';
-  return 'Operacja nie powiodła się. Sprawdź połączenie i spróbuj ponownie.';
-};
-
 export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
   const button = document.querySelector('#cloud-account');
   const dialog = document.querySelector('#account-dialog');
   const content = dialog.querySelector('#account-content');
   const status = dialog.querySelector('#account-status');
   let user = null, ready = false, revision = null, base = null, current = null, conflict = null;
-  let timer, loading = false, inFlight = null, generation = 0, recovery = false, canImport = false;
+  let timer, loading = false, inFlight = null, generation = 0, canImport = false;
   const cacheKey = id => 'moj-pomocnik-account-draft-v1:' + id;
   let lastStatus = '';
   function notify(text) {
@@ -126,7 +118,7 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
   async function enter(next) {
     const stamp=++generation;
     clearTimeout(timer); inFlight=null; conflict=null; ready=false; user=next; revision=null; base=null; current=null;
-    button.textContent = next ? 'Moje konto' : 'Zaloguj / załóż konto';
+    button.textContent = next ? 'Moje konto' : 'Zaloguj przez Google';
     if (!next) {
       loading=false;
       onLoading(false); onProfile(getGuest()); notify(''); draw(); return;
@@ -163,9 +155,7 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
     draw();
   }
   function draw() {
-    if (recovery) {
-      content.innerHTML='<form id="cloud-form"><label>Nowe hasło<input type="password" name="password" minlength="12" required autocomplete="new-password"></label><button class="button" value="newPassword" type="submit">Zapisz nowe hasło</button></form>';
-    } else if (user) {
+    if (user) {
       content.innerHTML='<p id="account-email" class="muted"></p><p>Twój profil, notatki, listy i ustawienia synchronizują się z chmurą. Na tym urządzeniu profil gościa pozostaje osobno.</p>'+
         (conflict ? '<div class="panel"><h3>Dwie różne wersje profilu</h3><p>Inne urządzenie zapisało zmiany. Pobierz kopię tej wersji, zanim wybierzesz jedną z nich.</p><div class="row"><button type="button" class="button subtle" data-action="export">Pobierz kopię moich danych</button><button type="button" class="button subtle" data-action="remote">Wczytaj chmurę</button><button type="button" class="button" data-action="local">Zachowaj tę wersję</button></div></div>' :
           '<div class="row"><button class="button subtle" type="button" data-action="sync">'+(ready?'Synchronizuj teraz':'Ponów')+'</button>'+
@@ -173,7 +163,7 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
         '<div class="row">'+(ready?'<button class="button subtle" type="button" data-action="export">Pobierz kopię danych</button>':'')+'<button class="button subtle" type="button" data-action="logout">Wyloguj</button></div>';
       content.querySelector('#account-email').textContent=user.email??'';
     } else {
-      content.innerHTML='<p>Załóż konto lub zaloguj się, aby korzystać z tych samych danych na różnych urządzeniach. Możesz również dalej używać aplikacji bez konta.</p><form id="cloud-form"><label>E-mail<input type="email" name="email" required autocomplete="email" maxlength="254"></label><label>Hasło<input name="password" type="password" autocomplete="current-password"></label><div class="row"><button type="submit" class="button" value="login">Zaloguj</button><button type="submit" class="button subtle" value="signup">Załóż konto</button><button type="submit" class="text-btn" value="reset">Nie pamiętam hasła</button></div><small>Rejestracja wymaga hasła co najmniej 12 znaków i potwierdzenia adresu e-mail. Konto zapisuje dane profilu w Supabase.</small></form>';
+      content.innerHTML='<p>Zaloguj się swoim kontem Google, aby synchronizować notatki, zadania i ustawienia na różnych urządzeniach. Możesz również dalej korzystać z Mojego pomocnika bez konta.</p><div class="row"><button type="button" class="button" data-action="google">Kontynuuj z Google</button></div><small>Logowanie nie daje aplikacji dostępu do Twojej poczty ani innych plików Google. Google potwierdza Twoją tożsamość, a dane profilu zapisują się w Supabase.</small>';
     }
     status.textContent=lastStatus;
   }
@@ -182,31 +172,17 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
     const objectURL=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
     const a=document.createElement('a'); a.href=objectURL; a.download='moj-pomocnik-kopia.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(objectURL),1000);
   }
-  dialog.addEventListener('submit',async e=>{
-    if(e.target.id!=='cloud-form')return;
-    e.preventDefault();
-    const data=new FormData(e.target), action=e.submitter?.value??'login';
-    const email=String(data.get('email')??'').trim(), password=String(data.get('password')??'');
-    if ((action==='signup'||action==='newPassword') && password.length<12) { notify('Hasło musi mieć co najmniej 12 znaków.'); return; }
-    if (action==='login'&&!password) { notify('Wpisz hasło.'); return; }
-    const controls=[...e.target.querySelectorAll('button')]; controls.forEach(x=>x.disabled=true);
-    notify('Chwileczkę…');
-    try {
-      let result;
-      if(action==='signup')result=await client.auth.signUp({email,password,options:{emailRedirectTo:redirectTo}});
-      else if(action==='reset')result=await client.auth.resetPasswordForEmail(email,{redirectTo});
-      else if(action==='newPassword')result=await client.auth.updateUser({password});
-      else result=await client.auth.signInWithPassword({email,password});
-      if(result.error){ notify(message(result.error)); return; }
-      if(action==='signup')notify('Sprawdź pocztę i potwierdź adres e-mail.');
-      else if(action==='reset')notify('Jeśli konto istnieje, otrzymasz link do zmiany hasła.');
-      else if(action==='newPassword'){ recovery=false; draw(); notify('Hasło zmienione.'); }
-      else notify('Logowanie zakończone. Wczytuję profil…');
-    }catch{notify('Nie można połączyć się z serwerem.');}
-    finally{controls.forEach(x=>x.disabled=false);}
-  });
   dialog.addEventListener('click',async e=>{
     const action=e.target.closest('button')?.dataset.action;
+    if(action==='google'&&!user){
+      const control=e.target.closest('button');
+      control.disabled=true;notify('Przekierowuję do Google…');
+      try{
+        const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,scopes:'email profile',queryParams:{prompt:'select_account'}}});
+        if(error){notify('Nie udało się rozpocząć logowania przez Google.');control.disabled=false;}
+      }catch{notify('Nie można połączyć się z Google.');control.disabled=false;}
+      return;
+    }
     if(!action||!user)return;
     if(action==='export'){exportDraft();return;}
     if(action==='sync'){
@@ -234,14 +210,13 @@ export function setupAccount({ getGuest, onProfile, onLoading, onStatus }) {
       }
       const result=await client.auth.signOut({scope:'local'});
       if(result.error){notify('Nie udało się wylogować.');return;}
-      sessionStorage.removeItem(cacheKey(id)); recovery=false; dialog.close();
+      sessionStorage.removeItem(cacheKey(id)); dialog.close();
     }
   });
   button.addEventListener('click',()=>{draw();dialog.showModal();});
   dialog.querySelector('#account-close').addEventListener('click',()=>dialog.close());
   client.auth.onAuthStateChange((event,session)=>{
     setTimeout(()=>{
-      if(event==='PASSWORD_RECOVERY'){recovery=true;draw();if(!dialog.open)dialog.showModal();}
       const next=session?.user??null;
       if(next?.id!==user?.id)void enter(next);
       else if(event==='INITIAL_SESSION'&&!next){draw();}
